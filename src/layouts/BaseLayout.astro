@@ -6,6 +6,8 @@ interface Props {
 	description?: string;
 	/** Ruta relativa o URL absoluta de la imagen para redes sociales (1200×630). */
 	image?: string;
+	/** Texto alternativo de la imagen social. */
+	imageAlt?: string;
 	/** Objetos schema.org que se serializan como JSON-LD. */
 	jsonLd?: Record<string, unknown>[];
 	noindex?: boolean;
@@ -15,6 +17,7 @@ const {
 	title,
 	description = 'Simulador 3D educativo de sistemas contra incendio según NFPA: instalación, pruebas y activación de bombas, estanque, red y rociadores.',
 	image = '/og-image.png',
+	imageAlt = 'Simulador 3D de una caseta de bombas contra incendio NFPA 20 con estanque y bodega con rociadores',
 	jsonLd = [],
 	noindex = false,
 } = Astro.props;
@@ -60,11 +63,12 @@ const imageUrl = new URL(image, site).href;
 		<meta property="og:image" content={imageUrl} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content="Simulador 3D de una caseta de bombas contra incendio NFPA 20 con estanque y bodega con rociadores" />
+		<meta property="og:image:alt" content={imageAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={imageUrl} />
+		<meta name="twitter:image:alt" content={imageAlt} />
 
 		<!-- Resumen para asistentes de IA (GEO) -->
 		<link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen del sitio para modelos de lenguaje" />

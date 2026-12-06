@@ -77,10 +77,10 @@ export const TOURS = {
 
 const smooth = (u) => u * u * (3 - 2 * u);
 
-export function createTourPlayer(camera) {
+export function createTourPlayer(camera, defs = TOURS) {
   let tour = null;
   function start(id) {
-    const def = TOURS[id];
+    const def = defs[id];
     if (!def) return null;
     const P = def.keys.map((x) => new THREE.Vector3(...x.p));
     const T = def.keys.map((x) => new THREE.Vector3(...x.t));

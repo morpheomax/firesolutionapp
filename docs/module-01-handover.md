@@ -118,15 +118,83 @@
 - `llms.txt` includes the reference and the environmental note. The sitemap has 6 URLs.
 - This closes the "static guides" stage: 1 simulator + 4 guides.
 
+## Revision 7 (Dec 2026) — 3D simulators for special hazards
+
+- New shared engine `src/three/hazards/engine.js` (`createHazardViewer(container, { sim, onSelect, onHover, onTick })`):
+  - same pattern as the pump viewer: GTAO + outline, CSS2D labels, selection/focus, roof toggle, camera views
+  - deterministic timeline (install → commissioning → fire) reusing `buildTimeline` + `createInstaller`
+  - `buildTimeline(..., initial, { interp: 'perKey' })`: each numeric key interpolates between the keyframes that set it (the pump timeline keeps the old behaviour)
+- `src/three/hazards/kit.js`: generic parts (room with cut walls, cylinders with live gauge, cylinder rack, 360°/horn nozzles, `pipeRun`, smoke/heat/flame detectors, releasing panel with dynamic screen + LEDs, release/abort stations, horn strobes, signs (lit), door, damper, server rack, CRAC, genset) and effects (fire + smoke, agent cloud, heavy CO₂ cloud, mist, evacuating person).
+- Scenarios (`scenarios/`):
+  - `cleanAgent`: 10 × 7 m data center for FK-5-1-12 and HFC-227ea (design 4.7 % / 7.0 %, NOAEL 10 / 9 %), door fan test, cross-zoned detection, abort, damper, relief vent
+  - `co2`: generator room with cylinders outside, lock-out valve (taught in commissioning and restore), pneumatic delay + siren, odorizer, louvers with pressure trips; CO₂ 34 % and O₂ down to ≈ 13.9 %
+  - `waterMist`: gas turbine-generator acoustic enclosure (classic listed water mist hazard, FM 5560; changed from a diesel engine at the user's suggestion) with twin-fluid skid (water + N₂), 6 emitters, flame + heat detection, fuel shutoff and dampers, flushing step
+- Data in `src/data/simulators/` (`getHazardSim(slug)`), UI in `HazardSimulator.jsx` + `HazardHud.jsx`; `[slug].astro` adds the `#simulador` section when `status === 'simulator'`.
+- The 4 systems are now `status: 'simulator'`. `llms.txt` lists each simulator's steps.
+
+## Revision 8 (Dec 2026) — shared data center campus for the hazard simulators
+
+- At the user's request (realistic environment like the pump site), the 4 hazard simulators now share one campus: `src/three/hazards/campus.js` (`buildCampus(ctx, slotId)`).
+  - Slots (world coords): `serverHall` (-12, -4) for FK-5-1-12 / HFC-227ea, `genRoom` (38, -2) for CO₂, `turbine` (38, 24) for water mist. The scenario builds its room at the origin and the campus is shifted to the slot.
+  - The active slot's building is drawn as a cutaway (data hall with a second server hall, UPS/battery room, NOC with operators, spares; or the other generator rooms), the others closed.
+  - Always: chillers + chilled-water pipe rack, generator building with exhaust silencers, diesel tank with containment and tanker truck, turbine filter house, stack and step-up transformer, substation, roads, parking with cars, perimeter fence, guard booth, light poles, trees, a service van driving the loop and people walking/working.
+  - The data hall roof and the other generator rooms' roof follow the «Techo» toggle.
+- Engine: physical sky, fog 110–320 m, sun shadows 4096 over ±38 m, camera far 1200, max distance 150. Each simulator has a «Campus» view.
+- User decision: data center campus chosen over a mining site (mining stays as a possible future module).
+
+## Revision 9 (Dec 2026) — one viewer standard for every simulator + SEO/GEO for the simulators
+
+- The user asked that every system (present and future) get the same immersive experience as the pump simulator. `src/components/FireSystemViewer.jsx` is now the **single viewer shell**:
+  - fullscreen (⤢ button / `F` key, native API + CSS fallback)
+  - sound
+  - walk mode (WASD, touch pad, `Esc` to exit)
+  - guided tours
+  - site map
+  - HQ
+  - first-use hint
+  - hover tooltip
+  - start-timeline button
+- **Pump defaults are unchanged.** Other systems pass optional props:
+  - `loadEngine(host, cbs, data)`
+  - `views`
+  - `renderMap(live, api)`, `mapTitle`, `mapLegend`
+  - `xray` (false hides «Rayos X»)
+  - `soundTitle`, `stepsCount`, `startLabel`
+  - `extraTools` (e.g. «Foco»)
+- `HazardSimulator.jsx` now renders `FireSystemViewer` with `createHazardViewer` and `CampusMap.jsx`.
+  - `CampusMap.jsx` is an SVG plan of the campus. It shows the camera, people and vehicles, and you click it to teleport.
+  - The slot comes from `sim.slot`, or else from the scenario: cleanAgent → serverHall, co2 → genRoom, waterMist → turbine.
+  - It keeps the mode tabs, the aside fiche, `HazardHud` (now bottom-left, so it doesn't overlap the map) and the `TimelinePlayer`. In fullscreen it shows the step card.
+- **Hazard engine API matches the pump:** `setNav('orbit'|'walk'|'tour')`, `tours`, `startTour`, `tourControl`, `walkKey`, `teleport`, `setAudio`, `setQuality`, `setRoof`.
+  - Walk starts a few metres back from the orbit target, toward the camera.
+  - Audio comes from `src/three/hazards/audio.js` (synthesized WebAudio).
+- **SEO/GEO:**
+  - Guide titles and descriptions now say "guía y simulador 3D".
+  - Per-system OG images `public/images/og-<slug>.jpg` (1200×630, captured from the simulator). `BaseLayout` gained `imageAlt` (og:image:alt + twitter:image:alt).
+  - New JSON-LD `WebApplication` + `LearningResource` per simulator page, with `teaches` = timeline steps and a `featureList`. `TechArticle` gained `image` and `interactivityType`.
+  - Visible block "Qué puedes hacer en el simulador" plus the list of timeline steps.
+  - `sitemap.xml` with `image:image`.
+  - `manifest.webmanifest` description, shortcuts (one per simulator) and screenshots are generated by `scripts/build-seo.mjs`.
+  - `llms.txt` lists the simulator functions.
+  - Home `ItemList` names say "guía y simulador 3D".
+  - SW cache `fireapp-v3`.
+- **Testing note:** in headless Chrome `document.hidden` is true, so `THREE.Timer` returns dt = 0. Force visibility in test scripts.
+- **Standard for a new system:**
+  1. Data: `src/data/simulators/<x>.js`.
+  2. Scenario: `src/three/hazards/scenarios/<x>.js` with `buildCampus(ctx, slot)`, `colliders`, `floorAt` and `snapshot`.
+  3. Register it in `index.js`.
+  4. The page gets the full viewer automatically.
+
 ## Pending (next session)
 
 - Verify the facts the JSON-LD and `llms.txt` assert: the organization URL (`https://innext.cl`), `isAccessibleForFree`, and the word "gratuito".
-- Test native fullscreen and the PWA install on iOS and Android once deployed.
+- Test native fullscreen, walk pad, sound and the PWA install on iOS and Android once deployed (hazard simulators included).
 - Deploy `dist/` (or `release/fireapp-dist-*.zip`) to fireapp.innext.cl, including `.htaccess`, and submit the sitemap in Search Console.
 - Dock floor height (warehouse floor at grade).
 - Specialist review of the guide values (FK-5-1-12, HFC-227ea, CO₂, water mist).
 - Confirm with the ANSUL distributor in Chile: whether AQUASONIC is still current, and whether FM-200 25 bar and SAPPHIRE are available.
-- Next stage: 3D simulators for clean agents (data center) and CO₂; guides for inert gases (INERGEN), NFPA 72 detection and kitchens (R-102).
+- Specialist review of the hazard simulator sequences and example values; performance check on real phones.
+- Next stage: inert gases (INERGEN) guide + simulator, NFPA 72 detection and kitchens (R-102).
 
 ## Known Remaining Gaps
 

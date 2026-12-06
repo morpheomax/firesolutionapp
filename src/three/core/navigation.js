@@ -68,8 +68,9 @@ export function floorAt(x, z) {
   return 0;
 }
 
-export function createWalker(camera, dom) {
-  const col = siteColliders();
+// colliders/floor: permiten reutilizar el modo caminar en otros sitios (p. ej. el campus de riesgos especiales)
+export function createWalker(camera, dom, { colliders, floor = floorAt } = {}) {
+  const col = colliders ?? siteColliders();
   const pos = new THREE.Vector2();
   let yaw = 0;
   let pitch = -0.05;
@@ -132,7 +133,7 @@ export function createWalker(camera, dom) {
 
   const dir = new THREE.Vector3();
   function apply() {
-    const f = floorAt(pos.x, pos.y);
+    const f = floor(pos.x, pos.y);
     const y = f + EYE + alt + Math.sin(bob) * 0.025;
     camera.position.set(pos.x, y, pos.y);
     dir.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));

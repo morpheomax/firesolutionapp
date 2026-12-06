@@ -5,10 +5,10 @@ Webapp educativa que explica sistemas contra incendio según NFPA: cómo funcion
 | Sistema | Ruta | Estado |
 | --- | --- | --- |
 | Bombeo contra incendio (NFPA 20, 22, 24, 13, 72) | `/sistemas/bombeo-contra-incendio/` | Simulador 3D + guía |
-| Agente limpio FK-5-1-12 (NFPA 2001) · ref. ANSUL SAPPHIRE | `/sistemas/fk-5-1-12/` | Guía técnica (3D en desarrollo) |
-| HFC-227ea / FM-200 (NFPA 2001) · ref. ANSUL FM-200 | `/sistemas/hfc-227ea/` | Guía técnica (3D en desarrollo) |
-| Dióxido de carbono CO₂ (NFPA 12) · ref. ANSUL High Pressure CO₂ | `/sistemas/co2/` | Guía técnica (3D en desarrollo) |
-| Agua nebulizada (NFPA 750) · ref. ANSUL AQUASONIC (verificar vigencia) | `/sistemas/agua-nebulizada/` | Guía técnica (3D en desarrollo) |
+| Agente limpio FK-5-1-12 (NFPA 2001) · ref. ANSUL SAPPHIRE | `/sistemas/fk-5-1-12/` | Simulador 3D (sala de servidores) + guía |
+| HFC-227ea / FM-200 (NFPA 2001) · ref. ANSUL FM-200 | `/sistemas/hfc-227ea/` | Simulador 3D (sala de servidores) + guía |
+| Dióxido de carbono CO₂ (NFPA 12) · ref. ANSUL High Pressure CO₂ | `/sistemas/co2/` | Simulador 3D (sala de generador) + guía |
+| Agua nebulizada (NFPA 750) · ref. ANSUL AQUASONIC (verificar vigencia) | `/sistemas/agua-nebulizada/` | Simulador 3D (turbina a gas con generador) + guía |
 | Gases inertes (ref. ANSUL INERGEN), detección, espuma, cocinas (ref. ANSUL R-102), extintores | — | Próximamente (en el catálogo) |
 
 **Fabricante de referencia:**
@@ -68,7 +68,7 @@ src/
   pages/
     index.astro                        Inicio: catálogo de sistemas por categoría, normas, FAQ
     sistemas/bombeo-contra-incendio.astro  Simulador 3D + paso a paso + componentes + normas + FAQ
-    sistemas/[slug].astro              Plantilla de guías técnicas (FK-5-1-12, CO₂, …)
+    sistemas/[slug].astro              Guía técnica + simulador 3D de riesgos especiales (#simulador)
     404.astro
   layouts/
     BaseLayout.astro           <head> SEO/GEO, OG/Twitter, manifest, service worker (solo PROD)
@@ -80,6 +80,8 @@ src/
     TimelinePlayer.jsx              Capítulos, play/pausa, velocidad, scrubber
     ProcessHud.jsx                  Presión/caudal en vivo y estado de bombas
     SiteMap.jsx                     Plano 2D clicable
+    HazardSimulator.jsx             Simulador de riesgos especiales: modos, vistas, ficha, pantalla completa
+    HazardHud.jsx                   Concentración vs. diseño/NOAEL, O₂, presión, cuenta regresiva
   data/
     systems.js                 Catálogo: categorías, sistemas, estado (simulator / guide / planned)
     standards.js               Normas NFPA del sitio (la tabla del inicio)
@@ -89,6 +91,8 @@ src/
     firePumpSystem.js          Componentes del bombeo (ES/EN), subsistemas, normas
     sequences.js               28 pasos: instalación, comisionamiento, incendio
     products.js                Marcas de referencia (texto, verify: true)
+    simulators/                Datos de los simuladores de riesgos especiales (cleanAgent(slug), co2, waterMist)
+                               componentes, pasos (instalación → pruebas → incendio), vistas, estado inicial, HUD
   three/
     core/        createViewer (render loop y API), navigation (orbitar/caminar),
                  tours (recorridos), audio
@@ -100,6 +104,11 @@ src/
     hydraulics/  simulation (curva de bomba y setpoints)
     layout.js    Posiciones y rutas: fuente única (DOCK_STATIC / DYNAMIC / OUTBOUND)
     world.js     Registro de objetos dinámicos (incluye dyn.doors)
+    hazards/     engine.js (visor común: selección, línea de tiempo, efectos), kit.js (piezas
+                 genéricas: recinto, cilindros, boquillas, detectores, panel, pulsadores, fuego,
+                 nube de agente, niebla, personas), scenarios/ (cleanAgent, co2, waterMist)
+                 campus.js: campus de data center compartido (edificio de datos, generadores,
+                 turbina, chillers, subestación, caminos, vehículos y personas); cada escenario usa un slot
 scripts/build-seo.mjs          Genera public/llms.txt y public/sitemap.xml desde los datos
 public/.htaccess               HTTPS, caché, MIME y 404 para hosting Apache/LiteSpeed
 ```
@@ -112,11 +121,14 @@ public/.htaccess               HTTPS, caché, MIME y 404 para hosting Apache/Lit
    - regístralo en `src/data/guides/index.js`
    - cambia su estado a `status: 'guide'`
    - la página `/sistemas/<slug>/` se genera sola, y también se actualizan el sitemap, `llms.txt`, el menú y el pie
-3. **Simulador 3D:**
-   - crea la página propia `src/pages/sistemas/<slug>.astro`, siguiendo el modelo de `bombeo-contra-incendio.astro`
-   - crea su experiencia React y su escena en `src/three/`
-   - cambia su estado a `status: 'simulator'`
-   - quita el slug de las guías: `getStaticPaths` solo genera las de estado `guide`
+3. **Simulador 3D (riesgos especiales):**
+   - datos en `src/data/simulators/<id>.js` (componentes, pasos con `install` y `sim`, vistas, `initial`, `hud`, `panelLabels`) y regístralo en `src/data/simulators/index.js` con el slug
+   - escena en `src/three/hazards/scenarios/<id>.js` usando `kit.js` y `ctx.part(id)` por componente; devuelve `update(estado, t, dt)`; regístrala en `scenarios/index.js`
+   - cambia su estado a `status: 'simulator'`: la plantilla `[slug].astro` agrega la sección `#simulador`
+   - los estados se interpolan por variable (`interp: 'perKey'`), así que basta fijar cada valor en los keyframes donde cambia
+   - la escena llama a `buildCampus(ctx, slot)` y devuelve `colliders`, `floorAt` y `snapshot` para que funcionen el modo caminar y el plano del campus
+   - **la experiencia es la misma que la del simulador de bombeo, sin código extra**: `HazardSimulator.jsx` usa el visor común `FireSystemViewer.jsx`, que trae pantalla completa (botón ⤢ o tecla F), sonido, caminar, recorridos (`tours` en los datos), plano, HQ, ayuda inicial y ficha al pasar el mouse
+   - captura la imagen social `public/images/og-<slug>.jpg` (1200×630). La página la usa sola y la agrega al sitemap y al manifest
 4. **Normas nuevas:** agrégalas en `src/data/standards.js`.
 
 ### Simulación logística (`animation/logistics.js`)
@@ -200,7 +212,8 @@ Al publicar una versión con cambios en `sw.js`, sube `VERSION` (hoy `fireapp-v2
 - **Revisión técnica de las guías** (FK-5-1-12, HFC-227ea, CO₂ y agua nebulizada): valores referenciales que debe validar un especialista con la edición NFPA vigente.
 - **ANSUL:** confirmar con el distribuidor en Chile la vigencia de AQUASONIC y la disponibilidad de FM-200 25 bar y SAPPHIRE.
 - **3D:** altura del piso de andén frente al semirremolque (ajuste fino).
-- **Próxima etapa:** simuladores 3D de agentes limpios (data center con SAPPHIRE / FM-200) y CO₂; guías de gases inertes (INERGEN), detección NFPA 72 y cocinas (R-102); evaluaciones.
+- **Simuladores de riesgos especiales:** revisión de especialista de secuencias y valores de ejemplo; prueba de rendimiento en celulares reales.
+- **Próxima etapa:** gases inertes (INERGEN) con guía y simulador, detección NFPA 72 y cocinas (R-102); evaluaciones.
 
 ## Memoria del proyecto
 

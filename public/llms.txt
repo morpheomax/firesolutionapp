@@ -8,12 +8,12 @@
 
 ### Sistemas base agua
 - [Bombeo contra incendio](https://fireapp.innext.cl/sistemas/bombeo-contra-incendio/) (Simulador 3D; NFPA 20, NFPA 22, NFPA 24, NFPA 13, NFPA 72, NFPA 25): Cómo se instala, se prueba y se activa una caseta de bombas NFPA 20 con bomba eléctrica, diésel y jockey para un centro de distribución.
-- [Agua nebulizada](https://fireapp.innext.cl/sistemas/agua-nebulizada/) (Guía técnica; NFPA 750): Agua a presión que sale en gotas muy finas: enfría, desplaza oxígeno junto a la llama y bloquea el calor radiante usando una fracción del agua de un rociador.
+- [Agua nebulizada](https://fireapp.innext.cl/sistemas/agua-nebulizada/) (Simulador 3D; NFPA 750): Agua a presión que sale en gotas muy finas: enfría, desplaza oxígeno junto a la llama y bloquea el calor radiante usando una fracción del agua de un rociador.
 
 ### Agentes limpios y gases
-- [Agente limpio FK-5-1-12](https://fireapp.innext.cl/sistemas/fk-5-1-12/) (Guía técnica; NFPA 2001, NFPA 72): Agente halocarbonado que se almacena líquido y se descarga como gas en 10 segundos, sin residuos ni daño a equipos electrónicos.
-- [HFC-227ea (FM-200)](https://fireapp.innext.cl/sistemas/hfc-227ea/) (Guía técnica; NFPA 2001, NFPA 72): Agente halocarbonado que se descarga en 10 segundos y extingue por absorción de calor. Apto para recintos ocupados, pero con alto potencial de calentamiento global.
-- [Dióxido de carbono (CO₂)](https://fireapp.innext.cl/sistemas/co2/) (Guía técnica; NFPA 12, NFPA 72): Extingue desplazando el oxígeno. Muy eficaz en salas de máquinas, generadores y procesos industriales, pero letal a la concentración de diseño.
+- [Agente limpio FK-5-1-12](https://fireapp.innext.cl/sistemas/fk-5-1-12/) (Simulador 3D; NFPA 2001, NFPA 72): Agente halocarbonado que se almacena líquido y se descarga como gas en 10 segundos, sin residuos ni daño a equipos electrónicos.
+- [HFC-227ea (FM-200)](https://fireapp.innext.cl/sistemas/hfc-227ea/) (Simulador 3D; NFPA 2001, NFPA 72): Agente halocarbonado que se descarga en 10 segundos y extingue por absorción de calor. Apto para recintos ocupados, pero con alto potencial de calentamiento global.
+- [Dióxido de carbono (CO₂)](https://fireapp.innext.cl/sistemas/co2/) (Simulador 3D; NFPA 12, NFPA 72): Extingue desplazando el oxígeno. Muy eficaz en salas de máquinas, generadores y procesos industriales, pero letal a la concentración de diseño.
 - Gases inertes IG-541 / IG-55 (próximamente; NFPA 2001): Reducen el oxígeno a un nivel que apaga el fuego pero permite respirar durante la evacuación.
 
 ### Detección y alarma
@@ -141,6 +141,25 @@ El FK-5-1-12 es un agente halocarbonado que se almacena como líquido y se desca
 - Concentración típica: ≈ 4,2 – 6 %
 - Retención: ≥ 10 min
 
+### Simulador 3D (Sala de servidores protegida con FK-5-1-12)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Levantamiento y sellado del recinto (NFPA 2001 · integridad del recinto)
+2. Montaje de cilindros de FK-5-1-12 (NFPA 2001 · almacenamiento del agente)
+3. Cañería, boquillas y presostato (NFPA 2001 · cálculo hidráulico listado)
+4. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
+5. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
+6. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
+7. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
+8. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
+9. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
+10. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
+11. Detección en la zona 1: alarma (NFPA 72 · alarma)
+12. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
+13. Descarga de FK-5-1-12 en 10 s (NFPA 2001 · tiempo de descarga ≤ 10 s)
+14. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
+15. Ventilación y reposición (NFPA 2001 · reposición del sistema)
+
 ### Cómo funciona
 - Absorbe calor: al vaporizarse y mezclarse con el aire enfría la llama hasta que la combustión no se sostiene.
 - Se usa a baja concentración (cerca de 5 % en volumen), muy por debajo del nivel sin efectos adversos observados (NOAEL 10 %), por lo que es apto para recintos ocupados.
@@ -199,6 +218,25 @@ El HFC-227ea, conocido por la marca FM-200, es un agente halocarbonado que se al
 - Descarga: ≤ 10 s
 - Concentración típica: ≈ 7 % (clase A)
 - NOAEL: 9 %
+
+### Simulador 3D (Sala de servidores protegida con HFC-227ea)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Levantamiento y sellado del recinto (NFPA 2001 · integridad del recinto)
+2. Montaje de cilindros de HFC-227ea (NFPA 2001 · almacenamiento del agente)
+3. Cañería, boquillas y presostato (NFPA 2001 · cálculo hidráulico listado)
+4. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
+5. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
+6. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
+7. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
+8. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
+9. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
+10. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
+11. Detección en la zona 1: alarma (NFPA 72 · alarma)
+12. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
+13. Descarga de HFC-227ea en 10 s (NFPA 2001 · tiempo de descarga ≤ 10 s)
+14. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
+15. Ventilación y reposición (NFPA 2001 · reposición del sistema)
 
 ### Cómo funciona
 - Absorbe calor: al vaporizarse y mezclarse con el aire enfría la llama hasta que la combustión no se sostiene; además interfiere químicamente en la reacción.
@@ -261,6 +299,25 @@ El dióxido de carbono apaga el fuego desplazando el oxígeno del recinto. Es ef
 - Pre-descarga: ≥ 20 s
 - Personas: Recinto evacuado
 
+### Simulador 3D (Sala de grupo electrógeno protegida con CO₂)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Banco de cilindros fuera del riesgo (NFPA 12 · almacenamiento)
+2. Colector: bloqueo, retardo y odorizador (NFPA 12 · válvula de bloqueo y retardo)
+3. Cañería y boquillas (NFPA 12 · cálculo y tiempo de descarga)
+4. Detección térmica, panel y pulsador (NFPA 72)
+5. Alarmas, letreros de peligro y puerta (NFPA 12 · letreros de advertencia)
+6. Cierre automático de persianas (NFPA 12 · aberturas y enclavamientos)
+7. Prueba funcional con el sistema bloqueado (NFPA 12 · pruebas de aceptación, NFPA 72)
+8. Prueba neumática y pesaje de cilindros (NFPA 12 · pruebas e inspección)
+9. Apertura del bloqueo: sistema en servicio (NFPA 12 · procedimiento de bloqueo)
+10. Fuga de combustible sobre el escape (NFPA 110 · pruebas del generador)
+11. Primer detector: alarma (NFPA 72 · alarma)
+12. Confirmación: pre-descarga y evacuación (NFPA 12 · pre-descarga ≥ 20 s)
+13. Descarga de CO₂: nube que baja al piso (NFPA 12 · fuego superficial: descarga ≤ 1 min)
+14. Retención y enfriamiento (NFPA 12 · tiempo de retención)
+15. Bloqueo, ventilación y reingreso seguro (NFPA 12 · reingreso y reposición)
+
 ### Cómo funciona
 - Sofoca: baja el oxígeno del aire (21 %) a un nivel en que la combustión no se sostiene.
 - Enfría: al expandirse sale a muy baja temperatura y forma una nube blanca de hielo seco.
@@ -318,6 +375,24 @@ El agua nebulizada sale a presión por boquillas especiales en gotas muy finas. 
 - Tamaño de gota: Dv0,99 < 1.000 µm
 - Alta presión: ≥ 34,5 bar
 - Personas: Apto ocupados
+
+### Simulador 3D (Turbina-generador protegida con agua nebulizada)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Skid: estanque de agua y nitrógeno (NFPA 750 · suministro y almacenamiento)
+2. Panel de válvulas y reguladores (NFPA 750)
+3. Líneas de acero inoxidable y emisores (NFPA 750 · instalación según listado)
+4. Detección de llama y temperatura, panel (NFPA 72)
+5. Cortes, alarmas y puerta (NFPA 750 · enclavamientos)
+6. Lavado y prueba de presión (NFPA 750 · lavado y prueba hidrostática)
+7. Prueba de descarga y de cortes (NFPA 750 · prueba de aceptación)
+8. Reposición y sistema en servicio (NFPA 750 · inspección y mantención)
+9. Spray de combustible sobre el escape (NFPA 750 · riesgos de maquinaria)
+10. Llama detectada; temperatura confirma (NFPA 72 · detección de llama)
+11. Parada de la turbina y cortes (NFPA 750 · enclavamientos)
+12. Descarga de agua nebulizada (NFPA 750 · desempeño según listado)
+13. Enfriamiento y fin de la descarga (NFPA 750 · duración de la descarga)
+14. Ventilación y reposición (NFPA 750 · reposición)
 
 ### Cómo funciona
 - Enfría: miles de gotas finas tienen una superficie enorme y se evaporan muy rápido, absorbiendo calor de la llama y de los gases calientes.

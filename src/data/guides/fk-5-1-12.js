@@ -3,9 +3,9 @@
 export default {
   slug: 'fk-5-1-12',
   seo: {
-    title: 'Sistema de agente limpio FK-5-1-12 (NFPA 2001): cómo funciona | FireSolutions Academy',
+    title: 'Agente limpio FK-5-1-12 (NFPA 2001): guía y simulador 3D | FireSolutions Academy',
     description:
-      'Guía del agente limpio FK-5-1-12 según NFPA 2001: cómo extingue, componentes, secuencia de descarga en 10 s, concentración de diseño, hermeticidad, instalación y pruebas.',
+      'Guía y simulador 3D del agente limpio FK-5-1-12 (NFPA 2001) protegiendo un data center: componentes, descarga en 10 s, concentración de diseño, hermeticidad, instalación y pruebas.',
   },
   h1: 'Sistema de agente limpio FK-5-1-12: cómo funciona y cómo se instala',
   lead:

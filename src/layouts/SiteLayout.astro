@@ -10,13 +10,14 @@ interface Props {
 	title: string;
 	description?: string;
 	image?: string;
+	imageAlt?: string;
 	jsonLd?: Record<string, unknown>[];
 	noindex?: boolean;
 	wide?: boolean;
 	current?: string;
 	breadcrumbs?: { label: string; href?: string }[];
 }
-const { title, description, image, jsonLd = [], noindex, wide = false, current, breadcrumbs } = Astro.props;
+const { title, description, image, imageAlt, jsonLd = [], noindex, wide = false, current, breadcrumbs } = Astro.props;
 const site = Astro.site ?? new URL('https://fireapp.innext.cl');
 const ld = [...jsonLd];
 if (breadcrumbs?.length) {
@@ -33,7 +34,7 @@ if (breadcrumbs?.length) {
 }
 ---
 
-<BaseLayout title={title} description={description} image={image} jsonLd={ld} noindex={noindex}>
+<BaseLayout title={title} description={description} image={image} imageAlt={imageAlt} jsonLd={ld} noindex={noindex}>
 	<SiteHeader wide={wide} current={current} />
 	<main id="contenido" class="text-slate-900">
 		<slot />

@@ -4,9 +4,9 @@
 export default {
   slug: 'hfc-227ea',
   seo: {
-    title: 'Sistema de agente limpio HFC-227ea (FM-200) según NFPA 2001 | FireSolutions Academy',
+    title: 'Agente limpio HFC-227ea (FM-200) NFPA 2001: guía y simulador 3D | FireSolutions Academy',
     description:
-      'Guía del agente limpio HFC-227ea (FM-200) según NFPA 2001: cómo extingue, componentes, secuencia de descarga en 10 s, concentración de diseño, NOAEL, impacto ambiental, instalación y pruebas.',
+      'Guía y simulador 3D del agente limpio HFC-227ea (FM-200) según NFPA 2001: cómo extingue, descarga en 10 s, concentración de diseño, NOAEL, impacto ambiental, instalación y pruebas.',
   },
   h1: 'Sistema de agente limpio HFC-227ea (FM-200): cómo funciona y cuándo usarlo',
   lead:

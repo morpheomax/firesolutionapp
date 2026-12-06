@@ -3,9 +3,9 @@
 export default {
   slug: 'agua-nebulizada',
   seo: {
-    title: 'Sistema de agua nebulizada (NFPA 750): cómo funciona y dónde se usa | FireSolutions Academy',
+    title: 'Agua nebulizada (NFPA 750): guía y simulador 3D de una turbina | FireSolutions Academy',
     description:
-      'Guía de sistemas de agua nebulizada según NFPA 750: cómo extingue, baja, media y alta presión, fluido simple y doble fluido, componentes, secuencia, criterios de diseño, instalación y pruebas.',
+      'Guía y simulador 3D de agua nebulizada según NFPA 750 protegiendo un turbogenerador: cómo extingue, alta y baja presión, componentes, secuencia, criterios de diseño y pruebas.',
   },
   h1: 'Sistema de agua nebulizada: cómo funciona y dónde se usa',
   lead:

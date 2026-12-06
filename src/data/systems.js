@@ -3,7 +3,8 @@
 // y regístralo en src/data/guides/index.js. Las páginas, el sitemap y llms.txt se generan solos.
 //
 // status:
-//   'simulator' → simulador 3D + guía (página propia en src/pages/sistemas/<slug>.astro)
+//   'simulator' → simulador 3D + guía. Bombeo tiene página propia (src/pages/sistemas/bombeo-contra-incendio.astro);
+//                 los riesgos especiales usan la plantilla [slug].astro + src/data/simulators/
 //   'guide'     → guía técnica publicada; simulador 3D en desarrollo
 //   'planned'   → próximamente (solo aparece en el catálogo)
 
@@ -33,7 +34,7 @@ export const systems = [
   },
   {
     slug: 'fk-5-1-12',
-    status: 'guide',
+    status: 'simulator',
     category: 'gas',
     name: 'Agente limpio FK-5-1-12',
     tagline: 'Inundación total para data centers y salas eléctricas.',
@@ -44,7 +45,7 @@ export const systems = [
   },
   {
     slug: 'hfc-227ea',
-    status: 'guide',
+    status: 'simulator',
     category: 'gas',
     name: 'HFC-227ea (FM-200)',
     tagline: 'El agente limpio más instalado de las últimas décadas.',
@@ -55,7 +56,7 @@ export const systems = [
   },
   {
     slug: 'co2',
-    status: 'guide',
+    status: 'simulator',
     category: 'gas',
     name: 'Dióxido de carbono (CO₂)',
     tagline: 'Inundación total y aplicación local en recintos no ocupados.',
@@ -85,7 +86,7 @@ export const systems = [
   },
   {
     slug: 'agua-nebulizada',
-    status: 'guide',
+    status: 'simulator',
     category: 'water',
     name: 'Agua nebulizada',
     tagline: 'Gotas finas que enfrían y desplazan oxígeno con poca agua.',
@@ -127,3 +128,5 @@ export const systems = [
 export const systemsBySlug = Object.fromEntries(systems.map((s) => [s.slug, s]));
 export const systemUrl = (slug) => `/sistemas/${slug}/`;
 export const hasPage = (s) => s.status !== 'planned';
+/** Sistemas cuya página usa la plantilla de guía ([slug].astro). */
+export const usesGuideTemplate = (s) => hasPage(s) && s.slug !== 'bombeo-contra-incendio';

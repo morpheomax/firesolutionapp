@@ -10,7 +10,7 @@ import { standards } from '../data/standards.js';
 const SITE = 'https://fireapp.innext.cl';
 const title = 'FireSolutions Academy | Sistemas contra incendio NFPA explicados en 3D';
 const description =
-	'Aprende cómo funcionan, se instalan y se activan los sistemas contra incendio según NFPA: bombas y rociadores (NFPA 20, 13), agentes limpios FK-5-1-12 y FM-200 (NFPA 2001), CO₂ (NFPA 12) y agua nebulizada (NFPA 750), con simulador 3D y guías paso a paso.';
+	'Aprende cómo funcionan, se instalan y se activan los sistemas contra incendio según NFPA: bombas y rociadores (NFPA 20, 13), agentes limpios FK-5-1-12 y FM-200 (NFPA 2001), CO₂ (NFPA 12) y agua nebulizada (NFPA 750), con simuladores 3D inmersivos y guías paso a paso.';
 
 const published = systems.filter(hasPage);
 const simulatorUrl = systemUrl('bombeo-contra-incendio') + '#simulador';
@@ -65,7 +65,7 @@ const jsonLd = [
 		'@context': 'https://schema.org',
 		'@type': 'ItemList',
 		name: 'Sistemas contra incendio',
-		itemListElement: published.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${SITE}${systemUrl(s.slug)}` })),
+		itemListElement: published.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.status === 'simulator' ? `${s.name}: guía y simulador 3D` : s.name, url: `${SITE}${systemUrl(s.slug)}` })),
 	},
 	{
 		'@context': 'https://schema.org',

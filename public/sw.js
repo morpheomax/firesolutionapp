@@ -2,7 +2,7 @@
 // - Recursos con hash de /_astro/ (JS, CSS, imágenes): caché primero (inmutables).
 // - Página: red primero, con copia en caché si no hay conexión.
 // - Resto de archivos estáticos: caché y actualización en segundo plano.
-const VERSION = 'fireapp-v2';
+const VERSION = 'fireapp-v3';
 const SHELL = ['/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {

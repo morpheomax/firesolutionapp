@@ -1,5 +1,5 @@
 ---
-// Plantilla común de las guías técnicas (sistemas con status 'guide').
+// Plantilla común de las guías técnicas; si el sistema tiene simulador 3D (src/data/simulators/) lo incluye.
 // El contenido vive en src/data/guides/<slug>.js; esta página solo lo ordena.
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Container from '../../components/site/Container.astro';
@@ -11,11 +11,15 @@ import FaqList from '../../components/site/FaqList.astro';
 import SystemCard from '../../components/site/SystemCard.astro';
 import CategoryIcon from '../../components/site/CategoryIcon.astro';
 import { guides } from '../../data/guides/index.js';
-import { systems, systemsBySlug, categories, hasPage, systemUrl } from '../../data/systems.js';
+import { systems, systemsBySlug, categories, hasPage, systemUrl, usesGuideTemplate } from '../../data/systems.js';
+import { hazardSimSlugs } from '../../data/simulators/index.js';
+import HazardSimulator from '../../components/HazardSimulator.jsx';
+import { getHazardSim } from '../../data/simulators/index.js';
+import { existsSync } from 'node:fs';
 import { standardsById } from '../../data/standards.js';
 
 export function getStaticPaths() {
-	return guides.filter((g) => systemsBySlug[g.slug]?.status === 'guide').map((g) => ({ params: { slug: g.slug }, props: { guide: g } }));
+	return guides.filter((g) => systemsBySlug[g.slug] && usesGuideTemplate(systemsBySlug[g.slug])).map((g) => ({ params: { slug: g.slug }, props: { guide: g } }));
 }
 
 const { guide: g } = Astro.props as { guide: any };
@@ -26,7 +30,9 @@ const pageUrl = `${SITE}${systemUrl(g.slug)}`;
 const related = systems.filter((s) => s.slug !== g.slug && hasPage(s));
 
 const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Sistemas', href: '/#sistemas' }, { label: system.name }];
+const hasSim = system.status === 'simulator' && hazardSimSlugs.includes(g.slug);
 const pageNav = [
+	...(hasSim ? [{ href: '#simulador', label: 'Simulador 3D' }] : []),
 	{ href: '#como-funciona', label: 'Cómo funciona' },
 	{ href: '#componentes', label: 'Componentes' },
 	{ href: '#secuencia', label: 'Secuencia' },
@@ -35,6 +41,12 @@ const pageNav = [
 	{ href: '#seguridad', label: 'Seguridad' },
 	{ href: '#preguntas', label: 'Preguntas' },
 ];
+
+const sim = hasSim ? getHazardSim(g.slug) : null;
+// Imagen social por sistema (captura del simulador); si no existe, la general.
+const ogFile = `/images/og-${g.slug}.jpg`;
+const ogImage = existsSync(`${process.cwd()}/public${ogFile}`) ? ogFile : '/og-image.png';
+const ogAlt = hasSim ? `Simulador 3D: ${sim.title}` : `${system.name}: guía técnica NFPA`;
 
 const org = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Innext Solutions', url: 'https://innext.cl' };
 const jsonLd = [
@@ -46,12 +58,40 @@ const jsonLd = [
 		url: pageUrl,
 		inLanguage: 'es-CL',
 		dateModified: '2026-12-06',
-		learningResourceType: 'Guía técnica',
+		image: `${SITE}${ogImage}`,
+		learningResourceType: hasSim ? ['Guía técnica', 'Simulación interactiva'] : 'Guía técnica',
+		...(hasSim ? { interactivityType: 'mixed' } : {}),
 		educationalLevel: 'Formación técnica y profesional',
 		about: system.standards.map((id: string) => ({ '@type': 'Thing', name: `${standardsById[id].label}: ${standardsById[id].summary}` })),
 		author: org,
 		publisher: org,
 	},
+	...(hasSim
+		? [
+				{
+					'@context': 'https://schema.org',
+					'@type': ['WebApplication', 'LearningResource'],
+					name: `Simulador 3D: ${sim.title}`,
+					url: `${pageUrl}#simulador`,
+					description: `Simulador 3D interactivo de ${system.name}: explora cada componente, camina por el campus, sigue recorridos guiados y reproduce en ${sim.steps.length} pasos la instalación, las pruebas y un incendio con descarga.`,
+					image: `${SITE}${ogImage}`,
+					inLanguage: 'es-CL',
+					applicationCategory: 'EducationalApplication',
+					operatingSystem: 'Web',
+					browserRequirements: 'Navegador moderno con WebGL',
+					isAccessibleForFree: true,
+					offers: { '@type': 'Offer', price: 0, priceCurrency: 'CLP' },
+					interactivityType: 'active',
+					learningResourceType: 'Simulación interactiva',
+					educationalLevel: 'Formación técnica y profesional',
+					audience: { '@type': 'EducationalAudience', educationalRole: 'Ingenieros, técnicos, instaladores, estudiantes y prevencionistas' },
+					teaches: sim.steps.map((st: any) => st.title.es),
+					featureList: ['Pantalla completa', 'Modo caminar en primera persona', 'Recorridos guiados', 'Plano del campus', 'Sonido ambiente', 'Línea de tiempo con instrumentos en vivo', 'Fichas técnicas con referencia NFPA'],
+					about: system.standards.map((id: string) => ({ '@type': 'Thing', name: standardsById[id].label })),
+					publisher: org,
+				},
+			]
+		: []),
 	{
 		'@context': 'https://schema.org',
 		'@type': 'HowTo',
@@ -67,7 +107,7 @@ const jsonLd = [
 ];
 ---
 
-<SiteLayout title={g.seo.title} description={g.seo.description} jsonLd={jsonLd} current={g.slug} breadcrumbs={breadcrumbs}>
+<SiteLayout title={g.seo.title} description={g.seo.description} image={ogImage} imageAlt={ogAlt} jsonLd={jsonLd} current={g.slug} breadcrumbs={breadcrumbs}>
 	<!-- Encabezado -->
 	<section class="border-b border-slate-200 bg-white">
 		<Container class="py-8 sm:py-10">
@@ -89,14 +129,55 @@ const jsonLd = [
 					))
 				}
 			</dl>
-			<p class="mt-4 flex items-start gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-600">
-				<span aria-hidden="true" class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-slate-200 text-[11px] font-bold text-slate-600">i</span>
-				<span>El simulador 3D de este sistema está en desarrollo. Mientras tanto, puedes ver el <a href={systemUrl('bombeo-contra-incendio') + '#simulador'} class="font-medium text-red-600 hover:underline">simulador de bombeo contra incendio</a>.</span>
-			</p>
+{
+				hasSim ? (
+					<a href="#simulador" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-red-700">
+						Abrir el simulador 3D <span aria-hidden="true">↓</span>
+					</a>
+				) : (
+					<p class="mt-4 flex items-start gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-600">
+						<span aria-hidden="true" class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-slate-200 text-[11px] font-bold text-slate-600">i</span>
+						<span>El simulador 3D de este sistema está en desarrollo. Mientras tanto, puedes ver el <a href={systemUrl('bombeo-contra-incendio') + '#simulador'} class="font-medium text-red-600 hover:underline">simulador de bombeo contra incendio</a>.</span>
+					</p>
+				)
+			}
 		</Container>
 	</section>
 
 	<PageNav items={pageNav} />
+
+	{
+		hasSim && (
+			<section id="simulador" class="scroll-mt-28 pt-10 sm:pt-12">
+				<Container wide>
+					<SectionHeading eyebrow="Simulador 3D" title={`Instalación, pruebas e incendio: ${system.name}`} />
+					<p class="mt-3 max-w-3xl text-sm leading-6 text-slate-600">Explora cada componente o reproduce la línea de tiempo: montaje en orden constructivo, pruebas de aceptación y un incendio con detección, pre-descarga, descarga y reposición.</p>
+					<div class="mt-6">
+						<HazardSimulator client:only="react" simId={g.slug} />
+					</div>
+					<div class="mt-6 grid gap-4 lg:grid-cols-2">
+						<div class="rounded-2xl border border-slate-200 bg-white p-5">
+							<h3 class="text-sm font-semibold text-slate-900">Qué puedes hacer en el simulador</h3>
+							<ul class="mt-2 space-y-1.5 text-sm leading-6 text-slate-600">
+								<li><b>Pantalla completa</b> con el botón ⤢ o la tecla <kbd>F</kbd>, para una experiencia inmersiva.</li>
+								<li><b>Caminar</b> en primera persona por el campus (W A S D o flechas; en el celular, con el control táctil).</li>
+								<li><b>Recorridos guiados</b> por el sistema y por el entorno, con pausa y paso a paso.</li>
+								<li><b>Plano del campus</b>: haz clic en él para ir a cualquier punto.</li>
+								<li><b>Sonido ambiente</b>: equipos, alarmas, sirena y descarga del agente.</li>
+								<li><b>Fichas técnicas</b> de cada componente con su referencia NFPA.</li>
+							</ul>
+						</div>
+						<div class="rounded-2xl border border-slate-200 bg-white p-5">
+							<h3 class="text-sm font-semibold text-slate-900">Los {sim.steps.length} pasos de la línea de tiempo</h3>
+							<ol class="mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-slate-600">
+								{sim.steps.map((st: any) => <li>{st.title.es}</li>)}
+							</ol>
+						</div>
+					</div>
+				</Container>
+			</section>
+		)
+	}
 
 	<!-- Cómo funciona -->
 	<section id="como-funciona" class="scroll-mt-28 pt-14 sm:pt-16">

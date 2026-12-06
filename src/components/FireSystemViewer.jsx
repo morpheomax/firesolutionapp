@@ -21,12 +21,47 @@ const PAD = [
   { k: 'down', label: '⤓', col: 1, row: 1, title: 'Bajar' },
 ];
 
+const PUMP_LEGEND = [
+  { label: 'Camión', color: 'bg-orange-500' },
+  { label: 'Grúa', color: 'bg-yellow-400' },
+  { label: 'Personal', color: 'bg-lime-400' },
+  { label: 'Hidrante', color: 'bg-red-500' },
+  { label: 'Red enterrada', color: 'border-sky-400', line: true },
+];
+
+const loadPumpViewer = (host, cbs, { steps, chapterDefs, componentsData }) =>
+  import('../three/core/createViewer.js').then(({ createViewer }) => createViewer(host, { steps, chapterDefs, componentsData, ...cbs }));
+
 /**
- * Envoltorio React del visor three.js (src/three/core/createViewer.js), cargado
- * de forma diferida. Incluye navegación (órbita, caminar, recorridos), plano
- * del sitio, sonido, calidad y pantalla completa.
+ * Envoltorio React del visor three.js, cargado de forma diferida. Incluye
+ * navegación (órbita, caminar, recorridos), plano del sitio, sonido, calidad y
+ * pantalla completa. Es el estándar de todos los simuladores:
+ *   - bombeo: por defecto (src/three/core/createViewer.js + SiteMap)
+ *   - otros sistemas: pasan `loadEngine`, `views`, `renderMap`, `mapTitle`,
+ *     `mapLegend`, `xray={false}`, `soundTitle`, `stepsCount` y `startLabel`.
  */
-export default function FireSystemViewer({ steps, chapterDefs, componentsData, onReady, onSelect, onTick, onStartTimeline, timelineActive, isFullscreen, onToggleFullscreen }) {
+export default function FireSystemViewer({
+  steps,
+  chapterDefs,
+  componentsData,
+  onReady,
+  onSelect,
+  onTick,
+  onStartTimeline,
+  timelineActive,
+  isFullscreen,
+  onToggleFullscreen,
+  loadEngine = loadPumpViewer,
+  views = VIEWS,
+  renderMap,
+  mapTitle = 'Plano del sitio',
+  mapLegend,
+  xray = true,
+  soundTitle = 'Sonido ambiente: bombas, alarma, rociadores, camiones',
+  stepsCount,
+  startLabel = '▶ Ver instalación y activación',
+  extraTools = null,
+}) {
   const hostRef = useRef(null);
   const apiRef = useRef(null);
   const cb = useRef({});
@@ -62,20 +97,24 @@ export default function FireSystemViewer({ steps, chapterDefs, componentsData, o
   useEffect(() => {
     let api = null;
     let cancelled = false;
-    import('../three/core/createViewer.js')
-      .then(({ createViewer }) => {
-        if (cancelled || !hostRef.current) return;
-        api = createViewer(hostRef.current, {
-          steps,
-          chapterDefs,
-          componentsData,
+    loadEngine(
+      hostRef.current,
+      {
           onSelect: (id, src) => cb.current.onSelect?.(id, src),
           onHover: (id) => setHovered(id),
           onTick: (t) => {
             setLive(t);
             cb.current.onTick?.(t);
           },
-        });
+        },
+      { steps, chapterDefs, componentsData },
+    )
+      .then((engine) => {
+        if (cancelled || !hostRef.current) {
+          engine?.dispose();
+          return;
+        }
+        api = engine;
         apiRef.current = api;
         setStatus('ready');
         cb.current.onReady?.(api);
@@ -141,7 +180,7 @@ export default function FireSystemViewer({ steps, chapterDefs, componentsData, o
         <div className="absolute inset-x-2 top-2 z-10 flex flex-col items-end gap-1.5 sm:inset-x-auto sm:right-3 sm:top-3 sm:max-w-[70%] sm:gap-2">
           <div className="flex w-full items-center gap-1.5 sm:w-auto">
           <nav aria-label="Vistas del modelo" className={`no-scrollbar flex min-w-0 flex-1 flex-nowrap gap-1 overflow-x-auto sm:flex-wrap sm:justify-end ${panel}`}>
-            {VIEWS.map((v) => (
+            {views.map((v) => (
               <button
                 key={v.id}
                 type="button"
@@ -209,7 +248,8 @@ export default function FireSystemViewer({ steps, chapterDefs, componentsData, o
             >
               Techo
             </button>
-            <button
+            {extraTools}
+            {xray && (<button
               type="button"
               className={`${btn} ${ghost ? on : off}`}
               title="Mostrar la red enterrada a través del terreno"
@@ -220,11 +260,11 @@ export default function FireSystemViewer({ steps, chapterDefs, componentsData, o
               }}
             >
               Rayos X
-            </button>
+            </button>)}
             <button
               type="button"
               className={`${btn} ${sound ? on : off}`}
-              title="Sonido ambiente: bombas, alarma, rociadores, camiones"
+              title={soundTitle}
               onClick={async () => {
                 const v = !sound;
                 const ok = await api?.setAudio(v);
@@ -270,7 +310,7 @@ export default function FireSystemViewer({ steps, chapterDefs, componentsData, o
               <b>Ficha técnica:</b> haz clic o toca cualquier equipo.
             </li>
             <li>
-              <b>Aprender en orden:</b> «Ver instalación y activación» reproduce los 28 pasos.
+              <b>Aprender en orden:</b> «{startLabel.replace(/^▶\s*/, '')}» reproduce los {stepsCount ?? steps?.length ?? ''} pasos.
             </li>
           </ul>
           <button type="button" className="mt-2 w-full rounded-lg bg-slate-950 py-1.5 text-xs font-semibold text-white" onClick={closeHint}>
@@ -282,16 +322,21 @@ export default function FireSystemViewer({ steps, chapterDefs, componentsData, o
       {status === 'ready' && showMap && (
         <div className="absolute bottom-2 right-2 z-10 w-[min(300px,58%)] overflow-hidden rounded-xl sm:bottom-3 sm:right-3 sm:w-[min(300px,36%)] border border-white/20 bg-slate-900/90 shadow-2xl">
           <div className="flex items-center justify-between px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-300">
-            <span>Plano del sitio</span>
+            <span>{mapTitle}</span>
             <span className="font-normal normal-case tracking-normal text-slate-400">{live?.evacuating ? '⚠ Evacuación en curso' : 'clic para ir'}</span>
           </div>
-          <SiteMap cam={live?.cam} agents={live?.agents} evacuating={live?.evacuating} onPick={(x, z) => api?.teleport(x, z)} />
+          {renderMap ? (
+            renderMap(live, api)
+          ) : (
+            <SiteMap cam={live?.cam} agents={live?.agents} evacuating={live?.evacuating} onPick={(x, z) => api?.teleport(x, z)} />
+          )}
           <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 px-2.5 py-1.5 text-[9px] text-slate-400">
-            <span><i className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-orange-500" />Camión</span>
-            <span><i className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-yellow-400" />Grúa</span>
-            <span><i className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-lime-400" />Personal</span>
-            <span><i className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-red-500" />Hidrante</span>
-            <span><i className="mr-1 inline-block h-1.5 w-2 border-t border-dashed border-sky-400" />Red enterrada</span>
+            {(mapLegend ?? PUMP_LEGEND).map((l) => (
+              <span key={l.label}>
+                <i className={l.line ? `mr-1 inline-block h-1.5 w-2 border-t border-dashed ${l.color}` : `mr-1 inline-block h-1.5 w-1.5 rounded-full ${l.color}`} />
+                {l.label}
+              </span>
+            ))}
           </div>
         </div>
       )}
@@ -359,7 +404,7 @@ export default function FireSystemViewer({ steps, chapterDefs, componentsData, o
           onClick={onStartTimeline}
           className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-red-600 px-4 py-2 text-xs font-semibold sm:bottom-4 sm:px-5 sm:py-2.5 sm:text-sm text-white shadow-[0_10px_30px_rgba(220,38,38,0.35)] transition hover:bg-red-700"
         >
-          ▶ Ver instalación y activación
+          {startLabel}
         </button>
       )}
     </div>
