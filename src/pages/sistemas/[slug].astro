@@ -1,0 +1,388 @@
+---
+// Plantilla común de las guías técnicas; si el sistema tiene simulador 3D (src/data/simulators/) lo incluye.
+// El contenido vive en src/data/guides/<slug>.js; esta página solo lo ordena.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Container from '../../components/site/Container.astro';
+import SectionHeading from '../../components/site/SectionHeading.astro';
+import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
+import PageNav from '../../components/site/PageNav.astro';
+import StatusBadge from '../../components/site/StatusBadge.astro';
+import FaqList from '../../components/site/FaqList.astro';
+import SystemCard from '../../components/site/SystemCard.astro';
+import CategoryIcon from '../../components/site/CategoryIcon.astro';
+import { guides } from '../../data/guides/index.js';
+import { systems, systemsBySlug, categories, hasPage, systemUrl, usesGuideTemplate } from '../../data/systems.js';
+import { hazardSimSlugs } from '../../data/simulators/index.js';
+import HazardSimulator from '../../components/HazardSimulator.jsx';
+import { getHazardSim } from '../../data/simulators/index.js';
+import { existsSync } from 'node:fs';
+import { standardsById } from '../../data/standards.js';
+
+export function getStaticPaths() {
+	return guides.filter((g) => systemsBySlug[g.slug] && usesGuideTemplate(systemsBySlug[g.slug])).map((g) => ({ params: { slug: g.slug }, props: { guide: g } }));
+}
+
+const { guide: g } = Astro.props as { guide: any };
+const SITE = 'https://fireapp.innext.cl';
+const system = systemsBySlug[g.slug];
+const category = categories.find((c) => c.id === system.category);
+const pageUrl = `${SITE}${systemUrl(g.slug)}`;
+const related = systems.filter((s) => s.slug !== g.slug && hasPage(s));
+
+const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Sistemas', href: '/#sistemas' }, { label: system.name }];
+const hasSim = system.status === 'simulator' && hazardSimSlugs.includes(g.slug);
+const pageNav = [
+	...(hasSim ? [{ href: '#simulador', label: 'Simulador 3D' }] : []),
+	{ href: '#como-funciona', label: 'Cómo funciona' },
+	{ href: '#componentes', label: 'Componentes' },
+	{ href: '#secuencia', label: 'Secuencia' },
+	{ href: '#criterios', label: 'Criterios de diseño' },
+	{ href: '#instalacion', label: 'Instalación' },
+	{ href: '#seguridad', label: 'Seguridad' },
+	{ href: '#preguntas', label: 'Preguntas' },
+];
+
+const sim = hasSim ? getHazardSim(g.slug) : null;
+// Imagen social por sistema (captura del simulador); si no existe, la general.
+const ogFile = `/images/og-${g.slug}.jpg`;
+const ogImage = existsSync(`${process.cwd()}/public${ogFile}`) ? ogFile : '/og-image.png';
+const ogAlt = hasSim ? `Simulador 3D: ${sim.title}` : `${system.name}: guía técnica NFPA`;
+
+const org = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Innext Solutions', url: 'https://innext.cl' };
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': ['TechArticle', 'LearningResource'],
+		headline: g.h1,
+		description: g.seo.description,
+		url: pageUrl,
+		inLanguage: 'es-CL',
+		dateModified: '2026-12-06',
+		image: `${SITE}${ogImage}`,
+		learningResourceType: hasSim ? ['Guía técnica', 'Simulación interactiva'] : 'Guía técnica',
+		...(hasSim ? { interactivityType: 'mixed' } : {}),
+		educationalLevel: 'Formación técnica y profesional',
+		about: system.standards.map((id: string) => ({ '@type': 'Thing', name: `${standardsById[id].label}: ${standardsById[id].summary}` })),
+		author: org,
+		publisher: org,
+	},
+	...(hasSim
+		? [
+				{
+					'@context': 'https://schema.org',
+					'@type': ['WebApplication', 'LearningResource'],
+					name: `Simulador 3D: ${sim.title}`,
+					url: `${pageUrl}#simulador`,
+					description: `Simulador 3D interactivo de ${system.name}: explora cada componente, camina por el campus, sigue recorridos guiados y reproduce en ${sim.steps.length} pasos la instalación, las pruebas y un incendio con descarga.`,
+					image: `${SITE}${ogImage}`,
+					inLanguage: 'es-CL',
+					applicationCategory: 'EducationalApplication',
+					operatingSystem: 'Web',
+					browserRequirements: 'Navegador moderno con WebGL',
+					isAccessibleForFree: true,
+					offers: { '@type': 'Offer', price: 0, priceCurrency: 'CLP' },
+					interactivityType: 'active',
+					learningResourceType: 'Simulación interactiva',
+					educationalLevel: 'Formación técnica y profesional',
+					audience: { '@type': 'EducationalAudience', educationalRole: 'Ingenieros, técnicos, instaladores, estudiantes y prevencionistas' },
+					teaches: sim.steps.map((st: any) => st.title.es),
+					featureList: ['Pantalla completa', 'Modo caminar en primera persona', 'Recorridos guiados', 'Plano del campus', 'Sonido ambiente', 'Línea de tiempo con instrumentos en vivo', 'Fichas técnicas con referencia NFPA'],
+					about: system.standards.map((id: string) => ({ '@type': 'Thing', name: standardsById[id].label })),
+					publisher: org,
+				},
+			]
+		: []),
+	{
+		'@context': 'https://schema.org',
+		'@type': 'HowTo',
+		name: `Instalación y pruebas de un sistema de ${system.name}`,
+		inLanguage: 'es-CL',
+		step: g.install.map((s: any, i: number) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: g.faqs.map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+	},
+];
+---
+
+<SiteLayout title={g.seo.title} description={g.seo.description} image={ogImage} imageAlt={ogAlt} jsonLd={jsonLd} current={g.slug} breadcrumbs={breadcrumbs}>
+	<!-- Encabezado -->
+	<section class="border-b border-slate-200 bg-white">
+		<Container class="py-8 sm:py-10">
+			<Breadcrumbs items={breadcrumbs} />
+			<div class="mt-5 flex flex-wrap items-center gap-2">
+				<span class="grid h-7 w-7 place-items-center rounded-lg bg-red-50 text-red-600"><CategoryIcon category={system.category} class="h-4 w-4" /></span>
+				<span class="text-xs text-slate-500">{category?.title}</span>
+				<StatusBadge status={system.status} />
+			</div>
+			<h1 class="mt-3 max-w-3xl text-[1.75rem] font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl">{g.h1}</h1>
+			<p class="mt-4 max-w-3xl text-[15px] leading-7 text-slate-600 sm:text-base sm:leading-8">{g.lead}</p>
+			<dl class="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-4">
+				{
+					g.quickFacts.map((f: any) => (
+						<div class="bg-white p-4">
+							<dt class="text-xs text-slate-500">{f.label}</dt>
+							<dd class="mt-1 text-lg font-semibold tracking-tight text-slate-950">{f.value}</dd>
+						</div>
+					))
+				}
+			</dl>
+{
+				hasSim ? (
+					<a href="#simulador" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-red-700">
+						Abrir el simulador 3D <span aria-hidden="true">↓</span>
+					</a>
+				) : (
+					<p class="mt-4 flex items-start gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-600">
+						<span aria-hidden="true" class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-slate-200 text-[11px] font-bold text-slate-600">i</span>
+						<span>El simulador 3D de este sistema está en desarrollo. Mientras tanto, puedes ver el <a href={systemUrl('bombeo-contra-incendio') + '#simulador'} class="font-medium text-red-600 hover:underline">simulador de bombeo contra incendio</a>.</span>
+					</p>
+				)
+			}
+		</Container>
+	</section>
+
+	<PageNav items={pageNav} />
+
+	{
+		hasSim && (
+			<section id="simulador" class="scroll-mt-28 pt-10 sm:pt-12">
+				<Container wide>
+					<SectionHeading eyebrow="Simulador 3D" title={`Instalación, pruebas e incendio: ${system.name}`} />
+					<p class="mt-3 max-w-3xl text-sm leading-6 text-slate-600">Explora cada componente o reproduce la línea de tiempo: montaje en orden constructivo, pruebas de aceptación y un incendio con detección, pre-descarga, descarga y reposición.</p>
+					<div class="mt-6">
+						<HazardSimulator client:only="react" simId={g.slug} />
+					</div>
+					<div class="mt-6 grid gap-4 lg:grid-cols-2">
+						<div class="rounded-2xl border border-slate-200 bg-white p-5">
+							<h3 class="text-sm font-semibold text-slate-900">Qué puedes hacer en el simulador</h3>
+							<ul class="mt-2 space-y-1.5 text-sm leading-6 text-slate-600">
+								<li><b>Pantalla completa</b> con el botón ⤢ o la tecla <kbd>F</kbd>, para una experiencia inmersiva.</li>
+								<li><b>Caminar</b> en primera persona por el campus (W A S D o flechas; en el celular, con el control táctil).</li>
+								<li><b>Recorridos guiados</b> por el sistema y por el entorno, con pausa y paso a paso.</li>
+								<li><b>Plano del campus</b>: haz clic en él para ir a cualquier punto.</li>
+								<li><b>Sonido ambiente</b>: equipos, alarmas, sirena y descarga del agente.</li>
+								<li><b>Fichas técnicas</b> de cada componente con su referencia NFPA.</li>
+							</ul>
+						</div>
+						<div class="rounded-2xl border border-slate-200 bg-white p-5">
+							<h3 class="text-sm font-semibold text-slate-900">Los {sim.steps.length} pasos de la línea de tiempo</h3>
+							<ol class="mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-slate-600">
+								{sim.steps.map((st: any) => <li>{st.title.es}</li>)}
+							</ol>
+						</div>
+					</div>
+				</Container>
+			</section>
+		)
+	}
+
+	<!-- Cómo funciona -->
+	<section id="como-funciona" class="scroll-mt-28 pt-14 sm:pt-16">
+		<Container>
+			<SectionHeading eyebrow="Cómo funciona" title={g.principle.title} />
+			<ul class="mt-8 grid gap-4 sm:grid-cols-2">
+				{
+					g.principle.points.map((p: string) => (
+						<li class="flex gap-3 rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-6 text-slate-700">
+							<span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
+							{p}
+						</li>
+					))
+				}
+			</ul>
+
+			{
+				g.types && (
+					<>
+						<h3 class="mt-10 text-lg font-semibold text-slate-950">Tipos de sistema</h3>
+						<dl class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+							{g.types.map((t: any) => (
+								<div class="rounded-2xl border border-slate-200 bg-white p-5">
+									<dt class="text-sm font-semibold text-slate-950">{t.title}</dt>
+									<dd class="mt-1 text-sm leading-6 text-slate-600">{t.text}</dd>
+								</div>
+							))}
+						</dl>
+					</>
+				)
+			}
+
+			{
+				g.environment && (
+					<p class="mt-6 flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-6 text-slate-700">
+						<span aria-hidden="true" class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-100 text-[11px] font-bold text-emerald-700">♻</span>
+						<span><strong class="font-semibold text-slate-900">Impacto ambiental. </strong>{g.environment}</span>
+					</p>
+				)
+			}
+
+			<div class="mt-10 grid gap-4 md:grid-cols-2">
+				<div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5">
+					<h3 class="text-sm font-semibold text-emerald-900">Dónde se usa</h3>
+					<ul class="mt-3 space-y-2 text-sm leading-6 text-slate-700">
+						{g.applications.good.map((a: string) => <li class="flex gap-2"><span aria-hidden="true" class="text-emerald-600">✓</span>{a}</li>)}
+					</ul>
+				</div>
+				<div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-5">
+					<h3 class="text-sm font-semibold text-amber-900">Dónde no se recomienda</h3>
+					<ul class="mt-3 space-y-2 text-sm leading-6 text-slate-700">
+						{g.applications.avoid.map((a: string) => <li class="flex gap-2"><span aria-hidden="true" class="text-amber-600">✕</span>{a}</li>)}
+					</ul>
+				</div>
+			</div>
+		</Container>
+	</section>
+
+	<!-- Componentes -->
+	<section id="componentes" class="scroll-mt-28 pt-14 sm:pt-16">
+		<Container>
+			<SectionHeading eyebrow="Componentes" title="Qué hace cada componente" lead={`${g.components.length} componentes, en el orden en que los recorre la señal y el agente.`} />
+			<ol class="mt-8 grid gap-x-8 gap-y-0 overflow-hidden rounded-2xl border border-slate-200 bg-white px-5 md:grid-cols-2">
+				{
+					g.components.map((c: any, i: number) => (
+						<li class="flex gap-3 border-b border-slate-100 py-4">
+							<span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">{i + 1}</span>
+							<div>
+								<h3 class="text-sm font-semibold text-slate-950">{c.name}</h3>
+								<p class="mt-0.5 text-sm leading-6 text-slate-600">{c.fn}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+			{
+				g.reference && (
+					<aside aria-labelledby="ref-title" class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+						<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+							<div>
+								<p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Sistema de referencia</p>
+								<h3 id="ref-title" class="mt-1 text-base font-semibold text-slate-950">{g.reference.brand}</h3>
+							</div>
+							<a href={g.reference.url} target="_blank" rel="noopener nofollow" class="shrink-0 text-sm font-medium text-red-600 hover:underline">Sitio del fabricante ↗</a>
+						</div>
+						<dl class:list={['mt-4 grid gap-3', g.reference.lines.length > 1 && 'sm:grid-cols-2']}>
+							{g.reference.lines.map((l: any) => (
+								<div class="rounded-xl bg-slate-50 p-4">
+									<dt class="text-sm font-semibold text-slate-900">{l.name}</dt>
+									<dd class="mt-1 text-sm leading-6 text-slate-600">{l.text}</dd>
+								</div>
+							))}
+						</dl>
+						<p class="mt-4 text-sm text-slate-600"><span class="font-medium text-slate-800">Alternativas:</span> {g.reference.alternatives}.</p>
+						{g.reference.note && <p class="mt-1 text-sm text-slate-600">{g.reference.note}</p>}
+						<p class="mt-3 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500">Marcas citadas solo como referencia de familias de producto. El diseño se hace con el manual listado (UL / FM) vigente del fabricante y un distribuidor autorizado.</p>
+					</aside>
+				)
+			}
+		</Container>
+	</section>
+
+	<!-- Secuencia -->
+	<section id="secuencia" class="scroll-mt-28 pt-14 sm:pt-16">
+		<Container>
+			<SectionHeading eyebrow="Secuencia de activación" title="Qué pasa, en orden, cuando hay un incendio" lead="Tiempos referenciales: el retardo y las acciones de cada etapa los define el proyecto." />
+			<ol class="relative mt-8 space-y-3 before:absolute before:bottom-4 before:left-[4.75rem] before:top-4 before:hidden before:w-px before:bg-slate-200 sm:space-y-4 sm:before:block">
+				{
+					g.sequence.map((s: any, i: number) => (
+						<li class="relative items-start gap-4 sm:grid sm:grid-cols-[9.5rem_1fr]">
+							<span class="z-10 hidden justify-self-center rounded-full border border-slate-200 bg-white px-2.5 py-1 text-center text-xs font-semibold text-slate-700 shadow-sm sm:block">{s.time}</span>
+							<div class="rounded-2xl border border-slate-200 bg-white p-4">
+								<span class="mb-1.5 inline-block rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 sm:hidden">{s.time}</span>
+								<h3 class="text-sm font-semibold text-slate-950">
+									<span class="mr-1.5 text-red-600">{i + 1}.</span>
+									{s.title}
+								</h3>
+								<p class="mt-1 text-sm leading-6 text-slate-600">{s.text}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</Container>
+	</section>
+
+	<!-- Criterios -->
+	<section id="criterios" class="scroll-mt-28 pt-14 sm:pt-16">
+		<Container>
+			<SectionHeading eyebrow="Criterios de diseño" title="Los números que definen el sistema" lead="Valores de referencia con fin educativo. Verifica la edición vigente de la norma y el manual listado del fabricante." />
+			<div class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+				<table class="w-full text-left text-sm">
+					<thead class="hidden bg-slate-50 text-xs uppercase tracking-wide text-slate-500 sm:table-header-group">
+						<tr><th scope="col" class="px-5 py-3 font-medium">Criterio</th><th scope="col" class="px-5 py-3 font-medium">Valor de referencia</th><th scope="col" class="px-5 py-3 font-medium">Norma</th></tr>
+					</thead>
+					<tbody class="divide-y divide-slate-100">
+						{
+							g.criteria.map((c: any) => (
+								<tr class="grid gap-1 px-5 py-4 sm:table-row sm:p-0">
+									<th scope="row" class="font-semibold text-slate-950 sm:w-56 sm:px-5 sm:py-3.5">{c.label}</th>
+									<td class="leading-6 text-slate-600 sm:px-5 sm:py-3.5">{c.value}</td>
+									<td class="whitespace-nowrap text-xs text-sky-700 sm:px-5 sm:py-3.5">{c.ref}</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</Container>
+	</section>
+
+	<!-- Instalación -->
+	<section id="instalacion" class="scroll-mt-28 pt-14 sm:pt-16">
+		<Container>
+			<SectionHeading eyebrow="Instalación y pruebas" title="Orden de trabajo, de la ingeniería a la entrega" />
+			<ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+				{
+					g.install.map((s: any, i: number) => (
+						<li class="rounded-2xl border border-slate-200 bg-white p-5">
+							<span class="text-xs font-semibold text-red-600">Paso {i + 1}</span>
+							<h3 class="mt-1 text-sm font-semibold text-slate-950">{s.title}</h3>
+							<p class="mt-1 text-sm leading-6 text-slate-600">{s.text}</p>
+						</li>
+					))
+				}
+			</ol>
+		</Container>
+	</section>
+
+	<!-- Seguridad -->
+	<section id="seguridad" class="scroll-mt-28 pt-14 sm:pt-16">
+		<Container>
+			<div class="rounded-2xl border border-red-200 bg-red-50/60 p-6 sm:p-8">
+				<p class="text-xs font-semibold uppercase tracking-[0.16em] text-red-700">Seguridad de las personas</p>
+				<h2 class="mt-1.5 text-2xl font-semibold tracking-tight text-slate-950">Lo que nunca se debe olvidar</h2>
+				<ul class="mt-5 grid gap-3 md:grid-cols-2">
+					{
+						g.safety.map((s: string) => (
+							<li class="flex gap-3 text-sm leading-6 text-slate-800">
+								<span aria-hidden="true" class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-red-600 text-[11px] font-bold text-white">!</span>
+								{s}
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</Container>
+	</section>
+
+	<!-- Preguntas -->
+	<section id="preguntas" class="scroll-mt-28 pt-14 sm:pt-16">
+		<Container>
+			<SectionHeading eyebrow="Preguntas frecuentes" title="Lo esencial, en respuestas cortas" />
+			<div class="mt-8"><FaqList faqs={g.faqs} /></div>
+		</Container>
+	</section>
+
+	<!-- Otros sistemas -->
+	<section class="pt-16 sm:pt-20">
+		<Container>
+			<SectionHeading eyebrow="Sigue aprendiendo" title="Otros sistemas" />
+			<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				{related.map((s) => <SystemCard system={s} />)}
+				<a href="/#sistemas" class="flex flex-col justify-center rounded-2xl border border-dashed border-slate-300 p-5 text-sm font-medium text-slate-600 transition hover:border-slate-400 hover:text-slate-950">Ver todos los sistemas →</a>
+			</div>
+		</Container>
+	</section>
+</SiteLayout>

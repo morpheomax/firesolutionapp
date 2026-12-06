@@ -1,0 +1,444 @@
+# FireSolutions Academy — Sistemas contra incendio NFPA explicados en 3D
+
+> Recurso educativo en español (Chile) de Innext Solutions. Explica cómo funcionan, se instalan y se activan los sistemas contra incendio según las normas NFPA, con simuladores 3D interactivos y guías técnicas. Valores y modelos referenciales; no reemplaza un proyecto de ingeniería.
+
+- Sitio: https://fireapp.innext.cl/
+
+## Sistemas
+
+### Sistemas base agua
+- [Bombeo contra incendio](https://fireapp.innext.cl/sistemas/bombeo-contra-incendio/) (Simulador 3D; NFPA 20, NFPA 22, NFPA 24, NFPA 13, NFPA 72, NFPA 25): Cómo se instala, se prueba y se activa una caseta de bombas NFPA 20 con bomba eléctrica, diésel y jockey para un centro de distribución.
+- [Agua nebulizada](https://fireapp.innext.cl/sistemas/agua-nebulizada/) (Simulador 3D; NFPA 750): Agua a presión que sale en gotas muy finas: enfría, desplaza oxígeno junto a la llama y bloquea el calor radiante usando una fracción del agua de un rociador.
+
+### Agentes limpios y gases
+- [Agente limpio FK-5-1-12](https://fireapp.innext.cl/sistemas/fk-5-1-12/) (Simulador 3D; NFPA 2001, NFPA 72): Agente halocarbonado que se almacena líquido y se descarga como gas en 10 segundos, sin residuos ni daño a equipos electrónicos.
+- [HFC-227ea (FM-200)](https://fireapp.innext.cl/sistemas/hfc-227ea/) (Simulador 3D; NFPA 2001, NFPA 72): Agente halocarbonado que se descarga en 10 segundos y extingue por absorción de calor. Apto para recintos ocupados, pero con alto potencial de calentamiento global.
+- [Dióxido de carbono (CO₂)](https://fireapp.innext.cl/sistemas/co2/) (Simulador 3D; NFPA 12, NFPA 72): Extingue desplazando el oxígeno. Muy eficaz en salas de máquinas, generadores y procesos industriales, pero letal a la concentración de diseño.
+- Gases inertes IG-541 / IG-55 (próximamente; NFPA 2001): Reducen el oxígeno a un nivel que apaga el fuego pero permite respirar durante la evacuación.
+
+### Detección y alarma
+- Detección y alarma (próximamente; NFPA 72): Detectores, pulsadores, notificación y paneles, y su integración con rociadores y agentes de extinción.
+
+### Riesgos especiales
+- Espuma para inflamables (próximamente; NFPA 11): Proporcionadores, cámaras de espuma y monitores para líquidos inflamables.
+- Cocinas comerciales (próximamente; NFPA 17A, NFPA 96): Protección de campanas, ductos y equipos de cocción con agente químico húmedo.
+- Extintores portátiles (próximamente; NFPA 10): Clases A, B, C, D y K, distancias de recorrido e inspección mensual.
+
+## Bombeo contra incendio — simulador 3D (https://fireapp.innext.cl/sistemas/bombeo-contra-incendio/)
+
+Caseta de bombas NFPA 20 (bomba eléctrica, diésel y jockey), estanque NFPA 22, red privada enterrada NFPA 24 con hidrantes y conexión de bomberos, riser y rociadores ESFR NFPA 13 en una bodega de racks altos, y alarma NFPA 72.
+- Base de diseño del ejemplo: 1500 gpm a 120 psi
+- Setpoints didácticos de ejemplo: jockey arranca 140 psi / para 150 psi; bomba eléctrica arranca 135 psi; bomba diésel arranca 125 psi.
+
+### Normas
+- NFPA 20: Instalación de bombas estacionarias contra incendio.
+- NFPA 22: Estanques de agua para protección contra incendio.
+- NFPA 24: Redes privadas de servicio contra incendio y accesorios.
+- NFPA 13: Instalación de sistemas de rociadores.
+- NFPA 72: Código nacional de alarma y señalización de incendios.
+- NFPA 25: Inspección, prueba y mantención de sistemas base agua.
+- NFPA 70: Alimentación eléctrica de bombas contra incendio (art. 695).
+- Referencia Chile: Complementar con OGUC, DS 594 y exigencias de la autoridad local y aseguradora.
+
+### A · Instalación
+1. Obras civiles y fundaciones: Se construyen la losa de la caseta, los pedestales de inercia de cada bomba, la canaleta de drenaje y la fundación anular del estanque. La caseta queda separada del edificio protegido (≥ 15,3 m) o con barrera cortafuego. (NFPA 20 · ubicación y protección de la sala de bombas; NFPA 22 · fundaciones de estanques)
+2. Montaje del estanque apernado: Los anillos de paneles apernados se montan de arriba hacia abajo con gatos; antes del techo se instala la bajada de succión con placa antivórtice (≥ 2 D, a D/2 del fondo). Luego escalera con jaula, indicador de nivel, rebalse y venteo. (NFPA 22 · estanques de acero apernado (AWWA D103); NFPA 20 · placa antivórtice en succión desde estanque)
+3. Llenado y prueba de estanqueidad: El estanque se llena y se verifica que no existan filtraciones. El volumen útil cubre 1.500 gpm durante 90 min más chorros de manguera, por sobre la placa antivórtice. (NFPA 22 · pruebas de estanques; NFPA 13 · duración de abastecimiento)
+4. Estructura de la caseta: Muros, louvers de aire de combustión, puerta, iluminación normal y de emergencia y calefacción (≥ 4,4 °C). El techo se mantiene oculto en el visor para observar el interior. (NFPA 20 · sala de bombas: calefacción, iluminación, ventilación y drenaje)
+5. Montaje y alineación de bombas: Los conjuntos bomba-driver sobre bastidor se izan con grúa a sus pedestales, se nivelan y se rellenan con grout. Luego se verifica la alineación del acople con láser, después de conectar la cañería y sin tensiones de tubería. (NFPA 20 · bomba listada, driver y acople; NFPA 20 · alineación del acople en campo)
+6. Cañería de succión: Desde la tobera del estanque: OS&Y supervisada, header de 10" y ramales con ≥ 10 D rectos entre el último codo (en plano paralelo al eje) y la brida. Reducción excéntrica plana arriba para no atrapar aire. No se permiten mariposas a menos de 15 m de la brida de succión. (NFPA 20 · cañería y accesorios de succión; NFPA 20 · válvulas en la succión)
+7. Descarga, retención y control: En cada bomba: ampliación 6"→8", manómetro, válvula de alivio (sólo diésel, ENTRE bomba y check), check y válvula indicadora de control. Alivio de circulación ¾" en la eléctrica y purga de aire automática ½" en ambas carcasas. Coplas ranuradas rígidas en el colector y coplas FLEXIBLES en la descarga de cada bomba, el pasamuro, la salida del estanque y la bajada al sistema para absorber vibración y movimiento. (NFPA 20 · cañería de descarga y válvulas; NFPA 20 · válvula de alivio de presión; NFPA 20 · alivio de circulación y purga de aire)
+8. Lazo de prueba y medidor: Válvula de control (normalmente cerrada y supervisada), medidor de caudal con tramos rectos según fabricante y header exterior con 6 × 2½" para probar hasta 150 % del caudal nominal. (NFPA 20 · dispositivos de medición y header de prueba)
+9. Sistemas del motor diésel: Estanque de combustible (1 gal/HP + 5 % + 5 %) con contención, escape con fuelle, silenciador y salida al exterior, dos bancos de baterías y lazo de enfriamiento desde la descarga de la bomba con coladores, solenoide y válvulas. (NFPA 20 · motores diésel: combustible, escape, baterías y enfriamiento)
+10. Controladores y sensado: Controladores listados para bomba contra incendio (eléctrico, diésel y jockey), alimentación eléctrica y cableado del motor. Cada controlador tiene su propia línea de sensado de ½" con dos checks con orificio de 3/32" separadas ≥ 1,5 m. (NFPA 20 · controladores eléctricos y diésel; NFPA 20 · líneas de sensado de presión; NFPA 70 · alimentación de bombas contra incendio)
+11. Red privada enterrada: Zanja bajo la línea de congelamiento, cañería de hierro dúctil con bloques de anclaje en codos y tees, PIV en la acometida al edificio (≥ 12 m del muro) e hidrantes con válvula auxiliar. (NFPA 24 · redes privadas: profundidad, anclajes, válvulas e hidrantes)
+12. Riser y válvula de alarma: Riser con válvula de control supervisada, válvula de alarma con cámara de retardo y manómetros, interruptor de flujo, drenaje principal de 2", campana hidráulica exterior y conexión de bomberos (FDC) con check y goteo automático del lado sistema. (NFPA 13 · riser, válvula de alarma, drenaje principal; NFPA 13 · conexión de bomberos)
+13. Red de rociadores ESFR: Troncal y ramales colgados, arriostramiento sísmico y rociadores ESFR K-25 colgantes a 3,0 × 2,5 m (≤ 9,3 m² por rociador), con deflector a 0,15–0,45 m bajo el techo y ≥ 0,9 m sobre el almacenamiento. (NFPA 13 · rociadores ESFR para almacenamiento; NFPA 13 · colgadores y arriostramiento sísmico)
+14. Alarma y supervisión: Panel de alarma (NFPA 72) con sirenas estroboscópicas, señales de las bombas (en marcha, falla de fase/energía, falla de controlador) e interruptores de supervisión en todas las válvulas de control. (NFPA 72 · supervisión y alarma de flujo; NFPA 20 · señales remotas del controlador)
+
+### B · Comisionamiento
+1. Lavado de la red enterrada: Antes de conectar los rociadores se lava la red privada con el caudal requerido hasta que el agua salga limpia, para retirar piedras y residuos de la instalación. (NFPA 24 · lavado de la red)
+2. Prueba hidrostática: La red y los rociadores se prueban a 200 psi (13,8 bar) durante 2 horas sin pérdidas, o a 50 psi sobre la presión máxima si ésta supera 150 psi. (NFPA 13 / NFPA 24 · prueba hidrostática)
+3. Prueba de aceptación · bomba eléctrica: Con el lazo de prueba se registran churn, 100 % y 150 % del caudal. A caudal cero la presión neta no debe superar 140 % de la nominal y a 150 % debe ser ≥ 65 %. Curva de ejemplo: 140 / 120 / 90 psi. (NFPA 20 · prueba de aceptación en campo; NFPA 20 · características de la curva de bomba)
+4. Prueba de aceptación · bomba diésel: Se repite la curva con el motor diésel y se verifica la válvula de alivio: 121 % del churn (169 psi) + succión estática (10 psi) = 179 psi > 175 psi del sistema, por eso el alivio es obligatorio y descarga visible al cono. (NFPA 20 · prueba de aceptación; NFPA 20 · válvula de alivio en drivers diésel)
+5. Puesta en servicio · AUTO: Válvulas abiertas y supervisadas, controladores en AUTO. La jockey presuriza hasta 150 psi (churn + estática) y se detiene. Arranques de ejemplo: jockey 140, eléctrica 135, diésel 125 psi. (NFPA 20 Anexo A · ajuste de presiones de arranque; NFPA 25 · inspección y prueba periódica)
+
+### C · Incendio
+1. Sistema en reposo: Red presurizada a 150 psi, todas las válvulas abiertas y supervisadas, controladores en AUTO y panel normal. (NFPA 25 · condición normal)
+2. Inicio del fuego en rack: Un pallet de cartón en el nivel inferior se enciende. El fuego sube por el espacio de flujo del rack y la capa de gases calientes se acumula bajo el techo. (NFPA 13 · protección de almacenamiento en racks)
+3. Operan los rociadores ESFR: La ampolla de 74 °C se rompe y el ESFR descarga gotas de alta energía que penetran la pluma y suprimen el fuego. Se abre un segundo rociador. La presión de la red comienza a caer. (NFPA 13 · criterio de diseño ESFR (12 rociadores))
+4. Alarma de flujo · arranca jockey: La clapeta de la válvula de alarma se levanta: el interruptor de flujo envía la señal al panel en ≤ 90 s y suena la campana hidráulica. A 140 psi arranca la jockey, pero no alcanza a compensar el caudal. (NFPA 72 · señal de flujo de agua; NFPA 13 · alarma local de flujo)
+5. Arranque automático · bomba eléctrica: A 135 psi el controlador arranca la bomba eléctrica. El agua fluye desde el estanque hasta los rociadores abiertos y la presión se recupera sobre la curva de la bomba. La parada es manual (o temporizada si existe parada automática). (NFPA 20 · arranque automático por presión; NFPA 20 · parada manual / temporizador mínimo)
+6. Falla de la red eléctrica: Se pierde la alimentación: la bomba eléctrica y la jockey se detienen, el controlador indica falla de energía y la sala queda con iluminación de emergencia. La presión vuelve a caer. (NFPA 20 · confiabilidad de la fuente de energía; NFPA 20 · señal de falla de energía)
+7. Arranque automático · bomba diésel: A 125 psi el controlador diésel arranca el motor alternando las dos baterías (ciclos de 15 s). El motor toma carga, el lazo de enfriamiento opera y la presión se restablece sin depender de la red eléctrica. (NFPA 20 · controlador diésel: ciclos de arranque; NFPA 20 · baterías y enfriamiento del motor)
+8. Bomberos conectan al FDC: El carro bomba llega, conecta dos líneas de 2½" a la conexión siamesa e impulsa agua al sistema a través de la check del FDC, reforzando la presión en los rociadores operando. (NFPA 13 · conexión de bomberos (FDC))
+9. Fuego suprimido: El ESFR suprime el fuego antes de que se propague. Bomberos verifican la extinción; luego se cierra la válvula de control, se drena, se reemplazan los rociadores operados y el sistema vuelve a servicio (NFPA 25). (NFPA 25 · restauración del sistema después de operar)
+
+### Componentes
+
+#### Obras y almacenamiento
+- Obras civiles y fundaciones (Civil works and foundations; NFPA 20, NFPA 22): Soportan bombas, estanque y cañerías sin asentamientos ni vibraciones transmitidas.
+- Estanque apernado de agua contra incendio (Bolted fire water storage tank; NFPA 22, NFPA 25): Almacena el volumen exclusivo para incendio cuando la red pública no es suficiente o confiable.
+- Placa antivórtice en toma de succión (Anti-vortex plate at suction outlet; NFPA 20, NFPA 22): Evita la formación de vórtices y el ingreso de aire a la succión, permitiendo usar casi todo el volumen del estanque.
+
+#### Caseta de bombas
+- Caseta de bombas (Pump house; NFPA 20): Protege los equipos y mantiene condiciones de operación: temperatura, ventilación, iluminación y drenaje.
+- Cañería y header de succión 10" (10" suction piping and header; NFPA 20): Lleva el agua desde el estanque hasta las bombas con bajas pérdidas y sin atrapar aire.
+- Válvulas OS&Y de succión supervisadas (Supervised OS&Y suction valves; NFPA 20, NFPA 25): Aíslan el estanque y cada bomba; el vástago visible indica si están abiertas.
+- Reducción excéntrica 10" × 8" (10" × 8" eccentric reducer; NFPA 20): Adapta la succión a la brida de la bomba sin crear bolsas de aire.
+- Bomba principal eléctrica split-case (Electric split-case main fire pump; NFPA 20, NFPA 70): Entrega el caudal y la presión de diseño cuando cae la presión del sistema.
+- Bomba de respaldo con motor diésel (Diesel-driven backup fire pump; NFPA 20): Garantiza la operación del sistema ante falla de la energía eléctrica.
+- Bomba jockey de mantenimiento de presión (Pressure maintenance (jockey) pump; NFPA 20): Compensa pequeñas fugas para que las bombas principales no arranquen innecesariamente.
+- Manómetros de succión, descarga y sistema (Suction, discharge and system gauges; NFPA 20): Permiten leer las condiciones de operación y comprobar la curva de la bomba.
+- Válvula automática de purga de aire (Automatic air release valve; NFPA 20): Elimina el aire acumulado en la carcasa de bombas de control automático.
+- Válvula de alivio de circulación (casing relief) (Circulation (casing) relief valve; NFPA 20): Mantiene un caudal mínimo para que la bomba eléctrica no se recaliente operando a churn.
+- Válvula de alivio de presión 5" (diésel) (5" pressure relief valve (diesel); NFPA 20): Limita la presión cuando el driver diésel puede superar la presión nominal de los componentes.
+- Válvulas de retención de descarga (Discharge check valves; NFPA 20): Impiden el retorno de flujo a una bomba detenida cuando otra fuente presuriza el sistema.
+- Válvulas de control indicadoras de descarga (Indicating discharge control valves; NFPA 20, NFPA 25): Permiten aislar cada bomba y la salida al sistema para mantención sin vaciar la red.
+- Colector de descarga 8" (8" discharge manifold; NFPA 20): Une las descargas de las bombas y la jockey y distribuye hacia el sistema y el lazo de prueba.
+- Coplas ranuradas rígidas (Rigid grooved couplings; NFPA 13, NFPA 20): Unen spools y accesorios de forma rápida, permitiendo desmontar para mantención.
+- Coplas ranuradas flexibles (Flexible grooved couplings; NFPA 13, NFPA 20, NFPA 22, NFPA 24): Permiten un movimiento controlado de la cañería: absorben la vibración al impulsar el agua, la dilatación, el asentamiento diferencial y los desplazamientos sísmicos.
+- Medidor de caudal del lazo de prueba (Test loop flow meter; NFPA 20, NFPA 25): Mide el caudal durante las pruebas para trazar la curva real de la bomba.
+- Lazo y header de prueba 6 × 2½" (Test loop and 6 × 2½" header; NFPA 20, NFPA 25): Permite descargar el caudal de prueba (hasta 150 %) al exterior sin afectar la red protegida.
+- Salida al sistema y pasada de losa (System outlet and floor penetration; NFPA 20, NFPA 24): Conecta la caseta con la red privada enterrada.
+
+#### Sistemas diésel
+- Estanque de combustible diésel (Diesel fuel tank; NFPA 20, NFPA 37): Almacena el combustible para la autonomía requerida del motor.
+- Sistema de escape diésel (Diesel exhaust system; NFPA 20, NFPA 37): Conduce los gases de combustión al exterior sin sobrecalentar la sala.
+- Dos bancos de baterías de arranque (Two starting battery units; NFPA 20): Dan redundancia al arranque del motor diésel.
+- Lazo de enfriamiento del motor (Engine cooling water loop; NFPA 20): Enfría el motor diésel con agua tomada de la descarga de la propia bomba.
+
+#### Control y alarma
+- Controladores de bombas contra incendio (Fire pump controllers; NFPA 20, NFPA 70, UL 218): Arrancan las bombas automáticamente por presión y supervisan energía, fases y alarmas.
+- Líneas de sensado de presión ½" (½" pressure sensing lines; NFPA 20): Llevan la presión del sistema al transductor de cada controlador.
+- Interruptores de supervisión de válvulas (Valve tamper switches; NFPA 72, NFPA 25): Avisan al panel si una válvula de control se cierra parcialmente.
+- Interruptor de flujo tipo paleta (Vane-type waterflow switch; NFPA 13, NFPA 72): Detecta flujo en el riser y envía la alarma de incendio.
+- Panel de alarma de incendio y notificación (Fire alarm control panel and notification; NFPA 72): Recibe alarmas de flujo, supervisión de válvulas y señales de bombas, y activa sirenas y estrobos.
+
+#### Red y edificio
+- Red privada enterrada en anillo (Underground private loop; NFPA 24): Distribuye el agua alrededor del sitio hacia hidrantes y la acometida del edificio.
+- Bloques de anclaje (Thrust blocks; NFPA 24): Resisten el empuje hidráulico en codos, tees y extremos de la red enterrada.
+- Válvula de poste indicador (PIV) (Post indicator valve (PIV); NFPA 24, NFPA 25): Permite cerrar la acometida del edificio desde el exterior y ver su posición.
+- Hidrantes de patio (Yard hydrants; NFPA 24, NFPA 291): Abastecen a bomberos y chorros exteriores; sirven además para el lavado de la red.
+- Conexión de bomberos (FDC) (Fire department connection (FDC); NFPA 13): Permite que el carro bomba impulse agua al sistema de rociadores.
+- Riser del sistema húmedo (Wet system riser; NFPA 13): Eleva el agua desde la acometida hasta la troncal de rociadores.
+- Válvula de alarma (alarm check) y trim (Alarm check valve and trim; NFPA 13, NFPA 25): Detecta flujo sostenido y acciona la campana hidráulica y la alarma; aísla la red de oleadas.
+- Drenaje principal 2" (2" main drain; NFPA 13, NFPA 25): Vacía el sistema y permite la prueba de drenaje principal para comprobar el abastecimiento.
+- Campana hidráulica exterior (Exterior water motor gong; NFPA 13): Da una alarma local audible sin necesidad de energía eléctrica.
+- Troncal y ramales de rociadores (Sprinkler cross main and branch lines; NFPA 13): Distribuye el agua bajo la cubierta hasta cada rociador.
+- Colgadores y arriostramiento sísmico (Hangers and seismic bracing; NFPA 13): Sostienen la red y limitan su movimiento en un sismo.
+- Rociadores ESFR K-25 colgantes (K-25 pendent ESFR sprinklers; NFPA 13, FM DS 2-0): Suprimen fuegos de almacenamiento alto sin necesidad de rociadores en racks.
+- Bodega protegida (Protected warehouse; NFPA 13): Edificio que recibe la protección; en la vista se muestra en corte.
+- Racks de almacenamiento (Storage racks; NFPA 13): Definen el riesgo y el criterio de diseño de los rociadores.
+- Andenes de carga (Loading docks; NFPA 13): Contexto operativo del centro de distribución.
+
+## Agente limpio FK-5-1-12 — guía técnica (https://fireapp.innext.cl/sistemas/fk-5-1-12/)
+
+El FK-5-1-12 es un agente halocarbonado que se almacena como líquido y se descarga como gas. Inunda el recinto en 10 segundos, apaga el fuego principalmente absorbiendo calor y no deja residuos, por lo que es habitual en data centers, salas eléctricas y archivos.
+
+- Norma: NFPA 2001
+- Descarga: ≤ 10 s
+- Concentración típica: ≈ 4,2 – 6 %
+- Retención: ≥ 10 min
+
+### Simulador 3D (Sala de servidores protegida con FK-5-1-12)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Levantamiento y sellado del recinto (NFPA 2001 · integridad del recinto)
+2. Montaje de cilindros de FK-5-1-12 (NFPA 2001 · almacenamiento del agente)
+3. Cañería, boquillas y presostato (NFPA 2001 · cálculo hidráulico listado)
+4. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
+5. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
+6. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
+7. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
+8. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
+9. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
+10. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
+11. Detección en la zona 1: alarma (NFPA 72 · alarma)
+12. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
+13. Descarga de FK-5-1-12 en 10 s (NFPA 2001 · tiempo de descarga ≤ 10 s)
+14. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
+15. Ventilación y reposición (NFPA 2001 · reposición del sistema)
+
+### Cómo funciona
+- Absorbe calor: al vaporizarse y mezclarse con el aire enfría la llama hasta que la combustión no se sostiene.
+- Se usa a baja concentración (cerca de 5 % en volumen), muy por debajo del nivel sin efectos adversos observados (NOAEL 10 %), por lo que es apto para recintos ocupados.
+- Es dieléctrico y no deja residuos: los equipos electrónicos pueden volver a operar después de ventilar.
+- Bajo impacto ambiental: no daña la capa de ozono y su potencial de calentamiento global es cercano a 1.
+
+### Componentes
+- Cilindro de agente con válvula: Guarda el FK-5-1-12 líquido presurizado con nitrógeno (25, 42 o 70 bar según la línea) y lo libera al abrir la válvula.
+- Actuador eléctrico y manual: Solenoide comandado por el panel de liberación; el actuador manual permite la descarga local.
+- Manómetro y supervisor de presión: Muestra la presión del cilindro y avisa al panel si baja por una fuga.
+- Manguera de descarga y colector: Unen uno o varios cilindros con la red de cañerías; con varios cilindros se usan válvulas de retención.
+- Cañería calculada: Diámetros definidos con el software listado del fabricante (flujo bifásico) para descargar en 10 s.
+- Boquillas 180° / 360°: Distribuyen el agente de forma homogénea; su ubicación y altura máxima vienen del listado.
+- Panel de liberación (NFPA 72): Recibe la detección, gestiona alarmas, retardo y aborto, y energiza el actuador.
+- Detección en zona cruzada: Dos detectores (o zonas) deben confirmar el fuego antes de descargar, para evitar descargas por una sola falsa alarma.
+- Pulsador de descarga y de aborto: Descarga manual inmediata, o pausa de la cuenta regresiva mientras se mantiene presionado.
+- Sirena, estrobo y letrero: Avisan la pre-descarga y la descarga; el letrero luminoso impide entrar con agente en el recinto.
+- Presostato de descarga: Confirma al panel que el agente fluye y activa el letrero de "agente descargado".
+- Hermeticidad y venteo: Sellos de pasadas y compuertas; el venteo de alivio protege muros y cielos de la variación de presión.
+
+### Secuencia de activación
+1. [T0] Detección en la zona 1: El panel da alarma de primera etapa: notificación local y aviso a la central de monitoreo.
+2. [T0 + s] Confirmación en la zona 2: Con dos zonas en alarma comienza la pre-descarga: sirena y estrobo, corte del aire acondicionado, cierre de compuertas y, si se definió, apagado de equipos.
+3. [Retardo] Cuenta regresiva de evacuación: Típicamente 30 s para que las personas salgan. Mantener el pulsador de aborto detiene la cuenta.
+4. [Fin del retardo] Apertura del cilindro: El panel energiza el solenoide y la válvula del cilindro abre.
+5. [≤ 10 s] Descarga: El agente se vaporiza en las boquillas y alcanza la concentración de diseño. El presostato confirma la descarga y se enciende el letrero.
+6. [≥ 10 min] Retención: El recinto sellado mantiene la concentración mientras se enfría todo. Nadie entra.
+7. [Después] Ventilación y reposición: Se ventila, se investiga la causa, se recargan los cilindros y se repone el sistema.
+
+### Criterios de diseño
+- Concentración mínima de diseño: Concentración de extinción × factor de seguridad: 1,2 (clase A), 1,3 (clase B), 1,35 (clase C). (NFPA 2001)
+- Tiempo de descarga: 95 % de la concentración mínima de diseño en 10 s o menos. (NFPA 2001)
+- Tiempo de retención: Normalmente 10 min o lo necesario para que responda el personal; se verifica con prueba de hermeticidad. (NFPA 2001 Anexo C)
+- Exposición de personas: Diseñar bajo el NOAEL (10 % para FK-5-1-12) en recintos normalmente ocupados. (NFPA 2001)
+- Cantidad de agente: Según volumen neto y temperatura mínima del recinto, considerando la altitud. (NFPA 2001)
+- Mantención: Verificar cantidad y presión de los cilindros cada 6 meses; inspección anual completa. (NFPA 2001)
+
+### Seguridad
+- Evacuar durante la pre-descarga y no volver a entrar hasta ventilar el recinto.
+- Si el fuego no se apaga rápido, el calor descompone el agente y genera fluoruro de hidrógeno: por eso la descarga debe ser de 10 s.
+- Señalizar todos los accesos e instruir al personal sobre la alarma de pre-descarga.
+- Bloquear el disparo (procedimiento de bloqueo) antes de trabajar en la sala o en el sistema.
+
+### Sistema de referencia: ANSUL (Johnson Controls) (marca citada como referencia; verificar listado vigente)
+- SAPPHIRE 25 bar: Cilindros cargados a 25 bar (360 psi) a 21 °C, para salas de servidores, eléctricas y de control.
+- SAPPHIRE PLUS 70 bar: Mayor presión de almacenamiento: permite cañerías más largas y cilindros centralizados para varios recintos.
+- SAPPHIRE Compact: Unidad de baja presión para proteger tableros y gabinetes eléctricos pequeños.
+- Alternativas: Fike, Kidde Fire Systems, Chemetron
+- Nota: "Novec 1230" es el nombre comercial con que se introdujo el agente; hoy se ofrece bajo la denominación genérica FK-5-1-12.
+
+## HFC-227ea (FM-200) — guía técnica (https://fireapp.innext.cl/sistemas/hfc-227ea/)
+
+El HFC-227ea, conocido por la marca FM-200, es un agente halocarbonado que se almacena como gas licuado presurizado con nitrógeno. Se descarga en 10 segundos, apaga el fuego absorbiendo calor y no deja residuos. Fue el reemplazo más usado del halón 1301 en salas de servidores y salas eléctricas.
+
+- Norma: NFPA 2001
+- Descarga: ≤ 10 s
+- Concentración típica: ≈ 7 % (clase A)
+- NOAEL: 9 %
+
+### Simulador 3D (Sala de servidores protegida con HFC-227ea)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Levantamiento y sellado del recinto (NFPA 2001 · integridad del recinto)
+2. Montaje de cilindros de HFC-227ea (NFPA 2001 · almacenamiento del agente)
+3. Cañería, boquillas y presostato (NFPA 2001 · cálculo hidráulico listado)
+4. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
+5. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
+6. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
+7. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
+8. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
+9. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
+10. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
+11. Detección en la zona 1: alarma (NFPA 72 · alarma)
+12. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
+13. Descarga de HFC-227ea en 10 s (NFPA 2001 · tiempo de descarga ≤ 10 s)
+14. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
+15. Ventilación y reposición (NFPA 2001 · reposición del sistema)
+
+### Cómo funciona
+- Absorbe calor: al vaporizarse y mezclarse con el aire enfría la llama hasta que la combustión no se sostiene; además interfiere químicamente en la reacción.
+- Se usa a baja concentración (cerca de 7 % en volumen), bajo su NOAEL de 9 %, por lo que es apto para recintos normalmente ocupados.
+- No conduce electricidad ni deja residuos: protege equipos electrónicos, archivos y bienes que el agua dañaría.
+- No daña la capa de ozono, pero su potencial de calentamiento global es alto (cerca de 3.200 veces el del CO₂) y permanece décadas en la atmósfera.
+
+### Componentes
+- Cilindro de agente con válvula: Guarda el HFC-227ea licuado y presurizado con nitrógeno, y lo libera al abrir la válvula.
+- Actuador eléctrico y manual: Solenoide comandado por el panel de liberación; el actuador manual permite la descarga local.
+- Manómetro y supervisor de presión: Muestra la presión del cilindro y avisa al panel si baja por una fuga.
+- Manguera de descarga y colector: Unen los cilindros con la red de cañerías; en baterías se usan válvulas de retención.
+- Válvulas direccionales: En sistemas de varios recintos, dirigen el agente solo al recinto afectado.
+- Cañería calculada: Diámetros definidos con el software listado del fabricante (flujo bifásico) para descargar en 10 s.
+- Boquillas 180° / 360°: Distribuyen el agente de forma homogénea; su ubicación y altura máxima vienen del listado.
+- Panel de liberación (NFPA 72): Recibe la detección, gestiona alarmas, retardo y aborto, y energiza el actuador.
+- Detección en zona cruzada: Dos detectores (o zonas) deben confirmar el fuego antes de descargar.
+- Pulsador de descarga y de aborto: Descarga manual inmediata, o pausa de la cuenta regresiva mientras se mantiene presionado.
+- Sirena, estrobo y letrero: Avisan la pre-descarga y la descarga; el letrero luminoso impide entrar con agente en el recinto.
+- Hermeticidad y venteo: Sellos de pasadas y compuertas; el venteo de alivio protege muros y cielos de la variación de presión.
+
+### Secuencia de activación
+1. [T0] Detección en la zona 1: El panel da alarma de primera etapa: notificación local y aviso a la central de monitoreo.
+2. [T0 + s] Confirmación en la zona 2: Comienza la pre-descarga: sirena y estrobo, corte del aire acondicionado, cierre de compuertas y apagado de equipos si se definió.
+3. [Retardo] Cuenta regresiva de evacuación: Típicamente 30 s. Mantener el pulsador de aborto detiene la cuenta.
+4. [Fin del retardo] Apertura del cilindro: El panel energiza el solenoide; en sistemas de varios recintos abre también la válvula direccional del recinto.
+5. [≤ 10 s] Descarga: El agente se vaporiza en las boquillas y alcanza la concentración de diseño. El presostato confirma la descarga y se enciende el letrero.
+6. [≥ 10 min] Retención: El recinto sellado mantiene la concentración. Nadie entra.
+7. [Después] Ventilación y reposición: Se ventila, se investiga la causa, se recarga el agente y se repone el sistema.
+
+### Criterios de diseño
+- Concentración mínima de diseño: Concentración de extinción × factor de seguridad: 1,2 (clase A), 1,3 (clase B), 1,35 (clase C). En clase A suele quedar cerca de 7 %. (NFPA 2001)
+- Tiempo de descarga: 95 % de la concentración mínima de diseño en 10 s o menos. (NFPA 2001)
+- Tiempo de retención: Normalmente 10 min; se verifica con prueba de hermeticidad (door fan). (NFPA 2001 Anexo C)
+- Exposición de personas: NOAEL 9 % y LOAEL 10,5 %. En recintos normalmente ocupados, diseñar bajo el NOAEL. (NFPA 2001)
+- Cantidad de agente: Según volumen neto, temperatura mínima del recinto y altitud. (NFPA 2001)
+- Mantención: Verificar cantidad y presión de los cilindros cada 6 meses; inspección anual completa. (NFPA 2001)
+
+### Seguridad
+- Evacuar durante la pre-descarga y no volver a entrar hasta ventilar el recinto.
+- Si el fuego no se apaga rápido, el calor descompone el agente y genera fluoruro de hidrógeno: por eso la descarga debe ser de 10 s.
+- Señalizar todos los accesos e instruir al personal sobre la alarma de pre-descarga.
+- Bloquear el disparo antes de trabajar en la sala o en el sistema, y nunca liberar el agente a la atmósfera en pruebas.
+
+### Impacto ambiental
+El HFC-227ea es un hidrofluorocarbono (HFC). La Enmienda de Kigali al Protocolo de Montreal establece la reducción gradual de las HFC, lo que puede afectar la disponibilidad y el costo de las recargas. Muchos proyectos nuevos eligen FK-5-1-12 o gases inertes; los sistemas existentes siguen siendo válidos con mantención adecuada.
+
+### Sistema de referencia: ANSUL (Johnson Controls) (marca citada como referencia; verificar listado vigente)
+- ANSUL FM-200 25 bar: Sistema de HFC-227ea listado UL y aprobado FM para fuegos clase A, B y C, con almacenamiento hasta 25 bar.
+- AUTOPULSE: Paneles de detección y liberación del mismo fabricante, usados para comandar la descarga.
+- Alternativas: Fike, Kidde Fire Systems, Chemetron
+- Nota: FM-200 es marca registrada de Chemours. Según el fabricante, la versión de 25 bar no se comercializa en Norteamérica: verificar la disponibilidad en Chile.
+
+## Dióxido de carbono (CO₂) — guía técnica (https://fireapp.innext.cl/sistemas/co2/)
+
+El dióxido de carbono apaga el fuego desplazando el oxígeno del recinto. Es eficaz, limpio y no conduce electricidad, pero a la concentración de diseño es letal. Por eso se usa en recintos no ocupados y con medidas de seguridad estrictas.
+
+- Norma: NFPA 12
+- Concentración mínima: 34 %
+- Pre-descarga: ≥ 20 s
+- Personas: Recinto evacuado
+
+### Simulador 3D (Sala de grupo electrógeno protegida con CO₂)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Banco de cilindros fuera del riesgo (NFPA 12 · almacenamiento)
+2. Colector: bloqueo, retardo y odorizador (NFPA 12 · válvula de bloqueo y retardo)
+3. Cañería y boquillas (NFPA 12 · cálculo y tiempo de descarga)
+4. Detección térmica, panel y pulsador (NFPA 72)
+5. Alarmas, letreros de peligro y puerta (NFPA 12 · letreros de advertencia)
+6. Cierre automático de persianas (NFPA 12 · aberturas y enclavamientos)
+7. Prueba funcional con el sistema bloqueado (NFPA 12 · pruebas de aceptación, NFPA 72)
+8. Prueba neumática y pesaje de cilindros (NFPA 12 · pruebas e inspección)
+9. Apertura del bloqueo: sistema en servicio (NFPA 12 · procedimiento de bloqueo)
+10. Fuga de combustible sobre el escape (NFPA 110 · pruebas del generador)
+11. Primer detector: alarma (NFPA 72 · alarma)
+12. Confirmación: pre-descarga y evacuación (NFPA 12 · pre-descarga ≥ 20 s)
+13. Descarga de CO₂: nube que baja al piso (NFPA 12 · fuego superficial: descarga ≤ 1 min)
+14. Retención y enfriamiento (NFPA 12 · tiempo de retención)
+15. Bloqueo, ventilación y reingreso seguro (NFPA 12 · reingreso y reposición)
+
+### Cómo funciona
+- Sofoca: baja el oxígeno del aire (21 %) a un nivel en que la combustión no se sostiene.
+- Enfría: al expandirse sale a muy baja temperatura y forma una nube blanca de hielo seco.
+- No conduce electricidad ni deja residuos, y penetra en equipos y espacios de difícil acceso.
+- Es más pesado que el aire: se acumula en fosos, subterráneos y zonas bajas, donde sigue siendo peligroso después de la descarga.
+
+### Componentes
+- Batería de cilindros o estanque refrigerado: Almacena el CO₂ líquido: cilindros de alta presión o un estanque de baja presión con equipo de frío.
+- Cilindro piloto y actuadores: El actuador (eléctrico, neumático o manual) abre el piloto, y su presión abre el resto de la batería.
+- Válvulas selectoras: Permiten que una misma batería proteja varios riesgos, dirigiendo el CO₂ solo al que tiene fuego.
+- Válvula de bloqueo (lock-out): Válvula supervisada que se cierra para mantención o cuando hay personas dentro e impide que el CO₂ llegue al recinto.
+- Retardo neumático: Retiene la descarga al menos 20 s después de la alarma de pre-descarga, para evacuar.
+- Sirena neumática: Suena con la propia presión del CO₂, por lo que funciona aunque falle la energía eléctrica.
+- Odorizante: Agrega un olor característico al CO₂ para detectar su presencia, ya que es incoloro e inodoro.
+- Cañería y boquillas: Boquillas de inundación o de aplicación local, con cañería de acero calculada; todo puesto a tierra.
+- Disparos de presión: Cierran compuertas, ventanas y puertas con la presión del CO₂ para mantener la concentración.
+- Panel de liberación (NFPA 72): Recibe la detección y los pulsadores, activa las alarmas y comanda el actuador.
+- Pesaje de cilindros: Básculas o pesaje periódico para detectar pérdida de agente.
+- Venteo y señalética: El venteo de alivio protege el recinto de la sobrepresión. Los letreros de advertencia van en cada acceso.
+
+### Secuencia de activación
+1. [T0] Detección: Un detector o un pulsador manual da alarma en el panel.
+2. [T0 + s] Pre-descarga: Alarma audible y visual en el recinto, corte de ventilación, cierre de compuertas y parada de equipos.
+3. [≥ 20 s] Retardo de evacuación: Las personas abandonan el recinto. Si la válvula de bloqueo está cerrada, el CO₂ no puede entrar.
+4. [Disparo] Apertura de la batería: El actuador abre el cilindro piloto y este abre los demás. El CO₂ pasa por la válvula selectora del riesgo.
+5. [≤ 1 min] Descarga: En fuegos superficiales se alcanza la concentración de diseño en un minuto. La sirena neumática suena y el odorizante marca el gas.
+6. [≥ 20 min] Retención: En fuegos profundos (por ejemplo, papel o aislación eléctrica) la concentración se mantiene al menos 20 minutos.
+7. [Después] Ventilación y rescate: Se ventila mecánicamente. Solo se ingresa con equipo de respiración autónomo, revisando zonas bajas.
+
+### Criterios de diseño
+- Concentración mínima: 34 % para fuegos superficiales; más según el combustible (factor de conversión de material). (NFPA 12)
+- Fuegos profundos: 50 a 75 % según el material, con retención de al menos 20 min. (NFPA 12)
+- Tiempo de descarga: Superficiales: ≤ 1 min. Profundos: ≤ 7 min, con 30 % alcanzado a los 2 min. (NFPA 12)
+- Aplicación local: Descarga mínima de 30 s sobre el riesgo. (NFPA 12)
+- Seguridad de personas: Válvula de bloqueo supervisada, retardo ≥ 20 s, alarma de pre-descarga, odorizante y letreros. (NFPA 12)
+- Mantención: Pesar los cilindros cada 6 meses; reponer si pierden más de 10 % del contenido. (NFPA 12)
+
+### Seguridad
+- A la concentración de diseño el CO₂ es letal; desde cerca de 7–10 % provoca pérdida de conciencia en pocos minutos.
+- Nunca ingresar a un recinto descargado sin equipo de respiración autónomo, y revisar fosos y subterráneos.
+- Cerrar la válvula de bloqueo antes de trabajar dentro del recinto o en el sistema.
+- Capacitar a todo el personal para reconocer la alarma de pre-descarga y evacuar de inmediato.
+
+### Sistema de referencia: ANSUL (Johnson Controls) (marca citada como referencia; verificar listado vigente)
+- High Pressure Carbon Dioxide System: Baterías de cilindros de alta presión para inundación total y aplicación local, diseñadas según NFPA 12. El fabricante las limita a recintos no ocupados.
+- Mangueras manuales de CO₂: Carretes con manguera alimentados por la misma batería, para ataque manual sobre equipos.
+- Alternativas: Chemetron, Kidde Fire Systems
+- Nota: Los componentes principales deben ser del mismo fabricante e instalarlos un distribuidor autorizado y certificado.
+
+## Agua nebulizada — guía técnica (https://fireapp.innext.cl/sistemas/agua-nebulizada/)
+
+El agua nebulizada sale a presión por boquillas especiales en gotas muy finas. Así enfría mucho más rápido que un rociador, desplaza oxígeno junto a la llama y bloquea el calor radiante, usando una fracción del agua. Se usa donde el agua de un rociador sería excesiva o dañina: turbinas, salas de máquinas, generadores y edificios patrimoniales.
+
+- Norma: NFPA 750
+- Tamaño de gota: Dv0,99 < 1.000 µm
+- Alta presión: ≥ 34,5 bar
+- Personas: Apto ocupados
+
+### Simulador 3D (Turbina-generador protegida con agua nebulizada)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Skid: estanque de agua y nitrógeno (NFPA 750 · suministro y almacenamiento)
+2. Panel de válvulas y reguladores (NFPA 750)
+3. Líneas de acero inoxidable y emisores (NFPA 750 · instalación según listado)
+4. Detección de llama y temperatura, panel (NFPA 72)
+5. Cortes, alarmas y puerta (NFPA 750 · enclavamientos)
+6. Lavado y prueba de presión (NFPA 750 · lavado y prueba hidrostática)
+7. Prueba de descarga y de cortes (NFPA 750 · prueba de aceptación)
+8. Reposición y sistema en servicio (NFPA 750 · inspección y mantención)
+9. Spray de combustible sobre el escape (NFPA 750 · riesgos de maquinaria)
+10. Llama detectada; temperatura confirma (NFPA 72 · detección de llama)
+11. Parada de la turbina y cortes (NFPA 750 · enclavamientos)
+12. Descarga de agua nebulizada (NFPA 750 · desempeño según listado)
+13. Enfriamiento y fin de la descarga (NFPA 750 · duración de la descarga)
+14. Ventilación y reposición (NFPA 750 · reposición)
+
+### Cómo funciona
+- Enfría: miles de gotas finas tienen una superficie enorme y se evaporan muy rápido, absorbiendo calor de la llama y de los gases calientes.
+- Desplaza oxígeno: al evaporarse, el agua se expande en vapor y diluye el oxígeno justo en la zona del fuego.
+- Bloquea el calor radiante: la nube de gotas protege las superficies vecinas y a las personas del calor.
+- Usa poca agua: reduce el daño por agua y el tamaño del estanque frente a un sistema de rociadores convencional.
+
+### Componentes
+- Suministro de agua: Estanque de agua limpia, red o cilindros de agua presurizada, con la calidad que exige el fabricante.
+- Unidad de bombeo o cilindros de gas: Bombas de desplazamiento positivo en alta presión, o cilindros de nitrógeno que impulsan el agua.
+- Filtros: Indispensables: las boquillas tienen orificios muy pequeños. Van en la succión y antes de cada boquilla o sección.
+- Cañería de acero inoxidable: Tubos de pequeño diámetro resistentes a la presión y a la corrosión, que no generan partículas.
+- Válvulas de sección: Abren el agua solo hacia la zona con fuego en sistemas zonificados o de diluvio.
+- Boquillas: Abiertas (diluvio) o automáticas con ampolla. Su presión, separación y altura vienen del listado.
+- Línea de gas atomizador: En sistemas de doble fluido, lleva el nitrógeno que fragmenta el agua en la boquilla.
+- Panel de liberación (NFPA 72): Recibe la detección y abre las válvulas de sección o arranca la unidad de bombeo.
+- Detectores: Humo, calor o llama según el riesgo; en sistemas de diluvio suelen trabajar en zona cruzada.
+- Presostatos y flujostatos: Confirman la descarga y supervisan la presión del sistema.
+- Conexiones de prueba y drenaje: Permiten probar el sistema, lavarlo y vaciarlo sin desmontar cañerías.
+
+### Secuencia de activación
+1. [T0] Detección: Un detector (o la ampolla de una boquilla automática) detecta el fuego y el panel da alarma.
+2. [T0 + s] Acciones previas: Se detienen el equipo y el suministro de combustible y, si se definió, la ventilación del recinto.
+3. [Disparo] Apertura y arranque: Abre la válvula de la sección y arranca la unidad de bombeo, o se abren los cilindros de gas.
+4. [Segundos] Descarga: La niebla llena la zona: enfría, desplaza oxígeno junto a la llama y protege del calor radiante.
+5. [Según listado] Duración: La descarga continúa el tiempo exigido por el ensayo de fuego del listado, a veces por ciclos.
+6. [Después] Reposición: Se drena, se limpian los filtros, se rellena el suministro y se repone el sistema.
+
+### Criterios de diseño
+- Definición de agua nebulizada: El 99 % del volumen de agua en gotas menores de 1.000 µm a la presión mínima de operación (Dv0,99). (NFPA 750)
+- Clases de presión: Baja ≤ 12,1 bar · Media 12,1–34,5 bar · Alta ≥ 34,5 bar. (NFPA 750)
+- Diseño por ensayo: Separación, altura, presión y caudal de las boquillas salen del listado probado para ese riesgo; no se extrapolan. (NFPA 750)
+- Duración del suministro: La exigida por el listado y el ensayo de fuego del fabricante. (NFPA 750)
+- Calidad del agua: Agua limpia según el fabricante, con filtración en la succión y en la red. (NFPA 750)
+- Inspección y mantención: Inspección periódica de filtros, boquillas, bombas o cilindros, y pruebas de funcionamiento según NFPA 750 y el manual. (NFPA 750)
+
+### Seguridad
+- El agua nebulizada es apta para recintos ocupados, pero en sistemas de doble fluido con nitrógeno se debe evaluar la baja de oxígeno en recintos pequeños.
+- Las líneas de alta presión pueden superar 100 bar: despresurizar antes de cualquier intervención.
+- Coordinar la parada del equipo y del combustible antes o durante la descarga para evitar la reignición.
+- No modificar boquillas, alturas ni separaciones sin revisar el listado del fabricante.
+
+### Sistema de referencia: ANSUL (Johnson Controls) (marca citada como referencia; verificar listado vigente)
+- AQUASONIC: Sistema de doble fluido (agua y nitrógeno) con boquilla atomizadora, orientado a fuegos clase B en recintos cerrados. Opera a menor presión que los sistemas de alta presión.
+- Alternativas: Marioff HI-FOG, FOGTEC
+- Nota: La información pública de AQUASONIC es de su lanzamiento: confirmar con el distribuidor ANSUL su vigencia, su listado y la edición NFPA 750 que cumple.
+
+## Uso y atribución
+Contenido educativo; puede citarse indicando "FireSolutions Academy (fireapp.innext.cl)". Verificar siempre la edición NFPA adoptada por la autoridad competente y los catálogos vigentes de los fabricantes.

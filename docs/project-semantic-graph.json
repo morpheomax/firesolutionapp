@@ -2,21 +2,106 @@
   "project": {
     "name": "firesolutions_app",
     "purpose": "Plataforma educativa para visualizar, explicar e interactuar con sistemas contra incendio normados por NFPA y referencias reales de fabricantes.",
-    "stack": ["Astro", "React", "Three.js", "Tailwind CSS", "pnpm"],
+    "stack": [
+      "Astro",
+      "React",
+      "Three.js",
+      "Tailwind CSS",
+      "pnpm"
+    ],
     "entryRoute": "/",
-    "activeLanguageMode": "bilingual-technical"
+    "activeLanguageMode": "bilingual-technical",
+    "productionUrl": "https://fireapp.innext.cl",
+    "deployment": "static dist/ (pnpm build) uploaded to hosting; HTTPS required for service worker",
+    "status": {
+      "updated": "2026-12-06",
+      "done": [
+        "module 01 3D + timeline",
+        "logistics with outbound dock 0",
+        "minimalist responsive UI",
+        "SEO/GEO (JSON-LD, llms.txt, robots, sitemap)",
+        "PWA manifest + sw.js",
+        "multi-system site: catalog home + /sistemas/<slug>/ pages",
+        "guides FK-5-1-12 (NFPA 2001) and CO2 (NFPA 12)",
+        "site UI kit src/components/site",
+        ".htaccess + 404 + sitemap auto-generated",
+        "guides HFC-227ea (FM-200) and water mist (NFPA 750)",
+        "ANSUL (Johnson Controls) as the reference manufacturer: reference block per guide + refLine on cards",
+        "stage closed: 1 simulator + 4 guides",
+        "3D simulators for special hazards: FK-5-1-12 and HFC-227ea (data center), CO2 (generator room, lock-out valve), water mist (gas turbine-generator enclosure, twin fluid)",
+        "shared hazards engine src/three/hazards (engine.js + kit.js + scenarios/*) with timeline install → commissioning → fire",
+        "timeline per-key interpolation option (interp: 'perKey') for hazard simulators",
+        "shared data center campus environment for hazard simulators (src/three/hazards/campus.js, slots serverHall/genRoom/turbine)",
+        "one viewer standard: FireSystemViewer shared by pump and hazard simulators (fullscreen F, sound, walk, tours, campus map, HQ, hint, hover)",
+        "SEO/GEO for simulators: per-system OG images, WebApplication JSON-LD, sitemap images, manifest shortcuts per simulator, sw fireapp-v3"
+      ],
+      "pending": [
+        "verify Organization url innext.cl and isAccessibleForFree/'gratuito'",
+        "test native fullscreen + PWA install on iOS/Android",
+        "deploy + Search Console sitemap",
+        "dock floor height",
+        "specialist review of guide values (FK-5-1-12, HFC-227ea, CO2, water mist)",
+        "confirm with ANSUL Chile: AQUASONIC is current; FM-200 25 bar and SAPPHIRE are available",
+        "guides: inert gases (INERGEN), NFPA 72 detection, kitchens (R-102)",
+        "specialist review of simulator sequences and example values (concentrations, delays, pressures)",
+        "mobile performance check of hazard simulators on real devices",
+        "next stage: inert gases (INERGEN) guide + simulator, NFPA 72 detection, kitchens (R-102)",
+        "possible future module: mining site environment (user option, not chosen for now)"
+      ]
+    },
+    "siteMap": {
+      "/": "catalog of systems",
+      "/sistemas/bombeo-contra-incendio/": "3D simulator + guide",
+      "/sistemas/fk-5-1-12/": "guide + 3D simulator (#simulador)",
+      "/sistemas/co2/": "guide + 3D simulator (#simulador)",
+      "/sistemas/hfc-227ea/": "guide + 3D simulator (#simulador)",
+      "/sistemas/agua-nebulizada/": "guide + 3D simulator (#simulador)"
+    },
+    "referenceManufacturer": {
+      "specialHazards": "ANSUL (Johnson Controls), text only with verify note",
+      "lines": {
+        "fk-5-1-12": "SAPPHIRE 25 bar / PLUS 70 bar / Compact",
+        "hfc-227ea": "ANSUL FM-200 25 bar + AUTOPULSE",
+        "co2": "High Pressure Carbon Dioxide System",
+        "agua-nebulizada": "AQUASONIC (verify)",
+        "gases-inertes": "INERGEN",
+        "cocinas-comerciales": "R-102"
+      },
+      "alternatives": "Fike, Kidde, Chemetron; water mist: Marioff HI-FOG, FOGTEC"
+    }
   },
   "knowledgeDomains": [
     {
       "id": "nfpa-standards",
       "label": "Normativa NFPA",
-      "concepts": ["NFPA 13", "NFPA 20", "NFPA 22", "NFPA 24", "NFPA 25"],
+      "concepts": [
+        "NFPA 13",
+        "NFPA 20",
+        "NFPA 22",
+        "NFPA 24",
+        "NFPA 25",
+        "NFPA 70",
+        "NFPA 72"
+      ],
       "role": "Base normativa del contenido tecnico actual"
     },
     {
       "id": "brands",
       "label": "Fabricantes y marcas",
-      "concepts": ["SPP", "Clarke", "Tornatech", "ANSUL", "Simplex", "Notifier"],
+      "concepts": [
+        "SPP",
+        "Clarke",
+        "Tornatech",
+        "Tyco",
+        "Victaulic",
+        "Potter",
+        "Notifier",
+        "Simplex",
+        "Viking",
+        "Reliable",
+        "Chemetron",
+        "ANSUL"
+      ],
       "role": "Referencias activas del modulo 1 y roadmap de futuros modulos"
     }
   ],
@@ -29,22 +114,227 @@
     {
       "source": "src/pages/index.astro",
       "target": "src/components/FirePumpLearningExperience.jsx",
-      "relation": "hydrates the educational experience shell with client:load inside a compact glass-style landing layout"
+      "relation": "renders the learning shell with client:only=\"react\" (WebGL, no SSR)"
     },
     {
       "source": "src/components/FirePumpLearningExperience.jsx",
-      "target": "src/components/FirePumpSystem3D.jsx",
-      "relation": "embeds the reusable 3D viewer while keeping selection controlled from the React shell"
+      "target": "src/components/FireSystemViewer.jsx",
+      "relation": "embeds the 3D viewer; drives selection, focus, flow and timeline mode through the viewer API"
     },
     {
       "source": "src/components/FirePumpLearningExperience.jsx",
-      "target": "src/data/firePumpSystem.js",
-      "relation": "renders bilingual product, subsystem and component metadata"
+      "target": "src/components/TimelinePlayer.jsx",
+      "relation": "chapter/step player for mode install-operate"
     },
     {
-      "source": "src/components/FirePumpSystem3D.jsx",
+      "source": "src/components/FirePumpLearningExperience.jsx",
+      "target": "src/components/ProcessHud.jsx",
+      "relation": "live pressure/flow/pump status HUD fed by viewer onTick"
+    },
+    {
+      "source": "src/components/FireSystemViewer.jsx",
+      "target": "src/three/core/createViewer.js",
+      "relation": "lazy import() of the framework-agnostic three.js viewer"
+    },
+    {
+      "source": "src/three/core/createViewer.js",
+      "target": "src/three/world.js",
+      "relation": "builds the scene from builders/* using layout.js as single source of truth"
+    },
+    {
+      "source": "src/three/core/createViewer.js",
+      "target": "src/three/animation/timeline.js",
+      "relation": "deterministic, scrubbable timeline from data/sequences.js"
+    },
+    {
+      "source": "src/three/animation/timeline.js",
+      "target": "src/three/hydraulics/simulation.js",
+      "relation": "keyframed system state (pressure, flow, pumps, alarms)"
+    },
+    {
+      "source": "src/data/firePumpSystem.js",
+      "target": "src/data/products.js",
+      "relation": "component cards include brand references (text only, verify:true)"
+    },
+    {
+      "source": "src/three/animation/logistics.js",
+      "target": "src/three/builders/actors.js",
+      "relation": "spawns articulated trucks, cars, forklifts and articulated workers"
+    },
+    {
+      "source": "src/three/animation/logistics.js",
+      "target": "world.dyn.doors",
+      "relation": "opens swing doors by proximity and dock roll-up doors while a truck is docked"
+    },
+    {
+      "source": "src/three/animation/logistics.js",
+      "target": "src/three/hydraulics/simulation.js",
+      "relation": "alarm/fire state triggers evacuation to the assembly point"
+    },
+    {
+      "source": "src/three/core/createViewer.js",
+      "target": "src/three/core/navigation.js",
+      "relation": "first-person walk with site colliders; camera position opens nearby doors"
+    },
+    {
+      "source": "src/three/core/createViewer.js",
+      "target": "src/three/core/tours.js",
+      "relation": "guided camera tours (water path, NFPA 24 loop, warehouse)"
+    },
+    {
+      "source": "src/three/core/createViewer.js",
+      "target": "src/three/core/audio.js",
+      "relation": "spatial WebAudio for pumps, alarms, sprinklers and reverse beepers"
+    },
+    {
+      "source": "src/components/FireSystemViewer.jsx",
+      "target": "src/components/SiteMap.jsx",
+      "relation": "clickable site plan with live agents and camera"
+    },
+    {
+      "source": "src/data/firePumpSystem.js",
+      "target": "flexibleCouplings",
+      "relation": "flexible grooved couplings card (NFPA 13/20/22/24)"
+    },
+    {
+      "source": "src/three/layout.js",
+      "target": "src/three/animation/logistics.js",
+      "relation": "DOCK_STATIC/DOCK_DYNAMIC/DOCK_OUTBOUND drive truck spawning; dock 0 outbound loaded by forklift F3"
+    },
+    {
+      "source": "src/pages/index.astro",
+      "target": "src/data/sequences.js",
+      "relation": "renders 28 steps as indexable HTML + HowTo JSON-LD"
+    },
+    {
+      "source": "src/pages/index.astro",
       "target": "src/data/firePumpSystem.js",
-      "relation": "reads shared component metadata for ids, colors and labels"
+      "relation": "components by subsystem, standards, stats"
+    },
+    {
+      "source": "src/layouts/BaseLayout.astro",
+      "target": "public/sw.js",
+      "relation": "registers service worker only in PROD"
+    },
+    {
+      "source": "src/layouts/BaseLayout.astro",
+      "target": "public/manifest.webmanifest",
+      "relation": "PWA manifest, icons, OG image"
+    },
+    {
+      "source": "astro.config.mjs",
+      "target": "https://fireapp.innext.cl",
+      "relation": "site url for canonical/OG"
+    },
+    {
+      "source": "src/data/systems.js",
+      "target": "src/pages/index.astro",
+      "relation": "catalog by category with status simulator/guide/planned"
+    },
+    {
+      "source": "src/data/guides/index.js",
+      "target": "src/pages/sistemas/[slug].astro",
+      "relation": "getStaticPaths renders one guide page per system with status 'guide'"
+    },
+    {
+      "source": "src/pages/sistemas/bombeo-contra-incendio.astro",
+      "target": "src/components/FirePumpLearningExperience.jsx",
+      "relation": "hosts the 3D simulator island"
+    },
+    {
+      "source": "src/layouts/SiteLayout.astro",
+      "target": "src/components/site/",
+      "relation": "header, footer, breadcrumbs JSON-LD; shared UI kit"
+    },
+    {
+      "source": "scripts/build-seo.mjs",
+      "target": "public/llms.txt + public/sitemap.xml",
+      "relation": "generated from systems/guides/pump data on pnpm build"
+    },
+    {
+      "source": "src/data/guides/*.js",
+      "target": "src/pages/sistemas/[slug].astro",
+      "relation": "reference block (ANSUL) + optional environment note rendered per guide"
+    },
+    {
+      "source": "src/pages/sistemas/[slug].astro",
+      "target": "src/components/HazardSimulator.jsx",
+      "relation": "renders #simulador with client:only=\"react\" when status==='simulator' and slug in hazardSimSlugs"
+    },
+    {
+      "source": "src/components/HazardSimulator.jsx",
+      "target": "src/data/simulators/index.js",
+      "relation": "getHazardSim(slug): components, steps (3 chapters), views, initial state, HUD meters, panel labels"
+    },
+    {
+      "source": "src/components/HazardSimulator.jsx",
+      "target": "src/three/hazards/engine.js",
+      "relation": "loadEngine prop: lazy import() of createHazardViewer, rendered inside FireSystemViewer"
+    },
+    {
+      "source": "src/three/hazards/engine.js",
+      "target": "src/three/hazards/scenarios/index.js",
+      "relation": "SCENARIOS[sim.scenario](ctx) builds the scene with part(id) groups and returns update(state, t, dt)"
+    },
+    {
+      "source": "src/three/hazards/scenarios/*",
+      "target": "src/three/hazards/kit.js",
+      "relation": "generic parts: room, cylinders, nozzles, detectors, releasing panel, stations, strobes, signs, door, damper, genset, racks, fire/smoke, agent cloud, mist, evacuating person"
+    },
+    {
+      "source": "src/three/hazards/engine.js",
+      "target": "src/three/animation/timeline.js",
+      "relation": "buildTimeline(steps, chapterDefs, initial, {interp:'perKey'}) + createInstaller for install chapter"
+    },
+    {
+      "source": "scripts/build-seo.mjs",
+      "target": "src/data/simulators/index.js",
+      "relation": "llms.txt lists each simulator's steps"
+    },
+    {
+      "source": "src/three/hazards/scenarios/*",
+      "target": "src/three/hazards/campus.js",
+      "relation": "buildCampus(ctx, slot) adds the realistic data center campus around the protected room; campus.update(t) animates people and the service van"
+    },
+    {
+      "source": "src/components/HazardSimulator.jsx",
+      "target": "src/components/FireSystemViewer.jsx",
+      "relation": "shared viewer shell (fullscreen F, sound, walk, tours, map, HQ, hint, hover) with props loadEngine/views/renderMap/mapLegend/xray/extraTools"
+    },
+    {
+      "source": "src/components/HazardSimulator.jsx",
+      "target": "src/components/CampusMap.jsx",
+      "relation": "renderMap: SVG campus plan, camera + agents, click to teleport"
+    },
+    {
+      "source": "src/components/CampusMap.jsx",
+      "target": "src/three/hazards/campusLayout.js",
+      "relation": "SLOTS, buildings, roads, fence (no three dependency)"
+    },
+    {
+      "source": "src/three/hazards/engine.js",
+      "target": "src/three/core/navigation.js",
+      "relation": "createWalker(camera, dom, {colliders, floor})"
+    },
+    {
+      "source": "src/three/hazards/engine.js",
+      "target": "src/three/core/tours.js",
+      "relation": "createTourPlayer(camera, sim.tours)"
+    },
+    {
+      "source": "src/three/hazards/engine.js",
+      "target": "src/three/hazards/audio.js",
+      "relation": "createHazardAudio(): wind, hum, diesel, turbine, fire, horn, pre-discharge, siren, gas, mist"
+    },
+    {
+      "source": "scripts/build-seo.mjs",
+      "target": "public/manifest.webmanifest",
+      "relation": "generates description, shortcuts and screenshots per simulator"
+    },
+    {
+      "source": "src/pages/sistemas/[slug].astro",
+      "target": "public/images/og-<slug>.jpg",
+      "relation": "per-system OG image + WebApplication JSON-LD"
     }
   ],
   "modules": [
@@ -56,7 +346,11 @@
       "viewer": "src/components/FirePumpSystem3D.jsx",
       "data": "src/data/firePumpSystem.js",
       "learningGoal": "Explicar el circuito completo desde el estanque apernado hasta la red perimetral y los rociadores, con foco tecnico y comercial.",
-      "brands": ["SPP", "Clarke", "Tornatech"],
+      "brands": [
+        "SPP",
+        "Clarke",
+        "Tornatech"
+      ],
       "expandedScope": [
         "Estanque cilindrico tipo Supertank-style en reemplazo de la lectura rectangular inicial.",
         "Tanque diesel visible y sistema de escape del driver Clarke.",
@@ -72,6 +366,20 @@
         "2026-06-14: se elimino el bucle de seleccion entre React y Three.js evitando que el visor reemita al padre una seleccion ya sincronizada y permitiendo click en vacio sin reseleccion forzada.",
         "2026-06-13: se elimino el rebote de seleccion durante guided tour evitando que la UI reemplace la seleccion activa con el primer componente visible del subsistema."
       ]
+    },
+    {
+      "id": "special-hazards-simulators",
+      "status": "active",
+      "shell": "src/components/HazardSimulator.jsx",
+      "engine": "src/three/hazards/engine.js",
+      "data": "src/data/simulators/",
+      "scenarios": {
+        "cleanAgent": "data center 10x7x3.2 m, raised floor, 2 cylinders 25 bar, 4+1 nozzles, cross-zoned smoke detection, abort station, damper, relief vent, door fan test (used by fk-5-1-12 and hfc-227ea; design 4.7 % / 7.0 %, NOAEL 10 / 9 %)",
+        "co2": "generator room 9x6x4.2 m, 4 HP cylinders + N2 pilot outside, lock-out valve, pneumatic time delay + siren, odorizer, louvers with pressure trips, heat detection, design 34 %, O2 21 -> ~13.9 %",
+        "waterMist": "gas turbine + electric generator enclosure 7x5x3.5 m, twin-fluid skid (water tank + N2), dual stainless lines, 6 emitters, flame + heat detection, fuel shutoff + dampers"
+      },
+      "stateKeys": "panel (string), countdown, fire, smoke, det1, det2, strobe, door, person, personVisible + scenario keys (conc, cylP, discharge, sign, hvac, damper, vent, doorfan | lockout, siren, louvers, genset, o2 | mist, flush, water, n2, temp, fuel, vents, engine)",
+      "brands": "text only in component fiche (ref) with verify note"
     }
   ],
   "futureExpansion": [
