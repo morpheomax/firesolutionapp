@@ -24,23 +24,41 @@
         "multi-system site: catalog home + /sistemas/<slug>/ pages",
         "guides FK-5-1-12 (NFPA 2001) and CO2 (NFPA 12)",
         "site UI kit src/components/site",
-        ".htaccess + 404 + sitemap auto-generated"
+        ".htaccess + 404 + sitemap auto-generated",
+        "guides HFC-227ea (FM-200) and water mist (NFPA 750)",
+        "ANSUL (Johnson Controls) as the reference manufacturer: reference block per guide + refLine on cards",
+        "stage closed: 1 simulator + 4 guides"
       ],
       "pending": [
         "verify Organization url innext.cl and isAccessibleForFree/'gratuito'",
         "test native fullscreen + PWA install on iOS/Android",
         "deploy + Search Console sitemap",
         "dock floor height",
-        "specialist review of FK-5-1-12 / CO2 guide values",
-        "3D simulators for FK-5-1-12 and CO2",
-        "guides: inert gases, NFPA 72 detection"
+        "specialist review of guide values (FK-5-1-12, HFC-227ea, CO2, water mist)",
+        "confirm with ANSUL Chile: AQUASONIC is current; FM-200 25 bar and SAPPHIRE are available",
+        "next stage: 3D simulators for clean agents (data center) and CO2",
+        "guides: inert gases (INERGEN), NFPA 72 detection, kitchens (R-102)"
       ]
     },
     "siteMap": {
       "/": "catalog of systems",
       "/sistemas/bombeo-contra-incendio/": "3D simulator + guide",
       "/sistemas/fk-5-1-12/": "guide",
-      "/sistemas/co2/": "guide"
+      "/sistemas/co2/": "guide",
+      "/sistemas/hfc-227ea/": "guide",
+      "/sistemas/agua-nebulizada/": "guide"
+    },
+    "referenceManufacturer": {
+      "specialHazards": "ANSUL (Johnson Controls), text only with verify note",
+      "lines": {
+        "fk-5-1-12": "SAPPHIRE 25 bar / PLUS 70 bar / Compact",
+        "hfc-227ea": "ANSUL FM-200 25 bar + AUTOPULSE",
+        "co2": "High Pressure Carbon Dioxide System",
+        "agua-nebulizada": "AQUASONIC (verify)",
+        "gases-inertes": "INERGEN",
+        "cocinas-comerciales": "R-102"
+      },
+      "alternatives": "Fike, Kidde, Chemetron; water mist: Marioff HI-FOG, FOGTEC"
     }
   },
   "knowledgeDomains": [
@@ -223,6 +241,11 @@
       "source": "scripts/build-seo.mjs",
       "target": "public/llms.txt + public/sitemap.xml",
       "relation": "generated from systems/guides/pump data on pnpm build"
+    },
+    {
+      "source": "src/data/guides/*.js",
+      "target": "src/pages/sistemas/[slug].astro",
+      "relation": "reference block (ANSUL) + optional environment note rendered per guide"
     }
   ],
   "modules": [

@@ -5,9 +5,16 @@ Webapp educativa que explica sistemas contra incendio según NFPA: cómo funcion
 | Sistema | Ruta | Estado |
 | --- | --- | --- |
 | Bombeo contra incendio (NFPA 20, 22, 24, 13, 72) | `/sistemas/bombeo-contra-incendio/` | Simulador 3D + guía |
-| Agente limpio FK-5-1-12 (NFPA 2001) | `/sistemas/fk-5-1-12/` | Guía técnica (3D en desarrollo) |
-| Dióxido de carbono CO₂ (NFPA 12) | `/sistemas/co2/` | Guía técnica (3D en desarrollo) |
-| Gases inertes, detección, agua nebulizada, espuma, cocinas, extintores | — | Próximamente (en el catálogo) |
+| Agente limpio FK-5-1-12 (NFPA 2001) · ref. ANSUL SAPPHIRE | `/sistemas/fk-5-1-12/` | Guía técnica (3D en desarrollo) |
+| HFC-227ea / FM-200 (NFPA 2001) · ref. ANSUL FM-200 | `/sistemas/hfc-227ea/` | Guía técnica (3D en desarrollo) |
+| Dióxido de carbono CO₂ (NFPA 12) · ref. ANSUL High Pressure CO₂ | `/sistemas/co2/` | Guía técnica (3D en desarrollo) |
+| Agua nebulizada (NFPA 750) · ref. ANSUL AQUASONIC (verificar vigencia) | `/sistemas/agua-nebulizada/` | Guía técnica (3D en desarrollo) |
+| Gases inertes (ref. ANSUL INERGEN), detección, espuma, cocinas (ref. ANSUL R-102), extintores | — | Próximamente (en el catálogo) |
+
+**Fabricante de referencia:**
+- Para agentes limpios, CO₂ y agua nebulizada la referencia es **ANSUL (Johnson Controls)**. Cada guía muestra un bloque «Sistema de referencia» con la línea de producto, las alternativas y una nota de verificación.
+- Los criterios siguen la norma NFPA, no los manuales del fabricante.
+- Las marcas aparecen solo como texto.
 
 Producción: **<https://fireapp.innext.cl>**
 
@@ -76,7 +83,9 @@ src/
   data/
     systems.js                 Catálogo: categorías, sistemas, estado (simulator / guide / planned)
     standards.js               Normas NFPA del sitio (la tabla del inicio)
-    guides/                    Contenido de cada guía técnica (fk-5-1-12.js, co2.js) + index.js
+    guides/                    Contenido de cada guía (fk-5-1-12, hfc-227ea, co2, agua-nebulizada) + index.js
+                               Campos: principle, types, applications, components, sequence, criteria,
+                               install, safety, environment (opcional), reference (ANSUL), faqs
     firePumpSystem.js          Componentes del bombeo (ES/EN), subsistemas, normas
     sequences.js               28 pasos: instalación, comisionamiento, incendio
     products.js                Marcas de referencia (texto, verify: true)
@@ -188,9 +197,10 @@ Al publicar una versión con cambios en `sw.js`, sube `VERSION` (hoy `fireapp-v2
 - **Probar en el sitio publicado:**
   - pantalla completa nativa en iOS y Android (la versión CSS sí está probada)
   - instalación como PWA
-- **Revisión técnica de las guías FK-5-1-12 y CO₂:** valores referenciales que debe validar un especialista con la edición NFPA vigente.
+- **Revisión técnica de las guías** (FK-5-1-12, HFC-227ea, CO₂ y agua nebulizada): valores referenciales que debe validar un especialista con la edición NFPA vigente.
+- **ANSUL:** confirmar con el distribuidor en Chile la vigencia de AQUASONIC y la disponibilidad de FM-200 25 bar y SAPPHIRE.
 - **3D:** altura del piso de andén frente al semirremolque (ajuste fino).
-- **Próximos módulos:** simuladores 3D de FK-5-1-12 (data center) y CO₂; guías de gases inertes y detección NFPA 72; evaluaciones.
+- **Próxima etapa:** simuladores 3D de agentes limpios (data center con SAPPHIRE / FM-200) y CO₂; guías de gases inertes (INERGEN), detección NFPA 72 y cocinas (R-102); evaluaciones.
 
 ## Memoria del proyecto
 

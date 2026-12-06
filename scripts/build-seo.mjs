@@ -67,6 +67,13 @@ for (const s of systems.filter((x) => x.status === 'guide')) {
   g.criteria.forEach((c) => push(`- ${c.label}: ${c.value} (${c.ref})`));
   push('', '### Seguridad');
   g.safety.forEach((x) => push(`- ${x}`));
+  if (g.environment) push('', '### Impacto ambiental', g.environment);
+  if (g.reference) {
+    push('', `### Sistema de referencia: ${g.reference.brand} (marca citada como referencia; verificar listado vigente)`);
+    g.reference.lines.forEach((l) => push(`- ${l.name}: ${l.text}`));
+    push(`- Alternativas: ${g.reference.alternatives}`);
+    if (g.reference.note) push(`- Nota: ${g.reference.note}`);
+  }
 }
 
 push('', '## Uso y atribución');

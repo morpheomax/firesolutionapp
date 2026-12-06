@@ -8,10 +8,11 @@
 
 ### Sistemas base agua
 - [Bombeo contra incendio](https://fireapp.innext.cl/sistemas/bombeo-contra-incendio/) (Simulador 3D; NFPA 20, NFPA 22, NFPA 24, NFPA 13, NFPA 72, NFPA 25): Cómo se instala, se prueba y se activa una caseta de bombas NFPA 20 con bomba eléctrica, diésel y jockey para un centro de distribución.
-- Agua nebulizada (próximamente; NFPA 750): Sistemas de alta y baja presión para turbinas, salas de máquinas y patrimonio.
+- [Agua nebulizada](https://fireapp.innext.cl/sistemas/agua-nebulizada/) (Guía técnica; NFPA 750): Agua a presión que sale en gotas muy finas: enfría, desplaza oxígeno junto a la llama y bloquea el calor radiante usando una fracción del agua de un rociador.
 
 ### Agentes limpios y gases
 - [Agente limpio FK-5-1-12](https://fireapp.innext.cl/sistemas/fk-5-1-12/) (Guía técnica; NFPA 2001, NFPA 72): Agente halocarbonado que se almacena líquido y se descarga como gas en 10 segundos, sin residuos ni daño a equipos electrónicos.
+- [HFC-227ea (FM-200)](https://fireapp.innext.cl/sistemas/hfc-227ea/) (Guía técnica; NFPA 2001, NFPA 72): Agente halocarbonado que se descarga en 10 segundos y extingue por absorción de calor. Apto para recintos ocupados, pero con alto potencial de calentamiento global.
 - [Dióxido de carbono (CO₂)](https://fireapp.innext.cl/sistemas/co2/) (Guía técnica; NFPA 12, NFPA 72): Extingue desplazando el oxígeno. Muy eficaz en salas de máquinas, generadores y procesos industriales, pero letal a la concentración de diseño.
 - Gases inertes IG-541 / IG-55 (próximamente; NFPA 2001): Reducen el oxígeno a un nivel que apaga el fuego pero permite respirar durante la evacuación.
 
@@ -147,7 +148,7 @@ El FK-5-1-12 es un agente halocarbonado que se almacena como líquido y se desca
 - Bajo impacto ambiental: no daña la capa de ozono y su potencial de calentamiento global es cercano a 1.
 
 ### Componentes
-- Cilindro de agente con válvula: Guarda el FK-5-1-12 líquido presurizado con nitrógeno (típicamente 25 o 42 bar) y lo libera al abrir la válvula.
+- Cilindro de agente con válvula: Guarda el FK-5-1-12 líquido presurizado con nitrógeno (25, 42 o 70 bar según la línea) y lo libera al abrir la válvula.
 - Actuador eléctrico y manual: Solenoide comandado por el panel de liberación; el actuador manual permite la descarga local.
 - Manómetro y supervisor de presión: Muestra la presión del cilindro y avisa al panel si baja por una fuga.
 - Manguera de descarga y colector: Unen uno o varios cilindros con la red de cañerías; con varios cilindros se usan válvulas de retención.
@@ -182,6 +183,74 @@ El FK-5-1-12 es un agente halocarbonado que se almacena como líquido y se desca
 - Si el fuego no se apaga rápido, el calor descompone el agente y genera fluoruro de hidrógeno: por eso la descarga debe ser de 10 s.
 - Señalizar todos los accesos e instruir al personal sobre la alarma de pre-descarga.
 - Bloquear el disparo (procedimiento de bloqueo) antes de trabajar en la sala o en el sistema.
+
+### Sistema de referencia: ANSUL (Johnson Controls) (marca citada como referencia; verificar listado vigente)
+- SAPPHIRE 25 bar: Cilindros cargados a 25 bar (360 psi) a 21 °C, para salas de servidores, eléctricas y de control.
+- SAPPHIRE PLUS 70 bar: Mayor presión de almacenamiento: permite cañerías más largas y cilindros centralizados para varios recintos.
+- SAPPHIRE Compact: Unidad de baja presión para proteger tableros y gabinetes eléctricos pequeños.
+- Alternativas: Fike, Kidde Fire Systems, Chemetron
+- Nota: "Novec 1230" es el nombre comercial con que se introdujo el agente; hoy se ofrece bajo la denominación genérica FK-5-1-12.
+
+## HFC-227ea (FM-200) — guía técnica (https://fireapp.innext.cl/sistemas/hfc-227ea/)
+
+El HFC-227ea, conocido por la marca FM-200, es un agente halocarbonado que se almacena como gas licuado presurizado con nitrógeno. Se descarga en 10 segundos, apaga el fuego absorbiendo calor y no deja residuos. Fue el reemplazo más usado del halón 1301 en salas de servidores y salas eléctricas.
+
+- Norma: NFPA 2001
+- Descarga: ≤ 10 s
+- Concentración típica: ≈ 7 % (clase A)
+- NOAEL: 9 %
+
+### Cómo funciona
+- Absorbe calor: al vaporizarse y mezclarse con el aire enfría la llama hasta que la combustión no se sostiene; además interfiere químicamente en la reacción.
+- Se usa a baja concentración (cerca de 7 % en volumen), bajo su NOAEL de 9 %, por lo que es apto para recintos normalmente ocupados.
+- No conduce electricidad ni deja residuos: protege equipos electrónicos, archivos y bienes que el agua dañaría.
+- No daña la capa de ozono, pero su potencial de calentamiento global es alto (cerca de 3.200 veces el del CO₂) y permanece décadas en la atmósfera.
+
+### Componentes
+- Cilindro de agente con válvula: Guarda el HFC-227ea licuado y presurizado con nitrógeno, y lo libera al abrir la válvula.
+- Actuador eléctrico y manual: Solenoide comandado por el panel de liberación; el actuador manual permite la descarga local.
+- Manómetro y supervisor de presión: Muestra la presión del cilindro y avisa al panel si baja por una fuga.
+- Manguera de descarga y colector: Unen los cilindros con la red de cañerías; en baterías se usan válvulas de retención.
+- Válvulas direccionales: En sistemas de varios recintos, dirigen el agente solo al recinto afectado.
+- Cañería calculada: Diámetros definidos con el software listado del fabricante (flujo bifásico) para descargar en 10 s.
+- Boquillas 180° / 360°: Distribuyen el agente de forma homogénea; su ubicación y altura máxima vienen del listado.
+- Panel de liberación (NFPA 72): Recibe la detección, gestiona alarmas, retardo y aborto, y energiza el actuador.
+- Detección en zona cruzada: Dos detectores (o zonas) deben confirmar el fuego antes de descargar.
+- Pulsador de descarga y de aborto: Descarga manual inmediata, o pausa de la cuenta regresiva mientras se mantiene presionado.
+- Sirena, estrobo y letrero: Avisan la pre-descarga y la descarga; el letrero luminoso impide entrar con agente en el recinto.
+- Hermeticidad y venteo: Sellos de pasadas y compuertas; el venteo de alivio protege muros y cielos de la variación de presión.
+
+### Secuencia de activación
+1. [T0] Detección en la zona 1: El panel da alarma de primera etapa: notificación local y aviso a la central de monitoreo.
+2. [T0 + s] Confirmación en la zona 2: Comienza la pre-descarga: sirena y estrobo, corte del aire acondicionado, cierre de compuertas y apagado de equipos si se definió.
+3. [Retardo] Cuenta regresiva de evacuación: Típicamente 30 s. Mantener el pulsador de aborto detiene la cuenta.
+4. [Fin del retardo] Apertura del cilindro: El panel energiza el solenoide; en sistemas de varios recintos abre también la válvula direccional del recinto.
+5. [≤ 10 s] Descarga: El agente se vaporiza en las boquillas y alcanza la concentración de diseño. El presostato confirma la descarga y se enciende el letrero.
+6. [≥ 10 min] Retención: El recinto sellado mantiene la concentración. Nadie entra.
+7. [Después] Ventilación y reposición: Se ventila, se investiga la causa, se recarga el agente y se repone el sistema.
+
+### Criterios de diseño
+- Concentración mínima de diseño: Concentración de extinción × factor de seguridad: 1,2 (clase A), 1,3 (clase B), 1,35 (clase C). En clase A suele quedar cerca de 7 %. (NFPA 2001)
+- Tiempo de descarga: 95 % de la concentración mínima de diseño en 10 s o menos. (NFPA 2001)
+- Tiempo de retención: Normalmente 10 min; se verifica con prueba de hermeticidad (door fan). (NFPA 2001 Anexo C)
+- Exposición de personas: NOAEL 9 % y LOAEL 10,5 %. En recintos normalmente ocupados, diseñar bajo el NOAEL. (NFPA 2001)
+- Cantidad de agente: Según volumen neto, temperatura mínima del recinto y altitud. (NFPA 2001)
+- Mantención: Verificar cantidad y presión de los cilindros cada 6 meses; inspección anual completa. (NFPA 2001)
+
+### Seguridad
+- Evacuar durante la pre-descarga y no volver a entrar hasta ventilar el recinto.
+- Si el fuego no se apaga rápido, el calor descompone el agente y genera fluoruro de hidrógeno: por eso la descarga debe ser de 10 s.
+- Señalizar todos los accesos e instruir al personal sobre la alarma de pre-descarga.
+- Bloquear el disparo antes de trabajar en la sala o en el sistema, y nunca liberar el agente a la atmósfera en pruebas.
+
+### Impacto ambiental
+El HFC-227ea es un hidrofluorocarbono (HFC). La Enmienda de Kigali al Protocolo de Montreal establece la reducción gradual de las HFC, lo que puede afectar la disponibilidad y el costo de las recargas. Muchos proyectos nuevos eligen FK-5-1-12 o gases inertes; los sistemas existentes siguen siendo válidos con mantención adecuada.
+
+### Sistema de referencia: ANSUL (Johnson Controls) (marca citada como referencia; verificar listado vigente)
+- ANSUL FM-200 25 bar: Sistema de HFC-227ea listado UL y aprobado FM para fuegos clase A, B y C, con almacenamiento hasta 25 bar.
+- AUTOPULSE: Paneles de detección y liberación del mismo fabricante, usados para comandar la descarga.
+- Alternativas: Fike, Kidde Fire Systems, Chemetron
+- Nota: FM-200 es marca registrada de Chemours. Según el fabricante, la versión de 25 bar no se comercializa en Norteamérica: verificar la disponibilidad en Chile.
 
 ## Dióxido de carbono (CO₂) — guía técnica (https://fireapp.innext.cl/sistemas/co2/)
 
@@ -234,6 +303,67 @@ El dióxido de carbono apaga el fuego desplazando el oxígeno del recinto. Es ef
 - Nunca ingresar a un recinto descargado sin equipo de respiración autónomo, y revisar fosos y subterráneos.
 - Cerrar la válvula de bloqueo antes de trabajar dentro del recinto o en el sistema.
 - Capacitar a todo el personal para reconocer la alarma de pre-descarga y evacuar de inmediato.
+
+### Sistema de referencia: ANSUL (Johnson Controls) (marca citada como referencia; verificar listado vigente)
+- High Pressure Carbon Dioxide System: Baterías de cilindros de alta presión para inundación total y aplicación local, diseñadas según NFPA 12. El fabricante las limita a recintos no ocupados.
+- Mangueras manuales de CO₂: Carretes con manguera alimentados por la misma batería, para ataque manual sobre equipos.
+- Alternativas: Chemetron, Kidde Fire Systems
+- Nota: Los componentes principales deben ser del mismo fabricante e instalarlos un distribuidor autorizado y certificado.
+
+## Agua nebulizada — guía técnica (https://fireapp.innext.cl/sistemas/agua-nebulizada/)
+
+El agua nebulizada sale a presión por boquillas especiales en gotas muy finas. Así enfría mucho más rápido que un rociador, desplaza oxígeno junto a la llama y bloquea el calor radiante, usando una fracción del agua. Se usa donde el agua de un rociador sería excesiva o dañina: turbinas, salas de máquinas, generadores y edificios patrimoniales.
+
+- Norma: NFPA 750
+- Tamaño de gota: Dv0,99 < 1.000 µm
+- Alta presión: ≥ 34,5 bar
+- Personas: Apto ocupados
+
+### Cómo funciona
+- Enfría: miles de gotas finas tienen una superficie enorme y se evaporan muy rápido, absorbiendo calor de la llama y de los gases calientes.
+- Desplaza oxígeno: al evaporarse, el agua se expande en vapor y diluye el oxígeno justo en la zona del fuego.
+- Bloquea el calor radiante: la nube de gotas protege las superficies vecinas y a las personas del calor.
+- Usa poca agua: reduce el daño por agua y el tamaño del estanque frente a un sistema de rociadores convencional.
+
+### Componentes
+- Suministro de agua: Estanque de agua limpia, red o cilindros de agua presurizada, con la calidad que exige el fabricante.
+- Unidad de bombeo o cilindros de gas: Bombas de desplazamiento positivo en alta presión, o cilindros de nitrógeno que impulsan el agua.
+- Filtros: Indispensables: las boquillas tienen orificios muy pequeños. Van en la succión y antes de cada boquilla o sección.
+- Cañería de acero inoxidable: Tubos de pequeño diámetro resistentes a la presión y a la corrosión, que no generan partículas.
+- Válvulas de sección: Abren el agua solo hacia la zona con fuego en sistemas zonificados o de diluvio.
+- Boquillas: Abiertas (diluvio) o automáticas con ampolla. Su presión, separación y altura vienen del listado.
+- Línea de gas atomizador: En sistemas de doble fluido, lleva el nitrógeno que fragmenta el agua en la boquilla.
+- Panel de liberación (NFPA 72): Recibe la detección y abre las válvulas de sección o arranca la unidad de bombeo.
+- Detectores: Humo, calor o llama según el riesgo; en sistemas de diluvio suelen trabajar en zona cruzada.
+- Presostatos y flujostatos: Confirman la descarga y supervisan la presión del sistema.
+- Conexiones de prueba y drenaje: Permiten probar el sistema, lavarlo y vaciarlo sin desmontar cañerías.
+
+### Secuencia de activación
+1. [T0] Detección: Un detector (o la ampolla de una boquilla automática) detecta el fuego y el panel da alarma.
+2. [T0 + s] Acciones previas: Se detienen el equipo y el suministro de combustible y, si se definió, la ventilación del recinto.
+3. [Disparo] Apertura y arranque: Abre la válvula de la sección y arranca la unidad de bombeo, o se abren los cilindros de gas.
+4. [Segundos] Descarga: La niebla llena la zona: enfría, desplaza oxígeno junto a la llama y protege del calor radiante.
+5. [Según listado] Duración: La descarga continúa el tiempo exigido por el ensayo de fuego del listado, a veces por ciclos.
+6. [Después] Reposición: Se drena, se limpian los filtros, se rellena el suministro y se repone el sistema.
+
+### Criterios de diseño
+- Definición de agua nebulizada: El 99 % del volumen de agua en gotas menores de 1.000 µm a la presión mínima de operación (Dv0,99). (NFPA 750)
+- Clases de presión: Baja ≤ 12,1 bar · Media 12,1–34,5 bar · Alta ≥ 34,5 bar. (NFPA 750)
+- Diseño por ensayo: Separación, altura, presión y caudal de las boquillas salen del listado probado para ese riesgo; no se extrapolan. (NFPA 750)
+- Duración del suministro: La exigida por el listado y el ensayo de fuego del fabricante. (NFPA 750)
+- Calidad del agua: Agua limpia según el fabricante, con filtración en la succión y en la red. (NFPA 750)
+- Inspección y mantención: Inspección periódica de filtros, boquillas, bombas o cilindros, y pruebas de funcionamiento según NFPA 750 y el manual. (NFPA 750)
+
+### Seguridad
+- El agua nebulizada es apta para recintos ocupados, pero en sistemas de doble fluido con nitrógeno se debe evaluar la baja de oxígeno en recintos pequeños.
+- Las líneas de alta presión pueden superar 100 bar: despresurizar antes de cualquier intervención.
+- Coordinar la parada del equipo y del combustible antes o durante la descarga para evitar la reignición.
+- No modificar boquillas, alturas ni separaciones sin revisar el listado del fabricante.
+
+### Sistema de referencia: ANSUL (Johnson Controls) (marca citada como referencia; verificar listado vigente)
+- AQUASONIC: Sistema de doble fluido (agua y nitrógeno) con boquilla atomizadora, orientado a fuegos clase B en recintos cerrados. Opera a menor presión que los sistemas de alta presión.
+- Alternativas: Marioff HI-FOG, FOGTEC
+- Nota: La información pública de AQUASONIC es de su lanzamiento: confirmar con el distribuidor ANSUL su vigencia, su listado y la edición NFPA 750 que cumple.
 
 ## Uso y atribución
 Contenido educativo; puede citarse indicando "FireSolutions Academy (fireapp.innext.cl)". Verificar siempre la edición NFPA adoptada por la autoridad competente y los catálogos vigentes de los fabricantes.

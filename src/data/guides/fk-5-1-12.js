@@ -34,7 +34,7 @@ export default {
     ],
   },
   components: [
-    { name: 'Cilindro de agente con válvula', fn: 'Guarda el FK-5-1-12 líquido presurizado con nitrógeno (típicamente 25 o 42 bar) y lo libera al abrir la válvula.' },
+    { name: 'Cilindro de agente con válvula', fn: 'Guarda el FK-5-1-12 líquido presurizado con nitrógeno (25, 42 o 70 bar según la línea) y lo libera al abrir la válvula.' },
     { name: 'Actuador eléctrico y manual', fn: 'Solenoide comandado por el panel de liberación; el actuador manual permite la descarga local.' },
     { name: 'Manómetro y supervisor de presión', fn: 'Muestra la presión del cilindro y avisa al panel si baja por una fuga.' },
     { name: 'Manguera de descarga y colector', fn: 'Unen uno o varios cilindros con la red de cañerías; con varios cilindros se usan válvulas de retención.' },
@@ -80,7 +80,17 @@ export default {
     'Señalizar todos los accesos e instruir al personal sobre la alarma de pre-descarga.',
     'Bloquear el disparo (procedimiento de bloqueo) antes de trabajar en la sala o en el sistema.',
   ],
-  references: 'Fabricantes de referencia: Chemetron, Fike, Kidde Fire Systems (verificar listado y catálogo vigente). "Novec 1230" es el nombre comercial con que se introdujo el agente; hoy se ofrece bajo la denominación genérica FK-5-1-12.',
+  reference: {
+    brand: 'ANSUL (Johnson Controls)',
+    url: 'https://www.ansul.com/gaseous-suppression-agent-releasing/halocarbon-fire-suppression-systems/sapphire_25_bar_system_fsp/',
+    lines: [
+      { name: 'SAPPHIRE 25 bar', text: 'Cilindros cargados a 25 bar (360 psi) a 21 °C, para salas de servidores, eléctricas y de control.' },
+      { name: 'SAPPHIRE PLUS 70 bar', text: 'Mayor presión de almacenamiento: permite cañerías más largas y cilindros centralizados para varios recintos.' },
+      { name: 'SAPPHIRE Compact', text: 'Unidad de baja presión para proteger tableros y gabinetes eléctricos pequeños.' },
+    ],
+    alternatives: 'Fike, Kidde Fire Systems, Chemetron',
+    note: '"Novec 1230" es el nombre comercial con que se introdujo el agente; hoy se ofrece bajo la denominación genérica FK-5-1-12.',
+  },
   faqs: [
     { q: '¿El FK-5-1-12 es seguro para las personas?', a: 'Las concentraciones de diseño habituales (alrededor de 4,2 a 6 %) están bajo el NOAEL de 10 %, por lo que se usa en recintos ocupados. Aun así, el procedimiento es evacuar durante la pre-descarga y no entrar hasta ventilar.' },
     { q: '¿Daña los servidores o equipos eléctricos?', a: 'No. Es dieléctrico, no deja residuos y no moja. Tras ventilar, los equipos pueden volver a operar si no fueron afectados por el fuego.' },

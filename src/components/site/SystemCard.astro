@@ -29,5 +29,6 @@ const H = headingLevel;
 	<H class:list={['mt-4 text-base font-semibold tracking-tight', linked ? 'text-slate-950' : 'text-slate-600']}>{s.name}</H>
 	<p class:list={['mt-1 text-sm leading-6', linked ? 'text-slate-600' : 'text-slate-500']}>{s.tagline}</p>
 	<p class="mt-auto pt-4 text-xs text-slate-500">{s.standards.map((id: string) => standardsById[id]?.label).join(' · ')}</p>
+	{s.refLine && <p class="mt-1 text-xs text-slate-400">Referencia: {s.refLine}</p>}
 	{linked && <span class="mt-3 text-sm font-medium text-red-600 group-hover:underline">{s.status === 'simulator' ? 'Abrir simulador y guía →' : 'Leer la guía →'}</span>}
 </Tag>

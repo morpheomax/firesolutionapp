@@ -86,7 +86,16 @@ export default {
     'Cerrar la válvula de bloqueo antes de trabajar dentro del recinto o en el sistema.',
     'Capacitar a todo el personal para reconocer la alarma de pre-descarga y evacuar de inmediato.',
   ],
-  references: 'Fabricantes de referencia: Chemetron, Kidde Fire Systems, Tyco (verificar listado y catálogo vigente).',
+  reference: {
+    brand: 'ANSUL (Johnson Controls)',
+    url: 'https://www.ansul.com/gaseous-suppression-agent-releasing/high-pressure-carbon-dioxide-system/high_pressure_carbon_dioxide_system_fsp/',
+    lines: [
+      { name: 'High Pressure Carbon Dioxide System', text: 'Baterías de cilindros de alta presión para inundación total y aplicación local, diseñadas según NFPA 12. El fabricante las limita a recintos no ocupados.' },
+      { name: 'Mangueras manuales de CO₂', text: 'Carretes con manguera alimentados por la misma batería, para ataque manual sobre equipos.' },
+    ],
+    alternatives: 'Chemetron, Kidde Fire Systems',
+    note: 'Los componentes principales deben ser del mismo fabricante e instalarlos un distribuidor autorizado y certificado.',
+  },
   faqs: [
     { q: '¿Se puede usar CO₂ en una sala con personas?', a: 'Solo se recomienda en recintos no ocupados. Si el recinto es ocupable, NFPA 12 exige válvula de bloqueo supervisada, retardo con alarma de pre-descarga, odorizante y señalética, además de un procedimiento estricto de evacuación y bloqueo.' },
     { q: '¿Alta o baja presión?', a: 'Alta presión usa cilindros a temperatura ambiente y conviene en riesgos pequeños y medianos. Baja presión usa un estanque refrigerado y conviene cuando se necesitan grandes cantidades o proteger varios riesgos.' },

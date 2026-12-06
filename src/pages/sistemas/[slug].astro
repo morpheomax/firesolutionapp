@@ -129,6 +129,15 @@ const jsonLd = [
 				)
 			}
 
+			{
+				g.environment && (
+					<p class="mt-6 flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-6 text-slate-700">
+						<span aria-hidden="true" class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-100 text-[11px] font-bold text-emerald-700">♻</span>
+						<span><strong class="font-semibold text-slate-900">Impacto ambiental. </strong>{g.environment}</span>
+					</p>
+				)
+			}
+
 			<div class="mt-10 grid gap-4 md:grid-cols-2">
 				<div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5">
 					<h3 class="text-sm font-semibold text-emerald-900">Dónde se usa</h3>
@@ -163,7 +172,30 @@ const jsonLd = [
 					))
 				}
 			</ol>
-			<p class="mt-3 text-xs leading-5 text-slate-500">{g.references}</p>
+			{
+				g.reference && (
+					<aside aria-labelledby="ref-title" class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+						<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+							<div>
+								<p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Sistema de referencia</p>
+								<h3 id="ref-title" class="mt-1 text-base font-semibold text-slate-950">{g.reference.brand}</h3>
+							</div>
+							<a href={g.reference.url} target="_blank" rel="noopener nofollow" class="shrink-0 text-sm font-medium text-red-600 hover:underline">Sitio del fabricante ↗</a>
+						</div>
+						<dl class:list={['mt-4 grid gap-3', g.reference.lines.length > 1 && 'sm:grid-cols-2']}>
+							{g.reference.lines.map((l: any) => (
+								<div class="rounded-xl bg-slate-50 p-4">
+									<dt class="text-sm font-semibold text-slate-900">{l.name}</dt>
+									<dd class="mt-1 text-sm leading-6 text-slate-600">{l.text}</dd>
+								</div>
+							))}
+						</dl>
+						<p class="mt-4 text-sm text-slate-600"><span class="font-medium text-slate-800">Alternativas:</span> {g.reference.alternatives}.</p>
+						{g.reference.note && <p class="mt-1 text-sm text-slate-600">{g.reference.note}</p>}
+						<p class="mt-3 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500">Marcas citadas solo como referencia de familias de producto. El diseño se hace con el manual listado (UL / FM) vigente del fabricante y un distribuidor autorizado.</p>
+					</aside>
+				)
+			}
 		</Container>
 	</section>
 

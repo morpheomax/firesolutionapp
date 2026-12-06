@@ -10,7 +10,7 @@ import { standards } from '../data/standards.js';
 const SITE = 'https://fireapp.innext.cl';
 const title = 'FireSolutions Academy | Sistemas contra incendio NFPA explicados en 3D';
 const description =
-	'Aprende cómo funcionan, se instalan y se activan los sistemas contra incendio según NFPA: bombas y rociadores (NFPA 20, 13), agente limpio FK-5-1-12 (NFPA 2001) y CO₂ (NFPA 12), con simulador 3D y guías paso a paso.';
+	'Aprende cómo funcionan, se instalan y se activan los sistemas contra incendio según NFPA: bombas y rociadores (NFPA 20, 13), agentes limpios FK-5-1-12 y FM-200 (NFPA 2001), CO₂ (NFPA 12) y agua nebulizada (NFPA 750), con simulador 3D y guías paso a paso.';
 
 const published = systems.filter(hasPage);
 const simulatorUrl = systemUrl('bombeo-contra-incendio') + '#simulador';
@@ -32,7 +32,7 @@ const faqs = [
 	},
 	{
 		q: '¿Qué sistema conviene: rociadores, agente limpio o CO₂?',
-		a: 'Depende del riesgo. Los sistemas base agua (rociadores con bombas y estanque) protegen edificios completos como bodegas. El agente limpio FK-5-1-12 protege salas que no pueden mojarse y que pueden estar ocupadas, como data centers. El CO₂ se usa en recintos no ocupados o riesgos industriales, porque es letal a la concentración de diseño.',
+		a: 'Depende del riesgo. Los sistemas base agua (rociadores con bombas y estanque) protegen edificios completos como bodegas. Los agentes limpios FK-5-1-12 y HFC-227ea (FM-200) protegen salas que no pueden mojarse y que pueden estar ocupadas, como data centers. El CO₂ se usa en recintos no ocupados o riesgos industriales, porque es letal a la concentración de diseño. El agua nebulizada protege turbinas, salas de máquinas y edificios patrimoniales con muy poca agua.',
 	},
 	{
 		q: '¿Qué normas aplican en Chile?',

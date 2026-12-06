@@ -106,14 +106,27 @@
   - manifest shortcuts
 - Home preview image: `public/images/simulador-bombeo.webp`.
 
+## Revision 6 (Dec 2026) — ANSUL reference and guide stage closed
+
+- The reference manufacturer for clean agents, CO₂ and water mist is ANSUL (Johnson Controls), shown as text only:
+  - each guide has a `reference` block (`brand`, `url`, `lines`, `alternatives`, `note`), rendered as "Sistema de referencia"
+  - `systems.js` has a `refLine` field, shown on the catalog cards
+- New published guides:
+  - HFC-227ea / FM-200 (`hfc-227ea.js`): NOAEL 9 %, typical class A concentration ≈ 7 %, plus an environmental note on the HFC phase-down (Kigali)
+  - water mist (`agua-nebulizada.js`): NFPA 750 pressure classes, single and twin fluid, AQUASONIC reference (its current availability must be verified)
+- FK-5-1-12 now references SAPPHIRE 25 bar, PLUS 70 bar and Compact. CO₂ references ANSUL High Pressure CO₂.
+- `llms.txt` includes the reference and the environmental note. The sitemap has 6 URLs.
+- This closes the "static guides" stage: 1 simulator + 4 guides.
+
 ## Pending (next session)
 
 - Verify the facts the JSON-LD and `llms.txt` assert: the organization URL (`https://innext.cl`), `isAccessibleForFree`, and the word "gratuito".
 - Test native fullscreen and the PWA install on iOS and Android once deployed.
 - Deploy `dist/` (or `release/fireapp-dist-*.zip`) to fireapp.innext.cl, including `.htaccess`, and submit the sitemap in Search Console.
 - Dock floor height (warehouse floor at grade).
-- Specialist review of the FK-5-1-12 and CO₂ guide values.
-- Next modules: 3D simulators for FK-5-1-12 (data center) and CO₂; guides for inert gases and NFPA 72 detection.
+- Specialist review of the guide values (FK-5-1-12, HFC-227ea, CO₂, water mist).
+- Confirm with the ANSUL distributor in Chile: whether AQUASONIC is still current, and whether FM-200 25 bar and SAPPHIRE are available.
+- Next stage: 3D simulators for clean agents (data center) and CO₂; guides for inert gases (INERGEN), NFPA 72 detection and kitchens (R-102).
 
 ## Known Remaining Gaps
 
