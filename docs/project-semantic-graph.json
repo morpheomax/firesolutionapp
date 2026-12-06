@@ -2,21 +2,79 @@
   "project": {
     "name": "firesolutions_app",
     "purpose": "Plataforma educativa para visualizar, explicar e interactuar con sistemas contra incendio normados por NFPA y referencias reales de fabricantes.",
-    "stack": ["Astro", "React", "Three.js", "Tailwind CSS", "pnpm"],
+    "stack": [
+      "Astro",
+      "React",
+      "Three.js",
+      "Tailwind CSS",
+      "pnpm"
+    ],
     "entryRoute": "/",
-    "activeLanguageMode": "bilingual-technical"
+    "activeLanguageMode": "bilingual-technical",
+    "productionUrl": "https://fireapp.innext.cl",
+    "deployment": "static dist/ (pnpm build) uploaded to hosting; HTTPS required for service worker",
+    "status": {
+      "updated": "2026-12-06",
+      "done": [
+        "module 01 3D + timeline",
+        "logistics with outbound dock 0",
+        "minimalist responsive UI",
+        "SEO/GEO (JSON-LD, llms.txt, robots, sitemap)",
+        "PWA manifest + sw.js",
+        "multi-system site: catalog home + /sistemas/<slug>/ pages",
+        "guides FK-5-1-12 (NFPA 2001) and CO2 (NFPA 12)",
+        "site UI kit src/components/site",
+        ".htaccess + 404 + sitemap auto-generated"
+      ],
+      "pending": [
+        "verify Organization url innext.cl and isAccessibleForFree/'gratuito'",
+        "test native fullscreen + PWA install on iOS/Android",
+        "deploy + Search Console sitemap",
+        "dock floor height",
+        "specialist review of FK-5-1-12 / CO2 guide values",
+        "3D simulators for FK-5-1-12 and CO2",
+        "guides: inert gases, NFPA 72 detection"
+      ]
+    },
+    "siteMap": {
+      "/": "catalog of systems",
+      "/sistemas/bombeo-contra-incendio/": "3D simulator + guide",
+      "/sistemas/fk-5-1-12/": "guide",
+      "/sistemas/co2/": "guide"
+    }
   },
   "knowledgeDomains": [
     {
       "id": "nfpa-standards",
       "label": "Normativa NFPA",
-      "concepts": ["NFPA 13", "NFPA 20", "NFPA 22", "NFPA 24", "NFPA 25"],
+      "concepts": [
+        "NFPA 13",
+        "NFPA 20",
+        "NFPA 22",
+        "NFPA 24",
+        "NFPA 25",
+        "NFPA 70",
+        "NFPA 72"
+      ],
       "role": "Base normativa del contenido tecnico actual"
     },
     {
       "id": "brands",
       "label": "Fabricantes y marcas",
-      "concepts": ["SPP", "Clarke", "Tornatech", "ANSUL", "Simplex", "Notifier"],
+      "concepts": [
+        "SPP",
+        "Clarke",
+        "Tornatech",
+        "Tyco",
+        "Victaulic",
+        "Potter",
+        "Notifier",
+        "Simplex",
+        "Viking",
+        "Reliable",
+        "Chemetron",
+        "ANSUL"
+      ],
       "role": "Referencias activas del modulo 1 y roadmap de futuros modulos"
     }
   ],
@@ -29,22 +87,142 @@
     {
       "source": "src/pages/index.astro",
       "target": "src/components/FirePumpLearningExperience.jsx",
-      "relation": "hydrates the educational experience shell with client:load inside a compact glass-style landing layout"
+      "relation": "renders the learning shell with client:only=\"react\" (WebGL, no SSR)"
     },
     {
       "source": "src/components/FirePumpLearningExperience.jsx",
-      "target": "src/components/FirePumpSystem3D.jsx",
-      "relation": "embeds the reusable 3D viewer while keeping selection controlled from the React shell"
+      "target": "src/components/FireSystemViewer.jsx",
+      "relation": "embeds the 3D viewer; drives selection, focus, flow and timeline mode through the viewer API"
     },
     {
       "source": "src/components/FirePumpLearningExperience.jsx",
-      "target": "src/data/firePumpSystem.js",
-      "relation": "renders bilingual product, subsystem and component metadata"
+      "target": "src/components/TimelinePlayer.jsx",
+      "relation": "chapter/step player for mode install-operate"
     },
     {
-      "source": "src/components/FirePumpSystem3D.jsx",
+      "source": "src/components/FirePumpLearningExperience.jsx",
+      "target": "src/components/ProcessHud.jsx",
+      "relation": "live pressure/flow/pump status HUD fed by viewer onTick"
+    },
+    {
+      "source": "src/components/FireSystemViewer.jsx",
+      "target": "src/three/core/createViewer.js",
+      "relation": "lazy import() of the framework-agnostic three.js viewer"
+    },
+    {
+      "source": "src/three/core/createViewer.js",
+      "target": "src/three/world.js",
+      "relation": "builds the scene from builders/* using layout.js as single source of truth"
+    },
+    {
+      "source": "src/three/core/createViewer.js",
+      "target": "src/three/animation/timeline.js",
+      "relation": "deterministic, scrubbable timeline from data/sequences.js"
+    },
+    {
+      "source": "src/three/animation/timeline.js",
+      "target": "src/three/hydraulics/simulation.js",
+      "relation": "keyframed system state (pressure, flow, pumps, alarms)"
+    },
+    {
+      "source": "src/data/firePumpSystem.js",
+      "target": "src/data/products.js",
+      "relation": "component cards include brand references (text only, verify:true)"
+    },
+    {
+      "source": "src/three/animation/logistics.js",
+      "target": "src/three/builders/actors.js",
+      "relation": "spawns articulated trucks, cars, forklifts and articulated workers"
+    },
+    {
+      "source": "src/three/animation/logistics.js",
+      "target": "world.dyn.doors",
+      "relation": "opens swing doors by proximity and dock roll-up doors while a truck is docked"
+    },
+    {
+      "source": "src/three/animation/logistics.js",
+      "target": "src/three/hydraulics/simulation.js",
+      "relation": "alarm/fire state triggers evacuation to the assembly point"
+    },
+    {
+      "source": "src/three/core/createViewer.js",
+      "target": "src/three/core/navigation.js",
+      "relation": "first-person walk with site colliders; camera position opens nearby doors"
+    },
+    {
+      "source": "src/three/core/createViewer.js",
+      "target": "src/three/core/tours.js",
+      "relation": "guided camera tours (water path, NFPA 24 loop, warehouse)"
+    },
+    {
+      "source": "src/three/core/createViewer.js",
+      "target": "src/three/core/audio.js",
+      "relation": "spatial WebAudio for pumps, alarms, sprinklers and reverse beepers"
+    },
+    {
+      "source": "src/components/FireSystemViewer.jsx",
+      "target": "src/components/SiteMap.jsx",
+      "relation": "clickable site plan with live agents and camera"
+    },
+    {
+      "source": "src/data/firePumpSystem.js",
+      "target": "flexibleCouplings",
+      "relation": "flexible grooved couplings card (NFPA 13/20/22/24)"
+    },
+    {
+      "source": "src/three/layout.js",
+      "target": "src/three/animation/logistics.js",
+      "relation": "DOCK_STATIC/DOCK_DYNAMIC/DOCK_OUTBOUND drive truck spawning; dock 0 outbound loaded by forklift F3"
+    },
+    {
+      "source": "src/pages/index.astro",
+      "target": "src/data/sequences.js",
+      "relation": "renders 28 steps as indexable HTML + HowTo JSON-LD"
+    },
+    {
+      "source": "src/pages/index.astro",
       "target": "src/data/firePumpSystem.js",
-      "relation": "reads shared component metadata for ids, colors and labels"
+      "relation": "components by subsystem, standards, stats"
+    },
+    {
+      "source": "src/layouts/BaseLayout.astro",
+      "target": "public/sw.js",
+      "relation": "registers service worker only in PROD"
+    },
+    {
+      "source": "src/layouts/BaseLayout.astro",
+      "target": "public/manifest.webmanifest",
+      "relation": "PWA manifest, icons, OG image"
+    },
+    {
+      "source": "astro.config.mjs",
+      "target": "https://fireapp.innext.cl",
+      "relation": "site url for canonical/OG"
+    },
+    {
+      "source": "src/data/systems.js",
+      "target": "src/pages/index.astro",
+      "relation": "catalog by category with status simulator/guide/planned"
+    },
+    {
+      "source": "src/data/guides/index.js",
+      "target": "src/pages/sistemas/[slug].astro",
+      "relation": "getStaticPaths renders one guide page per system with status 'guide'"
+    },
+    {
+      "source": "src/pages/sistemas/bombeo-contra-incendio.astro",
+      "target": "src/components/FirePumpLearningExperience.jsx",
+      "relation": "hosts the 3D simulator island"
+    },
+    {
+      "source": "src/layouts/SiteLayout.astro",
+      "target": "src/components/site/",
+      "relation": "header, footer, breadcrumbs JSON-LD; shared UI kit"
+    },
+    {
+      "source": "scripts/build-seo.mjs",
+      "target": "public/llms.txt + public/sitemap.xml",
+      "relation": "generated from systems/guides/pump data on pnpm build"
     }
   ],
   "modules": [
@@ -56,7 +234,11 @@
       "viewer": "src/components/FirePumpSystem3D.jsx",
       "data": "src/data/firePumpSystem.js",
       "learningGoal": "Explicar el circuito completo desde el estanque apernado hasta la red perimetral y los rociadores, con foco tecnico y comercial.",
-      "brands": ["SPP", "Clarke", "Tornatech"],
+      "brands": [
+        "SPP",
+        "Clarke",
+        "Tornatech"
+      ],
       "expandedScope": [
         "Estanque cilindrico tipo Supertank-style en reemplazo de la lectura rectangular inicial.",
         "Tanque diesel visible y sistema de escape del driver Clarke.",

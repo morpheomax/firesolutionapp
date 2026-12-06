@@ -1,0 +1,281 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Container from '../../components/site/Container.astro';
+import SectionHeading from '../../components/site/SectionHeading.astro';
+import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
+import PageNav from '../../components/site/PageNav.astro';
+import StatusBadge from '../../components/site/StatusBadge.astro';
+import FaqList from '../../components/site/FaqList.astro';
+import SystemCard from '../../components/site/SystemCard.astro';
+import FirePumpLearningExperience from '../../components/FirePumpLearningExperience.jsx';
+import { componentOrder, firePumpComponents, packagedPumpSystem, standardsReference } from '../../data/firePumpSystem.js';
+import { chapterDefs as chapterDefsRaw, sequenceSteps } from '../../data/sequences.js';
+import { systems, systemsBySlug, hasPage, systemUrl } from '../../data/systems.js';
+
+const chapterDefs = chapterDefsRaw as Record<string, { title: { es: string } }>;
+const componentsById = firePumpComponents as Record<string, any>;
+
+const SITE = 'https://fireapp.innext.cl';
+const system = systemsBySlug['bombeo-contra-incendio'];
+const pageUrl = `${SITE}${systemUrl(system.slug)}`;
+const basis = packagedPumpSystem.designBasis;
+const title = 'Simulador 3D de bombas contra incendio NFPA 20 | FireSolutions Academy';
+const description =
+	'Aprende cómo se instala, prueba y activa un sistema de bombeo contra incendio: caseta NFPA 20 (eléctrica, diésel y jockey), estanque NFPA 22, red NFPA 24 y rociadores ESFR NFPA 13, en un simulador 3D interactivo.';
+
+const chapters = [
+	{ id: 'install', letter: 'A', lead: 'Montaje en el orden constructivo correcto, desde las fundaciones hasta el panel de alarma.' },
+	{ id: 'commissioning', letter: 'B', lead: 'Lavado, prueba hidrostática y prueba de aceptación de las bombas antes de poner el sistema en servicio.' },
+	{ id: 'fire', letter: 'C', lead: 'Un incendio en rack con falla de la red eléctrica: así responde cada equipo, en orden.' },
+].map((c) => ({ ...c, title: chapterDefs[c.id].title.es.replace(/^[A-C] · /, ''), steps: sequenceSteps.filter((s) => s.chapter === c.id) }));
+
+const stats = [
+	{ value: basis.ratedFlowGpm, unit: 'gpm', label: 'Caudal nominal' },
+	{ value: basis.ratedPressurePsi, unit: 'psi', label: 'Presión nominal' },
+	{ value: componentOrder.length, unit: '', label: 'Componentes' },
+	{ value: sequenceSteps.length, unit: '', label: 'Pasos animados' },
+];
+
+const faqs = [
+	{
+		q: '¿Qué normas NFPA aplican a un sistema de bombeo contra incendio?',
+		a: 'La instalación de la bomba se rige por NFPA 20; el estanque de agua por NFPA 22; la red privada enterrada, hidrantes y conexión de bomberos por NFPA 24; los rociadores por NFPA 13; la señalización de alarma por NFPA 72 y la inspección y mantención por NFPA 25. En Chile y otros países se debe verificar la edición adoptada por la autoridad competente.',
+	},
+	{
+		q: '¿Por qué una caseta de bombas tiene bomba eléctrica, diésel y jockey?',
+		a: 'La bomba eléctrica entrega el caudal y la presión de diseño. La bomba diésel es el respaldo cuando falla la energía eléctrica. La bomba jockey es pequeña y solo mantiene la presión de la red compensando fugas menores, para que las bombas principales no arranquen sin necesidad.',
+	},
+	{
+		q: '¿En qué orden arrancan las bombas cuando abre un rociador?',
+		a: 'Cada bomba tiene un punto de arranque por presión, escalonado. En el simulador se usan valores de ejemplo: la jockey arranca a 140 psi y se detiene a 150 psi, la eléctrica arranca a 135 psi y la diésel a 125 psi. Si un rociador abre, la presión cae, arranca la jockey, luego la eléctrica y, si esta falla, la diésel. Los valores reales los define el proyecto.',
+	},
+	{
+		q: '¿Por qué no se instala una válvula de pie en la succión?',
+		a: 'Las bombas horizontales de carcasa partida deben trabajar con succión positiva: el agua llega desde el estanque por gravedad. Por eso no se usa válvula de pie (propia de bombas que aspiran desde más abajo); en la salida del estanque se instala una placa antivórtice, y antes de la bomba un tramo recto y una reducción excéntrica con el lado plano hacia arriba para evitar bolsas de aire.',
+	},
+	{
+		q: '¿Qué es un rociador ESFR y por qué se usa en bodegas?',
+		a: 'ESFR significa supresión temprana y respuesta rápida. Son rociadores de gran caudal (por ejemplo K-25) diseñados para suprimir, no solo controlar, incendios en almacenamiento en racks altos, generalmente sin rociadores dentro de los racks, según los criterios de NFPA 13 para cada tipo de mercadería y altura.',
+	},
+	{
+		q: '¿Para qué sirven las coplas ranuradas flexibles?',
+		a: 'Permiten una pequeña deflexión angular y movimiento axial de la cañería. Se ubican donde hay vibración, dilatación, asentamiento o movimiento sísmico: salida del estanque, pasos de muro, descarga de las bombas y base y cabeza del riser. Las coplas rígidas, en cambio, fijan la unión y no admiten deflexión.',
+	},
+	{
+		q: '¿Qué es la conexión de bomberos (FDC)?',
+		a: 'Es una conexión exterior, con válvula de retención, por la que el carro de bomberos inyecta agua a presión a la red privada para reforzar el suministro durante un incendio.',
+	},
+	{
+		q: '¿Cómo uso el simulador?',
+		a: 'Elige un modo arriba del visor. «Explorar» permite hacer clic en cada equipo y leer su ficha. «Instalación y operación» reproduce los 28 pasos con línea de tiempo. «Circuito hidráulico» muestra el recorrido del agua y «Recorrido guiado» presenta los componentes clave. Puedes orbitar con el mouse o el dedo, caminar en primera persona y usar pantalla completa.',
+	},
+];
+
+const related = systems.filter((s) => s.slug !== system.slug && hasPage(s));
+
+const org = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Innext Solutions', url: 'https://innext.cl' };
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': ['WebApplication', 'LearningResource'],
+		name: 'Simulador 3D de bombas contra incendio NFPA 20',
+		url: pageUrl,
+		description,
+		image: `${SITE}/og-image.png`,
+		inLanguage: 'es-CL',
+		applicationCategory: 'EducationalApplication',
+		operatingSystem: 'Web',
+		browserRequirements: 'Navegador moderno con WebGL',
+		isAccessibleForFree: true,
+		learningResourceType: 'Simulación interactiva',
+		educationalLevel: 'Formación técnica y profesional',
+		audience: { '@type': 'EducationalAudience', educationalRole: 'Ingenieros, técnicos, instaladores, estudiantes y prevencionistas' },
+		teaches: [
+			'Orden de instalación de un sistema de bombeo contra incendio',
+			'Componentes de una caseta de bombas NFPA 20',
+			'Prueba de aceptación de bombas contra incendio',
+			'Secuencia de arranque de bombas jockey, eléctrica y diésel',
+			'Rociadores ESFR para bodegas de racks altos',
+		],
+		about: standardsReference.map((s) => ({ '@type': 'Thing', name: `${s.label}: ${s.summary}` })),
+		publisher: org,
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'HowTo',
+		name: 'Secuencia de instalación de un sistema de bombeo contra incendio',
+		description: 'Orden constructivo de una caseta de bombas NFPA 20 con estanque, red enterrada y rociadores ESFR.',
+		inLanguage: 'es-CL',
+		step: chapters[0].steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title.es, text: s.text.es })),
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+	},
+];
+
+const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Sistemas', href: '/#sistemas' }, { label: system.name }];
+const pageNav = [
+	{ href: '#simulador', label: 'Simulador 3D' },
+	{ href: '#paso-a-paso', label: 'Paso a paso' },
+	{ href: '#componentes', label: 'Componentes' },
+	{ href: '#normas', label: 'Normas' },
+	{ href: '#preguntas', label: 'Preguntas' },
+];
+---
+
+<SiteLayout title={title} description={description} jsonLd={jsonLd} wide current={system.slug} breadcrumbs={breadcrumbs}>
+	<!-- Encabezado del sistema -->
+	<section class="border-b border-slate-200 bg-white">
+		<Container wide class="py-8 sm:py-10">
+			<Breadcrumbs items={breadcrumbs} />
+			<div class="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end">
+				<div>
+					<div class="flex flex-wrap items-center gap-2">
+						<StatusBadge status={system.status} />
+						<span class="text-xs text-slate-500">Sistemas base agua · Módulo 01: centro de distribución</span>
+					</div>
+					<h1 class="mt-3 max-w-3xl text-[1.75rem] font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+						Cómo se instala y se activa un sistema de bombeo contra incendio
+					</h1>
+					<p class="mt-4 max-w-2xl text-[15px] leading-7 text-slate-600">
+						Recorre una caseta de bombas NFPA 20 con bomba eléctrica, diésel y jockey, su estanque, la red enterrada y una bodega protegida con rociadores ESFR. Mira el montaje en orden constructivo, las pruebas de aceptación y un incendio con falla eléctrica.
+					</p>
+				</div>
+				<dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-4 lg:grid-cols-2">
+					{
+						stats.map((s) => (
+							<div class="bg-white p-4">
+								<dt class="text-xs text-slate-500">{s.label}</dt>
+								<dd class="mt-1 text-2xl font-semibold tracking-tight text-slate-950">
+									{s.value}
+									{s.unit && <span class="ml-1 text-sm font-normal text-slate-500">{s.unit}</span>}
+								</dd>
+							</div>
+						))
+					}
+				</dl>
+			</div>
+		</Container>
+	</section>
+
+	<PageNav items={pageNav} wide />
+
+	<!-- Simulador -->
+	<section id="simulador" aria-labelledby="h-simulador" class="scroll-mt-28 pt-8">
+		<Container wide>
+			<h2 id="h-simulador" class="sr-only">Simulador 3D</h2>
+			<div class="-mx-2 sm:mx-0">
+				<FirePumpLearningExperience client:only="react">
+					<div slot="fallback" class="grid h-[72svh] min-h-[440px] place-items-center rounded-2xl border border-slate-200 bg-white text-sm text-slate-500">Cargando simulador 3D…</div>
+				</FirePumpLearningExperience>
+			</div>
+			<p class="mt-3 text-xs leading-5 text-slate-500">
+				Valores y modelos referenciales con fines educativos. Verifica la edición NFPA adoptada por la autoridad competente y los catálogos vigentes de cada fabricante; las marcas se citan solo como referencia de familias de producto.
+			</p>
+		</Container>
+	</section>
+
+	<!-- Paso a paso -->
+	<section id="paso-a-paso" class="scroll-mt-28 pt-16 sm:pt-20">
+		<Container wide>
+			<SectionHeading eyebrow="Paso a paso" title={`De la obra gruesa al incendio: ${sequenceSteps.length} pasos en tres capítulos`} lead="Cada paso existe también en el simulador: en «Instalación y operación» puedes reproducirlo, pausarlo o saltar a él." />
+			<div class="mt-8 grid gap-4 lg:grid-cols-3">
+				{
+					chapters.map((c) => (
+						<article class="rounded-2xl border border-slate-200 bg-white p-5">
+							<div class="flex items-center gap-3">
+								<span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-red-50 text-sm font-semibold text-red-600">{c.letter}</span>
+								<h3 class="text-base font-semibold text-slate-950">{c.title}</h3>
+							</div>
+							<p class="mt-2 text-sm leading-6 text-slate-600">{c.lead}</p>
+							<ol class="mt-4 space-y-1.5">
+								{c.steps.map((s, i) => (
+									<li>
+										<details class="group rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2 open:bg-white open:shadow-sm">
+											<summary class="flex cursor-pointer items-start gap-2.5 text-sm font-medium text-slate-800">
+												<span class="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full bg-slate-900 text-[10px] font-semibold text-white">{i + 1}</span>
+												<span class="flex-1">{s.title.es}</span>
+												<span aria-hidden="true" class="text-slate-400 transition group-open:rotate-45">+</span>
+											</summary>
+											<p class="mt-2 pl-7 text-sm leading-6 text-slate-600">{s.text.es}</p>
+											{s.nfpa?.length > 0 && <p class="mt-1.5 pl-7 text-xs text-sky-700">{s.nfpa.join(' · ')}</p>}
+										</details>
+									</li>
+								))}
+							</ol>
+						</article>
+					))
+				}
+			</div>
+		</Container>
+	</section>
+
+	<!-- Componentes -->
+	<section id="componentes" class="scroll-mt-28 pt-16 sm:pt-20">
+		<Container wide>
+			<SectionHeading eyebrow="Componentes" title="Qué hace cada equipo del sistema" lead={`${componentOrder.length} componentes agrupados por subsistema. En el simulador, haz clic en cualquiera para ver su ficha técnica, criterios NFPA y productos de referencia.`} />
+			<div class="mt-8 gap-4 md:columns-2 xl:columns-3">
+				{
+					packagedPumpSystem.subsystems.map((sub) => (
+						<article class="mb-4 break-inside-avoid rounded-2xl border border-slate-200 bg-white p-5">
+							<h3 class="text-base font-semibold text-slate-950">{sub.title}</h3>
+							<p class="mt-1 text-sm leading-6 text-slate-600">{sub.description}</p>
+							<dl class="mt-4 divide-y divide-slate-100 border-t border-slate-100">
+								{sub.componentIds.map((id) => {
+									const c = componentsById[id];
+									return (
+										<div class="py-2.5">
+											<dt class="text-sm font-medium text-slate-900">
+												{c.name.es}
+												<span class="ml-1.5 text-[11px] font-normal text-sky-700">{c.nfpa.join(' · ')}</span>
+											</dt>
+											<dd class="mt-0.5 text-[13px] leading-5 text-slate-600">{c.function.es}</dd>
+										</div>
+									);
+								})}
+							</dl>
+						</article>
+					))
+				}
+			</div>
+		</Container>
+	</section>
+
+	<!-- Normas -->
+	<section id="normas" class="scroll-mt-28 pt-16 sm:pt-20">
+		<Container wide>
+			<SectionHeading eyebrow="Normas" title="Normas que aplican a este sistema" />
+			<dl class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+				{
+					standardsReference.map((s) => (
+						<div class="rounded-2xl border border-slate-200 bg-white p-4">
+							<dt class="text-sm font-semibold text-slate-950">{s.label}</dt>
+							<dd class="mt-1 text-sm leading-6 text-slate-600">{s.summary}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</Container>
+	</section>
+
+	<!-- Preguntas -->
+	<section id="preguntas" class="scroll-mt-28 pt-16 sm:pt-20">
+		<Container wide>
+			<SectionHeading eyebrow="Preguntas frecuentes" title="Lo esencial, en respuestas cortas" />
+			<div class="mt-8"><FaqList faqs={faqs} /></div>
+		</Container>
+	</section>
+
+	<!-- Otros sistemas -->
+	<section class="pt-16 sm:pt-20">
+		<Container wide>
+			<SectionHeading eyebrow="Sigue aprendiendo" title="Otros sistemas" />
+			<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				{related.map((s) => <SystemCard system={s} />)}
+				<a href="/#sistemas" class="flex flex-col justify-center rounded-2xl border border-dashed border-slate-300 p-5 text-sm font-medium text-slate-600 transition hover:border-slate-400 hover:text-slate-950">Ver todos los sistemas →</a>
+			</div>
+		</Container>
+	</section>
+</SiteLayout>

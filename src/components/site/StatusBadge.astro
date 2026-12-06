@@ -1,0 +1,18 @@
+---
+import { statusLabels } from '../../data/systems.js';
+interface Props {
+	status: string;
+}
+const { status } = Astro.props;
+const tone = ({
+	simulator: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
+	guide: 'bg-sky-50 text-sky-700 ring-sky-600/20',
+	planned: 'bg-slate-100 text-slate-500 ring-slate-500/10',
+} as Record<string, string>)[status];
+const label = (statusLabels as Record<string, string>)[status];
+---
+
+<span class:list={['inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset', tone]}>
+	{status === 'simulator' && <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />}
+	{label}
+</span>

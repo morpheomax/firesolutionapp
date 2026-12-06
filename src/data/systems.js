@@ -1,0 +1,112 @@
+// Catálogo de sistemas contra incendio del sitio.
+// Para agregar un sistema: súmalo aquí y, si tiene guía, crea su archivo en src/data/guides/
+// y regístralo en src/data/guides/index.js. Las páginas, el sitemap y llms.txt se generan solos.
+//
+// status:
+//   'simulator' → simulador 3D + guía (página propia en src/pages/sistemas/<slug>.astro)
+//   'guide'     → guía técnica publicada; simulador 3D en desarrollo
+//   'planned'   → próximamente (solo aparece en el catálogo)
+
+export const categories = [
+  { id: 'water', title: 'Sistemas base agua', description: 'Bombas, estanques, redes, rociadores y agua nebulizada.' },
+  { id: 'gas', title: 'Agentes limpios y gases', description: 'Inundación total para salas que no pueden mojarse.' },
+  { id: 'detection', title: 'Detección y alarma', description: 'Detectar temprano, avisar y activar los sistemas de extinción.' },
+  { id: 'special', title: 'Riesgos especiales', description: 'Líquidos inflamables, cocinas y protección manual.' },
+];
+
+export const statusLabels = {
+  simulator: 'Simulador 3D',
+  guide: 'Guía técnica',
+  planned: 'Próximamente',
+};
+
+export const systems = [
+  {
+    slug: 'bombeo-contra-incendio',
+    status: 'simulator',
+    category: 'water',
+    name: 'Bombeo contra incendio',
+    tagline: 'Caseta de bombas, estanque, red enterrada y rociadores ESFR.',
+    summary:
+      'Cómo se instala, se prueba y se activa una caseta de bombas NFPA 20 con bomba eléctrica, diésel y jockey para un centro de distribución.',
+    standards: ['nfpa-20', 'nfpa-22', 'nfpa-24', 'nfpa-13', 'nfpa-72', 'nfpa-25'],
+  },
+  {
+    slug: 'fk-5-1-12',
+    status: 'guide',
+    category: 'gas',
+    name: 'Agente limpio FK-5-1-12',
+    tagline: 'Inundación total para data centers y salas eléctricas.',
+    summary:
+      'Agente halocarbonado que se almacena líquido y se descarga como gas en 10 segundos, sin residuos ni daño a equipos electrónicos.',
+    standards: ['nfpa-2001', 'nfpa-72'],
+  },
+  {
+    slug: 'co2',
+    status: 'guide',
+    category: 'gas',
+    name: 'Dióxido de carbono (CO₂)',
+    tagline: 'Inundación total y aplicación local en recintos no ocupados.',
+    summary:
+      'Extingue desplazando el oxígeno. Muy eficaz en salas de máquinas, generadores y procesos industriales, pero letal a la concentración de diseño.',
+    standards: ['nfpa-12', 'nfpa-72'],
+  },
+  {
+    slug: 'gases-inertes',
+    status: 'planned',
+    category: 'gas',
+    name: 'Gases inertes IG-541 / IG-55',
+    tagline: 'Mezclas de nitrógeno y argón para recintos ocupados.',
+    summary: 'Reducen el oxígeno a un nivel que apaga el fuego pero permite respirar durante la evacuación.',
+    standards: ['nfpa-2001'],
+  },
+  {
+    slug: 'deteccion-alarma',
+    status: 'planned',
+    category: 'detection',
+    name: 'Detección y alarma',
+    tagline: 'Sistemas convencionales y direccionables.',
+    summary: 'Detectores, pulsadores, notificación y paneles, y su integración con rociadores y agentes de extinción.',
+    standards: ['nfpa-72'],
+  },
+  {
+    slug: 'agua-nebulizada',
+    status: 'planned',
+    category: 'water',
+    name: 'Agua nebulizada',
+    tagline: 'Gotas finas que enfrían y desplazan oxígeno con poca agua.',
+    summary: 'Sistemas de alta y baja presión para turbinas, salas de máquinas y patrimonio.',
+    standards: ['nfpa-750'],
+  },
+  {
+    slug: 'espuma',
+    status: 'planned',
+    category: 'special',
+    name: 'Espuma para inflamables',
+    tagline: 'Estanques, diques y andenes de carga de combustibles.',
+    summary: 'Proporcionadores, cámaras de espuma y monitores para líquidos inflamables.',
+    standards: ['nfpa-11'],
+  },
+  {
+    slug: 'cocinas-comerciales',
+    status: 'planned',
+    category: 'special',
+    name: 'Cocinas comerciales',
+    tagline: 'Químico húmedo sobre campanas y freidoras.',
+    summary: 'Protección de campanas, ductos y equipos de cocción con agente químico húmedo.',
+    standards: ['nfpa-17a', 'nfpa-96'],
+  },
+  {
+    slug: 'extintores',
+    status: 'planned',
+    category: 'special',
+    name: 'Extintores portátiles',
+    tagline: 'Selección por clase de fuego, ubicación y mantención.',
+    summary: 'Clases A, B, C, D y K, distancias de recorrido e inspección mensual.',
+    standards: ['nfpa-10'],
+  },
+];
+
+export const systemsBySlug = Object.fromEntries(systems.map((s) => [s.slug, s]));
+export const systemUrl = (slug) => `/sistemas/${slug}/`;
+export const hasPage = (s) => s.status !== 'planned';
