@@ -166,10 +166,10 @@ export const sequenceSteps = [
     focus: 'dieselFuelTank',
     title: { es: 'Sistemas del motor diésel', en: 'Diesel engine systems' },
     text: {
-      es: 'Estanque de combustible (1 gal/HP + 5 % + 5 %) con contención, escape con fuelle, silenciador y salida al exterior, dos bancos de baterías y lazo de enfriamiento desde la descarga de la bomba con coladores, solenoide y válvulas.',
-      en: 'Fuel tank (1 gal/HP + 5 % + 5 %) with containment, exhaust with flex, muffler and outdoor outlet, two battery units and cooling loop from the pump discharge with strainers, solenoid and valves.',
+      es: 'Estanque de combustible dimensionado para mínimo 12 h de funcionamiento del motor según su consumo, más 5 % de volumen para expansión y 5 % para sumidero, con contención, escape con fuelle, silenciador y salida al exterior, dos bancos de baterías y lazo de enfriamiento desde la descarga de la bomba con coladores, solenoide y válvulas.',
+      en: 'Fuel tank sized for at least 12 h of engine operation at its fuel consumption rate, plus 5 % volume for expansion and 5 % for sump, with containment, exhaust with flex, muffler and outdoor outlet, two battery units and cooling loop from the pump discharge with strainers, solenoid and valves.',
     },
-    nfpa: ['NFPA 20 · motores diésel: combustible, escape, baterías y enfriamiento'],
+    nfpa: ['NFPA 20 (2022) 11.4.1.3.1 · estanque: 12 h de consumo + 5 % expansión + 5 % sumidero', 'NFPA 20 · motores diésel: combustible, escape, baterías y enfriamiento'],
     install: [
       { id: 'dieselFuelTank', style: 'build', from: 0, to: 0.4 },
       { id: 'exhaustSystem', style: 'build', from: 0.3, to: 0.7 },

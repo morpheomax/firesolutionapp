@@ -14,7 +14,7 @@ import { createWalker } from '../core/navigation.js';
 import { createTourPlayer } from '../core/tours.js';
 import { createHazardAudio } from './audio.js';
 import { getMaterials } from '../materials.js';
-import { SCENARIOS } from './scenarios/index.js';
+import { CLEAN_AGENT_SCENARIOS, SCENARIOS } from './scenarios/index.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Motor común de los simuladores de riesgos especiales (agentes limpios, CO₂,
@@ -411,8 +411,8 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
     audio.update(camera.position, {
       time: elapsed,
       inside,
-      hum: sc === 'cleanAgent' ? 0.6 + 0.4 * (s.hvac ?? 1) : 0.15,
-      diesel: sc === 'co2' ? (s.genset ?? 0) : 0,
+      hum: CLEAN_AGENT_SCENARIOS.includes(sc) ? 0.6 + 0.4 * (s.hvac ?? 1) : sc === 'co2' ? 0.35 + 0.25 * (s.energized ?? 1) : 0.15,
+      diesel: 0,
       turbine: sc === 'waterMist' ? (s.engine ?? 0) : 0,
       fire: Math.min(1, (s.fire ?? 0) * 1.4),
       alarm: (s.strobe ?? 0) > 0.5,

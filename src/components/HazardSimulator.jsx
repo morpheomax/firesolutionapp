@@ -6,12 +6,12 @@ import HazardHud from './HazardHud.jsx';
 import TimelinePlayer from './TimelinePlayer.jsx';
 
 const MODES = [
-  { id: 'explore', title: 'Explorar componentes', description: 'Gira, acerca y haz clic en cada equipo para ver su función y la norma que lo rige. Camina por el campus o sigue un recorrido guiado.' },
+  { id: 'explore', title: 'Explorar componentes', description: 'Gira, acerca y haz clic en cada equipo para ver su función y la norma que lo rige. Camina por el sitio o sigue un recorrido guiado.' },
   { id: 'timeline', title: 'Instalación y operación', description: 'Línea de tiempo: montaje en orden constructivo, pruebas de aceptación y un incendio completo hasta la reposición.' },
 ];
 
 /** Edificio del campus que protege cada escenario (ver src/three/hazards/campusLayout.js). */
-const SLOT_BY_SCENARIO = { cleanAgent: 'serverHall', co2: 'genRoom', waterMist: 'turbine' };
+const SLOT_BY_SCENARIO = { fk5112: 'serverHall', fm200: 'serverHall', co2: 'elecRoom', waterMist: 'turbine' };
 
 const CAMPUS_LEGEND = [
   { label: 'Personal', color: 'bg-lime-400' },
@@ -137,9 +137,9 @@ export default function HazardSimulator({ simId }) {
               componentsData={sim.components}
               stepsCount={sim.steps.length}
               xray={false}
-              soundTitle="Sonido ambiente: campus, sala, alarmas, sirena y descarga"
+              soundTitle="Sonido ambiente: entorno, sala, alarmas, sirena y descarga"
               startLabel="▶ Ver instalación e incendio"
-              mapTitle="Plano del campus"
+              mapTitle={slot === 'serverHall' ? 'Plano del edificio de datos' : 'Plano del campus'}
               mapLegend={CAMPUS_LEGEND}
               renderMap={(live, viewer) => <CampusMap slot={slot} cam={live?.cam} agents={live?.agents} onPick={(x, z) => viewer?.teleport(x, z)} />}
               extraTools={

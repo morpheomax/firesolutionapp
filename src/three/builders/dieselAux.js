@@ -8,7 +8,7 @@ import { textCanvasTexture } from '../materials.js';
 export function buildDieselAux(ctx) {
   const { M } = ctx;
 
-  // ── Estanque de combustible (1 gal/HP + 5 % expansión + 5 % sumidero) ──────
+  // ── Estanque de combustible (12 h de consumo + 5 % expansión + 5 % sumidero, NFPA 20-2022) ──────
   const ft = ctx.part('dieselFuelTank');
   const { x, z, y, R, L } = FUEL_TANK;
   ft.add(box(L + 0.5, 0.3, 1.25, M.red, x, Y.slab + 0.15, z)); // bandeja de contención
@@ -19,7 +19,7 @@ export function buildDieselAux(ctx) {
   const shell = cylX(R, L, M.red, x, y, z, 32);
   ft.add(shell);
   [-1, 1].forEach((s) => ft.add(cylX(R * 1.01, 0.04, M.redDark, x + s * L * 0.48, y, z, 32)));
-  const tex = textCanvasTexture(['DIESEL', '760 L'], { w: 256, h: 128, bg: '#a5161b', fg: '#ffffff', font: 'bold 46px Arial' });
+  const tex = textCanvasTexture(['DIESEL', '12 h'], { w: 256, h: 128, bg: '#a5161b', fg: '#ffffff', font: 'bold 46px Arial' });
   const label = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.25), new THREE.MeshStandardMaterial({ map: tex, transparent: false, color: tex ? 0xffffff : 0xa5161b }));
   label.position.set(x, y, z + R + 0.005);
   ft.add(label);

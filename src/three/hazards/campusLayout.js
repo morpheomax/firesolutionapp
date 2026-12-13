@@ -1,12 +1,67 @@
-// Distribución del campus de data center (coordenadas de mundo, metros; x este, z sur).
-// Sin dependencias de three: lo usan la escena 3D (campus.js), el modo caminar
-// (colisiones) y el plano 2D del visor (CampusMap.jsx).
+// Distribución de los sitios de los simuladores (coordenadas de mundo, metros;
+// x este, z sur). Sin dependencias de three: lo usan las escenas 3D
+// (campus.js, dataHallSite.js), el modo caminar (colisiones) y el plano 2D del
+// visor (CampusMap.jsx).
+//  · serverHall → sitio compacto: solo el edificio de datos con su entorno
+//    inmediato (FK-5-1-12, FM-200).
+//  · elecRoom, turbine → campus de energía y servicios (CO₂, agua nebulizada).
 
 export const SLOTS = {
   serverHall: { x: -12, z: -4, label: 'Sala de servidores' },
-  genRoom: { x: 38, z: -2, label: 'Sala de generador' },
+  elecRoom: { x: 38, z: -2, label: 'Sala eléctrica' },
   turbine: { x: 38, z: 24, label: 'Turbina-generador' },
 };
+
+// ── Sitio compacto del edificio de datos ─────────────────────────────────────
+// La sala protegida ocupa x −17…−7, z −7,5…−0,5 (centro en el slot serverHall).
+export const DATA_SITE = {
+  building: { x0: -22, x1: -1, z0: -14, z1: 8, h: 6 },
+  westDoor: [-4.2, -1.4], // acceso de servicio (z) en el muro oeste
+  southDoor: [-10, -8], // acceso principal (x) en el muro sur
+  road: { x0: -30, x1: 7, z0: -21, z1: 15, w: 6 },
+  parking: { x0: -26, x1: 2, z0: 20, z1: 30 },
+  fence: { x0: -40, x1: 16, z0: -30, z1: 36, gate: [4, 10] },
+  booth: { x: 12.5, z: 33 },
+  assembly: { x: -24, z: 32 }, // punto de encuentro
+  map: { x0: -44, x1: 20, z0: -34, z1: 40 },
+};
+
+/** Rectángulos de colisión del sitio compacto, en coordenadas locales del slot serverHall. */
+export function dataSiteColliders() {
+  const s = SLOTS.serverHall;
+  const { building: b, westDoor, southDoor, fence: F, booth } = DATA_SITE;
+  const t = 0.2;
+  const R = [
+    // cerco
+    [F.x0, F.gate[0], F.z1 - 0.1, F.z1 + 0.1],
+    [F.gate[1], F.x1, F.z1 - 0.1, F.z1 + 0.1],
+    [F.x0 - 0.1, F.x0 + 0.1, F.z0, F.z1],
+    [F.x1 - 0.1, F.x1 + 0.1, F.z0, F.z1],
+    [F.x0, F.x1, F.z0 - 0.1, F.z0 + 0.1],
+    // muros del edificio
+    [b.x0 - t, b.x1 + t, b.z0 - t, b.z0 + t],
+    [b.x0 - t, b.x0 + t, b.z0, westDoor[0]],
+    [b.x0 - t, b.x0 + t, westDoor[1], b.z1],
+    [b.x0, southDoor[0], b.z1 - t, b.z1 + t],
+    [southDoor[1], b.x1, b.z1 - t, b.z1 + t],
+    [b.x1 - t, b.x1 + t, b.z0, b.z1],
+    // tabiques interiores
+    [b.x0, -11, -9.7, -9.5],
+    [-9.5, b.x1, -9.7, -9.5],
+    [-16, -12, 1.1, 1.3],
+    [-10.5, b.x1, 1.1, 1.3],
+    [-13.1, -12.9, 1.2, 2],
+    [-13.1, -12.9, 3, b.z1],
+    // UPS y baterías, escritorios del NOC, mesa de reuniones, bodega
+    [-21, -14.4, -13.4, -12.3],
+    [-18.2, -17, 2.1, 7.6],
+    [-8.6, -5.4, 3.8, 5.4],
+    [-5.2, -1.6, -6.4, -2],
+    // portería
+    [booth.x - 1.3, booth.x + 1.3, booth.z - 1.2, booth.z + 1.2],
+  ];
+  return R.map((r) => [r[0] - s.x, r[1] - s.x, r[2] - s.z, r[3] - s.z]);
+}
 
 export const DH = { x0: -22, x1: 22, z0: -14, z1: 12, h: 7 }; // edificio de datos
 export const GB = { x0: 33.35, x1: 61.4, z0: -5.15, z1: 1.15, h: 4.2 }; // edificio de generadores
@@ -35,18 +90,10 @@ export function campusColliders(slotId) {
   rect(F.x0 - 0.1, F.x0 + 0.1, F.z0, F.z1);
   rect(F.x1 - 0.1, F.x1 + 0.1, F.z0, F.z1);
   rect(F.x0, F.x1, F.z0 - 0.1, F.z0 + 0.1);
-  // edificio de datos: cerrado o en corte (con accesos en los muros oeste y sur)
-  if (slotId === 'serverHall') {
-    rect(DH.x0 - t, DH.x1 + t, DH.z0 - t, DH.z0 + t);
-    rect(DH.x0 - t, DH.x0 + t, DH.z0, -4.2);
-    rect(DH.x0 - t, DH.x0 + t, -1.4, DH.z1);
-    rect(DH.x0, -2, DH.z1 - t, DH.z1 + t);
-    rect(2, DH.x1, DH.z1 - t, DH.z1 + t);
-    rect(DH.x1 - t, DH.x1 + t, DH.z0, DH.z1);
-    rect(-3, 18, -12, -4.4); // filas de racks de la segunda sala
-  } else rect(DH.x0, DH.x1, DH.z0, DH.z1);
-  // edificio de generadores
-  if (slotId === 'genRoom') rect(42.65, GB.x1, GB.z0, GB.z1);
+  // edificio de datos (cerrado)
+  rect(DH.x0, DH.x1, DH.z0, DH.z1);
+  // edificio de energía
+  if (slotId === 'elecRoom') rect(42.65, GB.x1, GB.z0, GB.z1);
   else rect(GB.x0 - 1.4, GB.x1, GB.z0, GB.z1);
   // turbina
   if (slotId !== 'turbine') rect(TURB.x0 - 1.4, TURB.x1, TURB.z0, TURB.z1);

@@ -49,7 +49,7 @@ Caseta de bombas NFPA 20 (bomba eléctrica, diésel y jockey), estanque NFPA 22,
 6. Cañería de succión: Desde la tobera del estanque: OS&Y supervisada, header de 10" y ramales con ≥ 10 D rectos entre el último codo (en plano paralelo al eje) y la brida. Reducción excéntrica plana arriba para no atrapar aire. No se permiten mariposas a menos de 15 m de la brida de succión. (NFPA 20 · cañería y accesorios de succión; NFPA 20 · válvulas en la succión)
 7. Descarga, retención y control: En cada bomba: ampliación 6"→8", manómetro, válvula de alivio (sólo diésel, ENTRE bomba y check), check y válvula indicadora de control. Alivio de circulación ¾" en la eléctrica y purga de aire automática ½" en ambas carcasas. Coplas ranuradas rígidas en el colector y coplas FLEXIBLES en la descarga de cada bomba, el pasamuro, la salida del estanque y la bajada al sistema para absorber vibración y movimiento. (NFPA 20 · cañería de descarga y válvulas; NFPA 20 · válvula de alivio de presión; NFPA 20 · alivio de circulación y purga de aire)
 8. Lazo de prueba y medidor: Válvula de control (normalmente cerrada y supervisada), medidor de caudal con tramos rectos según fabricante y header exterior con 6 × 2½" para probar hasta 150 % del caudal nominal. (NFPA 20 · dispositivos de medición y header de prueba)
-9. Sistemas del motor diésel: Estanque de combustible (1 gal/HP + 5 % + 5 %) con contención, escape con fuelle, silenciador y salida al exterior, dos bancos de baterías y lazo de enfriamiento desde la descarga de la bomba con coladores, solenoide y válvulas. (NFPA 20 · motores diésel: combustible, escape, baterías y enfriamiento)
+9. Sistemas del motor diésel: Estanque de combustible dimensionado para mínimo 12 h de funcionamiento del motor según su consumo, más 5 % de volumen para expansión y 5 % para sumidero, con contención, escape con fuelle, silenciador y salida al exterior, dos bancos de baterías y lazo de enfriamiento desde la descarga de la bomba con coladores, solenoide y válvulas. (NFPA 20 (2022) 11.4.1.3.1 · estanque: 12 h de consumo + 5 % expansión + 5 % sumidero; NFPA 20 · motores diésel: combustible, escape, baterías y enfriamiento)
 10. Controladores y sensado: Controladores listados para bomba contra incendio (eléctrico, diésel y jockey), alimentación eléctrica y cableado del motor. Cada controlador tiene su propia línea de sensado de ½" con dos checks con orificio de 3/32" separadas ≥ 1,5 m. (NFPA 20 · controladores eléctricos y diésel; NFPA 20 · líneas de sensado de presión; NFPA 70 · alimentación de bombas contra incendio)
 11. Red privada enterrada: Zanja bajo la línea de congelamiento, cañería de hierro dúctil con bloques de anclaje en codos y tees, PIV en la acometida al edificio (≥ 12 m del muro) e hidrantes con válvula auxiliar. (NFPA 24 · redes privadas: profundidad, anclajes, válvulas e hidrantes)
 12. Riser y válvula de alarma: Riser con válvula de control supervisada, válvula de alarma con cámara de retardo y manómetros, interruptor de flujo, drenaje principal de 2", campana hidráulica exterior y conexión de bomberos (FDC) con check y goteo automático del lado sistema. (NFPA 13 · riser, válvula de alarma, drenaje principal; NFPA 13 · conexión de bomberos)
@@ -147,18 +147,19 @@ Línea de tiempo interactiva en la misma página:
 1. Levantamiento y sellado del recinto (NFPA 2001 · integridad del recinto)
 2. Montaje de cilindros de FK-5-1-12 (NFPA 2001 · almacenamiento del agente)
 3. Cañería, boquillas y presostato (NFPA 2001 · cálculo hidráulico listado)
-4. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
-5. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
-6. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
-7. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
-8. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
-9. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
-10. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
-11. Detección en la zona 1: alarma (NFPA 72 · alarma)
-12. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
-13. Descarga de FK-5-1-12 en 10 s (NFPA 2001 · tiempo de descarga ≤ 10 s)
-14. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
-15. Ventilación y reposición (NFPA 2001 · reposición del sistema)
+4. Reglas de la red: tees y bajadas (NFPA 2001 · manual de diseño listado del fabricante)
+5. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
+6. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
+7. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
+8. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
+9. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
+10. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
+11. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
+12. Detección en la zona 1: alarma (NFPA 72 · alarma)
+13. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
+14. Descarga de FK-5-1-12 en 10 s (NFPA 2001 · tiempo de descarga ≤ 10 s)
+15. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
+16. Ventilación y reposición (NFPA 2001 · reposición del sistema)
 
 ### Cómo funciona
 - Absorbe calor: al vaporizarse y mezclarse con el aire enfría la llama hasta que la combustión no se sostiene.
@@ -171,7 +172,7 @@ Línea de tiempo interactiva en la misma página:
 - Actuador eléctrico y manual: Solenoide comandado por el panel de liberación; el actuador manual permite la descarga local.
 - Manómetro y supervisor de presión: Muestra la presión del cilindro y avisa al panel si baja por una fuga.
 - Manguera de descarga y colector: Unen uno o varios cilindros con la red de cañerías; con varios cilindros se usan válvulas de retención.
-- Cañería calculada: Diámetros definidos con el software listado del fabricante (flujo bifásico) para descargar en 10 s.
+- Cañería calculada: Diámetros definidos con el software listado del fabricante (flujo bifásico) para descargar en 10 s. Red balanceada sin crucetas, con las salidas de cada tee en el plano horizontal, tramo recto de al menos 10 diámetros entre un codo y la tee siguiente, y bajadas con codo a las boquillas.
 - Boquillas 180° / 360°: Distribuyen el agente de forma homogénea; su ubicación y altura máxima vienen del listado.
 - Panel de liberación (NFPA 72): Recibe la detección, gestiona alarmas, retardo y aborto, y energiza el actuador.
 - Detección en zona cruzada: Dos detectores (o zonas) deben confirmar el fuego antes de descargar, para evitar descargas por una sola falsa alarma.
@@ -225,18 +226,19 @@ Línea de tiempo interactiva en la misma página:
 1. Levantamiento y sellado del recinto (NFPA 2001 · integridad del recinto)
 2. Montaje de cilindros de HFC-227ea (NFPA 2001 · almacenamiento del agente)
 3. Cañería, boquillas y presostato (NFPA 2001 · cálculo hidráulico listado)
-4. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
-5. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
-6. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
-7. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
-8. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
-9. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
-10. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
-11. Detección en la zona 1: alarma (NFPA 72 · alarma)
-12. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
-13. Descarga de HFC-227ea en 10 s (NFPA 2001 · tiempo de descarga ≤ 10 s)
-14. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
-15. Ventilación y reposición (NFPA 2001 · reposición del sistema)
+4. Reglas de la red: tees y bajadas (NFPA 2001 · manual de diseño listado del fabricante)
+5. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
+6. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
+7. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
+8. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
+9. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
+10. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
+11. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
+12. Detección en la zona 1: alarma (NFPA 72 · alarma)
+13. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
+14. Descarga de HFC-227ea en 10 s (NFPA 2001 · tiempo de descarga ≤ 10 s)
+15. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
+16. Ventilación y reposición (NFPA 2001 · reposición del sistema)
 
 ### Cómo funciona
 - Absorbe calor: al vaporizarse y mezclarse con el aire enfría la llama hasta que la combustión no se sostiene; además interfiere químicamente en la reacción.
@@ -250,7 +252,7 @@ Línea de tiempo interactiva en la misma página:
 - Manómetro y supervisor de presión: Muestra la presión del cilindro y avisa al panel si baja por una fuga.
 - Manguera de descarga y colector: Unen los cilindros con la red de cañerías; en baterías se usan válvulas de retención.
 - Válvulas direccionales: En sistemas de varios recintos, dirigen el agente solo al recinto afectado.
-- Cañería calculada: Diámetros definidos con el software listado del fabricante (flujo bifásico) para descargar en 10 s.
+- Cañería calculada: Diámetros definidos con el software listado del fabricante (flujo bifásico) para descargar en 10 s. Red balanceada sin crucetas, con las salidas de cada tee en el plano horizontal, tramo recto de al menos 10 diámetros entre un codo y la tee siguiente, y bajadas con codo a las boquillas.
 - Boquillas 180° / 360°: Distribuyen el agente de forma homogénea; su ubicación y altura máxima vienen del listado.
 - Panel de liberación (NFPA 72): Recibe la detección, gestiona alarmas, retardo y aborto, y energiza el actuador.
 - Detección en zona cruzada: Dos detectores (o zonas) deben confirmar el fuego antes de descargar.
@@ -299,23 +301,23 @@ El dióxido de carbono apaga el fuego desplazando el oxígeno del recinto. Es ef
 - Pre-descarga: ≥ 20 s
 - Personas: Recinto evacuado
 
-### Simulador 3D (Sala de grupo electrógeno protegida con CO₂)
+### Simulador 3D (Sala eléctrica protegida con CO₂)
 Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
 Línea de tiempo interactiva en la misma página:
 1. Banco de cilindros fuera del riesgo (NFPA 12 · almacenamiento)
 2. Colector: bloqueo, retardo y odorizador (NFPA 12 · válvula de bloqueo y retardo)
 3. Cañería y boquillas (NFPA 12 · cálculo y tiempo de descarga)
-4. Detección térmica, panel y pulsador (NFPA 72)
+4. Detección de humo, panel y pulsador (NFPA 72)
 5. Alarmas, letreros de peligro y puerta (NFPA 12 · letreros de advertencia)
-6. Cierre automático de persianas (NFPA 12 · aberturas y enclavamientos)
+6. Persianas y sellado de pasadas (NFPA 12 · aberturas y enclavamientos)
 7. Prueba funcional con el sistema bloqueado (NFPA 12 · pruebas de aceptación, NFPA 72)
 8. Prueba neumática y pesaje de cilindros (NFPA 12 · pruebas e inspección)
 9. Apertura del bloqueo: sistema en servicio (NFPA 12 · procedimiento de bloqueo)
-10. Fuga de combustible sobre el escape (NFPA 110 · pruebas del generador)
+10. Conexión sobrecalentada en un tablero (NFPA 70B · mantenimiento eléctrico)
 11. Primer detector: alarma (NFPA 72 · alarma)
 12. Confirmación: pre-descarga y evacuación (NFPA 12 · pre-descarga ≥ 20 s)
-13. Descarga de CO₂: nube que baja al piso (NFPA 12 · fuego superficial: descarga ≤ 1 min)
-14. Retención y enfriamiento (NFPA 12 · tiempo de retención)
+13. Descarga de CO₂: nube que baja al piso (NFPA 12 · fuego profundo: 30 % en 2 min, diseño en ≤ 7 min)
+14. Retención: fuego profundo (NFPA 12 · tiempo de retención (fuego profundo))
 15. Bloqueo, ventilación y reingreso seguro (NFPA 12 · reingreso y reposición)
 
 ### Cómo funciona

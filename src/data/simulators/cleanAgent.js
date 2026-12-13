@@ -1,34 +1,49 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Simulador: sala de servidores protegida con agente limpio (NFPA 2001).
-// Mismo recinto para FK-5-1-12 y HFC-227ea; cambian el agente, la concentración
-// de diseño y el NOAEL. Valores didácticos de ejemplo: verificar con el manual
-// listado del fabricante y la edición NFPA vigente.
+// Simuladores: sala de servidores protegida con agente limpio (NFPA 2001), en
+// el edificio de datos compacto. Un escenario por agente:
+//   · FK-5-1-12 alta presión (70 bar): cilindros en el pasillo técnico, fuera
+//     de la sala (escenario fk5112).
+//   · HFC-227ea / FM-200 (25 bar): cilindros dentro de la sala (escenario fm200).
+// La red de cañería sigue las reglas de los manuales de diseño (tees con
+// salidas en el plano horizontal, sin crucetas, tramo recto antes de cada tee,
+// bajadas con codo a las boquillas). Valores didácticos de ejemplo: verificar
+// con el manual listado del fabricante y la edición NFPA vigente.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CAM = {
   overview: [[8.6, 6.8, 8.8], [0, 1.1, 0]],
-  cylinders: [[-1.4, 2.5, -0.4], [-3.9, 1.6, -3.0]],
   door: [[-0.2, 2.4, 0.3], [-4.9, 1.6, 0.9]],
   racks: [[5.0, 2.5, 0.1], [1.3, 1.3, 0.7]],
   ceiling: [[4.6, 6.2, 5.2], [-0.4, 2.8, -0.2]],
+  tees: [[2.2, 4.4, 3.4], [0, 3.05, 0.2]],
+  underfloor: [[-2.3, 1.5, -0.4], [-4.5, 0.5, -2.0]],
   integrity: [[2.5, 3.6, 2.2], [-0.6, 2.6, -3.2]],
+  site: [[20, 24, 32], [-1, 0, 2]],
 };
 
 export const cleanAgents = {
   'fk-5-1-12': {
     agent: 'FK-5-1-12',
+    scenario: 'fk5112',
     design: 4.7,
     noael: 10,
-    pressure: 25,
-    ref: 'ANSUL SAPPHIRE 25 bar',
+    pressure: 70,
+    ref: 'ANSUL SAPPHIRE PLUS 70 bar',
+    cylinders: 'outside',
+    camCylinders: [[-8.6, 2.4, -0.4], [-5.5, 1.2, -2.7]],
+    camManifold: [[-7.6, 3.0, -1.2], [-5.4, 2.6, -3.0]],
     note: 'Concentración de diseño de ejemplo para riesgo clase C (sala de servidores).',
   },
   'hfc-227ea': {
     agent: 'HFC-227ea',
+    scenario: 'fm200',
     design: 7.0,
     noael: 9,
     pressure: 25,
     ref: 'ANSUL FM-200 25 bar',
+    cylinders: 'inside',
+    camCylinders: [[-1.4, 2.5, -0.4], [-3.9, 1.6, -3.0]],
+    camManifold: [[-2.2, 2.8, -1.6], [-3.4, 2.4, -3.08]],
     note: 'Concentración de diseño de ejemplo para riesgo clase C (sala de servidores).',
   },
 };
@@ -45,6 +60,8 @@ export function cleanAgentSim(slug) {
   const a = cleanAgents[slug];
   const D = a.design;
   const P = a.pressure;
+  const out = a.cylinders === 'outside';
+  const camCyl = a.camCylinders;
 
   const components = {
     enclosure: {
@@ -59,7 +76,7 @@ export function cleanAgentSim(slug) {
       name: { es: 'Sellado de pasadas y hermeticidad' },
       nfpa: ['NFPA 2001 Anexo C'],
       function: { es: 'Cierran las pasadas de cables, ductos y cañerías para que el agente se mantenga en concentración.' },
-      description: { es: 'Sellos cortafuego y espuma en bandejas, ductos y muros; burletes en puertas. La hermeticidad se verifica con prueba de ventilador de puerta.' },
+      description: { es: 'Sellos cortafuego y espuma en bandejas, ductos, cañerías y muros; burletes en puertas. La hermeticidad se verifica con prueba de ventilador de puerta.' },
     },
     serverRacks: {
       shortLabel: 'Racks',
@@ -88,7 +105,11 @@ export function cleanAgentSim(slug) {
       nfpa: ['NFPA 2001'],
       ref: a.ref,
       function: { es: `Almacenan el ${a.agent} líquido presurizado con nitrógeno a ${P} bar y lo liberan al recibir la señal del panel.` },
-      description: { es: 'Dos cilindros anclados a un bastidor, con manómetro, actuador eléctrico (solenoide), actuador manual, manguera de descarga y válvula de retención hacia el colector.' },
+      description: {
+        es: out
+          ? 'Dos cilindros de alta presión anclados a un bastidor en el pasillo técnico, fuera de la sala: se inspeccionan sin entrar al recinto protegido. Con 70 bar el agente puede recorrer tramos más largos y los cilindros pueden quedar lejos del riesgo. Llevan manómetro, actuador eléctrico, actuador manual, manguera de descarga y válvula de retención hacia el colector.'
+          : 'Dos cilindros anclados a un bastidor dentro de la sala, junto al riesgo, con manómetro, actuador eléctrico (solenoide), actuador manual, manguera de descarga y válvula de retención hacia el colector.',
+      },
     },
     pressureSwitch: {
       shortLabel: 'Presostato',
@@ -101,15 +122,17 @@ export function cleanAgentSim(slug) {
       shortLabel: 'Cañería',
       name: { es: 'Red de cañería calculada' },
       nfpa: ['NFPA 2001'],
-      function: { es: 'Lleva el agente a las boquillas para descargar en 10 segundos.' },
-      description: { es: 'Diámetros definidos con el software listado del fabricante (flujo bifásico), con soportes cada pocos metros. Incluye un ramal bajo el piso técnico.' },
+      function: { es: 'Lleva el agente a las boquillas para descargar en 10 segundos. En la cañería el agente viaja líquido, empujado por el nitrógeno, y se vaporiza en la boquilla; por eso la red no se arma como una de agua.' },
+      description: {
+        es: 'Red en «H» sobre el cielo falso, colgada de la losa: una tee de paso central reparte a dos tees de paso, y de ellas salen las bajadas con codo a cada boquilla. Reglas del manual de diseño: sin crucetas; las dos salidas de cada tee en el plano horizontal (si una sale hacia arriba o abajo, el líquido y el gas se separan y una boquilla recibe menos agente); tramo recto de al menos 10 diámetros entre un codo y la tee siguiente; y reparto de caudal dentro de los límites del software de cálculo listado. El ramal al piso técnico sale de una tee lateral horizontal y baja a su boquilla.' + (out ? ' La red entra a la sala por el muro oeste con una pasada sellada.' : ''),
+      },
     },
     nozzles: {
       shortLabel: 'Boquillas',
       name: { es: 'Boquillas de descarga 360°' },
       nfpa: ['NFPA 2001'],
       function: { es: 'Distribuyen el agente de forma homogénea en la sala y bajo el piso técnico.' },
-      description: { es: 'Cuatro boquillas sobre los racks y una bajo el piso técnico. Su altura máxima y área de cobertura vienen del listado.' },
+      description: { es: 'Cuatro boquillas bajo el cielo falso y una en el piso técnico, cada una perpendicular a la superficie y al final de su bajada. Su altura máxima, área de cobertura y orificio vienen del listado y del cálculo.' },
     },
     detectors: {
       shortLabel: 'Detectores',
@@ -179,10 +202,14 @@ export function cleanAgentSim(slug) {
       id: 'i-cyl',
       chapter: 'install',
       duration: 7,
-      camera: CAM.cylinders,
+      camera: camCyl,
       focus: 'agentCylinders',
       title: { es: `Montaje de cilindros de ${a.agent}` },
-      text: { es: `Los cilindros llegan cargados y presurizados a ${P} bar. Se anclan a su bastidor junto al riesgo, con el manómetro visible. El actuador se instala al final, en el comisionamiento.` },
+      text: {
+        es: out
+          ? `Los cilindros llegan cargados y presurizados a ${P} bar. Se anclan a su bastidor en el pasillo técnico, fuera de la sala, con el manómetro visible. El actuador se instala al final, en el comisionamiento.`
+          : `Los cilindros llegan cargados y presurizados a ${P} bar. Se anclan a su bastidor dentro de la sala, junto al riesgo, con el manómetro visible. El actuador se instala al final, en el comisionamiento.`,
+      },
       nfpa: ['NFPA 2001 · almacenamiento del agente'],
       install: [{ id: 'agentCylinders', style: 'drop' }],
     },
@@ -194,13 +221,24 @@ export function cleanAgentSim(slug) {
       focus: 'dischargePiping',
       also: ['nozzles', 'pressureSwitch'],
       title: { es: 'Cañería, boquillas y presostato' },
-      text: { es: 'La cañería sigue exactamente el cálculo hidráulico: diámetros, largos y codos influyen en el tiempo de descarga. Se montan las boquillas bajo el cielo y bajo el piso técnico, y el presostato en el colector.' },
+      text: { es: `La cañería sigue exactamente el cálculo listado: diámetros, largos, codos y tees definen el tiempo de descarga. ${out ? 'Desde el colector del pasillo sube y entra a la sala por una pasada sellada, sobre el cielo falso. ' : ''}Se cuelga de la losa y termina en bajadas con codo a las boquillas del cielo y del piso técnico. El presostato va en el colector.` },
       nfpa: ['NFPA 2001 · cálculo hidráulico listado'],
       install: [
         { id: 'dischargePiping', style: 'build', to: 0.75 },
         { id: 'nozzles', style: 'drop', from: 0.55, to: 0.9 },
         { id: 'pressureSwitch', style: 'drop', from: 0.8, to: 1 },
       ],
+    },
+    {
+      id: 'i-tees',
+      chapter: 'install',
+      duration: 8,
+      camera: CAM.tees,
+      focus: 'dischargePiping',
+      also: ['nozzles'],
+      title: { es: 'Reglas de la red: tees y bajadas' },
+      text: { es: 'El agente viaja líquido, no como gas, así que la red no se arma como una de agua. No se usan crucetas. Cada tee que divide el flujo tiene sus dos salidas en el plano horizontal; si una apuntara hacia arriba o abajo, el líquido y el gas se separarían y una boquilla recibiría menos agente. Antes de cada tee hay un tramo recto de al menos 10 diámetros después del último codo. La red queda balanceada en «H» y cada boquilla cuelga de una bajada con codo.' },
+      nfpa: ['NFPA 2001 · manual de diseño listado del fabricante'],
     },
     {
       id: 'i-detect',
@@ -289,7 +327,7 @@ export function cleanAgentSim(slug) {
       id: 'c-service',
       chapter: 'commissioning',
       duration: 6,
-      camera: CAM.cylinders,
+      camera: camCyl,
       focus: 'agentCylinders',
       title: { es: 'Conexión de actuadores y sistema en servicio' },
       text: { es: `Se instalan los actuadores en las válvulas de los cilindros, se verifica la presión (${P} bar) y el peso del agente, y el panel queda en estado normal. Se entregan planos, manual y plan de inspección semestral.` },
@@ -307,7 +345,7 @@ export function cleanAgentSim(slug) {
       camera: CAM.racks,
       focus: 'serverRacks',
       title: { es: 'Sobrecalentamiento en un rack' },
-      text: { es: 'Mientras un técnico trabaja en la sala, una fuente de poder se sobrecalienta dentro de un rack. Aparece humo que sube hacia el cielo, todavía sin llama visible.' },
+      text: { es: 'Mientras un técnico trabaja en la sala y los operadores vigilan desde el NOC, una fuente de poder se sobrecalienta dentro de un rack. Aparece humo que sube hacia el cielo, todavía sin llama visible.' },
       nfpa: ['NFPA 75 · protección de equipos de TI'],
       sim: [
         { at: 0, personVisible: 1, person: 0, smoke: 0, fire: 0 },
@@ -336,7 +374,7 @@ export function cleanAgentSim(slug) {
       focus: 'releasingPanel',
       also: ['manualStations', 'hvacDamper'],
       title: { es: 'Zona 2: pre-descarga y evacuación' },
-      text: { es: 'Un detector de la zona 2 confirma el incendio. Empieza la pre-descarga: se detiene la climatización, se cierra la compuerta y corre la cuenta regresiva de 30 s. El técnico sale y la puerta se cierra sola.' },
+      text: { es: 'Un detector de la zona 2 confirma el incendio. Empieza la pre-descarga: se detiene la climatización, se cierra la compuerta y corre la cuenta regresiva de 30 s. El técnico sale al pasillo técnico y la puerta se cierra sola.' },
       nfpa: ['NFPA 2001 · retardo y alarma de pre-descarga'],
       sim: [
         { at: 0, det2: 1, panel: 'predischarge', countdown: 30, hvac: 0, damper: 0 },
@@ -383,7 +421,7 @@ export function cleanAgentSim(slug) {
       id: 'f-restore',
       chapter: 'fire',
       duration: 8,
-      camera: CAM.cylinders,
+      camera: camCyl,
       focus: 'agentCylinders',
       also: ['hvacDamper'],
       title: { es: 'Ventilación y reposición' },
@@ -399,7 +437,7 @@ export function cleanAgentSim(slug) {
   ];
 
   return {
-    scenario: 'cleanAgent',
+    scenario: a.scenario,
     agent: a,
     title: `Sala de servidores protegida con ${a.agent}`,
     components,
@@ -416,41 +454,42 @@ export function cleanAgentSim(slug) {
         speed: 2.6,
         keys: [
           k(CAM.overview[0], CAM.overview[1], 'Sala de servidores protegida', 'Recinto de 10 × 7 m con piso técnico: el agente debe llenar ambos volúmenes.', 'enclosure', 2.8),
-          k(CAM.cylinders[0], CAM.cylinders[1], `Cilindros de ${a.agent}`, `Líquido presurizado con nitrógeno a ${P} bar, junto al riesgo.`, 'agentCylinders', 2.8),
-          k([-2.4, 2.7, -1.8], [-3.05, 2.3, -3.08], 'Colector y presostato', 'Confirma la descarga y enciende el letrero.', 'pressureSwitch'),
-          k(CAM.ceiling[0], CAM.ceiling[1], 'Red de cañería calculada', 'Diámetros del cálculo listado: descarga en 10 s.', 'dischargePiping', 2.6),
-          k([3.8, 1.3, 4.6], [2.4, 0.2, 2.95], 'Boquilla bajo el piso técnico', 'El pleno también se inunda con agente.', 'nozzles'),
-          k([1.6, 1.9, 0.3], [0.3, 2.85, 1.9], 'Detección en zona cruzada', 'Zona 1 da alarma; zona 2 confirma e inicia la pre-descarga.', 'detectors'),
+          k(camCyl[0], camCyl[1], `Cilindros de ${a.agent}`, out ? `Alta presión (${P} bar), en el pasillo técnico, fuera de la sala.` : `Líquido presurizado con nitrógeno a ${P} bar, junto al riesgo.`, 'agentCylinders', 2.8),
+          k(a.camManifold[0], a.camManifold[1], 'Colector y presostato', 'Confirma la descarga y enciende el letrero.', 'pressureSwitch'),
+          k(CAM.ceiling[0], CAM.ceiling[1], 'Red de cañería calculada', 'Red en «H» sobre el cielo falso: descarga en 10 s.', 'dischargePiping', 2.6),
+          k(CAM.tees[0], CAM.tees[1], 'Tees de paso en el plano horizontal', 'Sin crucetas ni salidas verticales: el agente viaja líquido.', 'dischargePiping', 2.8),
+          k(CAM.underfloor[0], CAM.underfloor[1], 'Bajada al piso técnico', 'Tee lateral horizontal y bajada a la boquilla del pleno.', 'nozzles'),
+          k([1.6, 1.9, 0.3], [0.9, 2.85, 2.6], 'Detección en zona cruzada', 'Zona 1 da alarma; zona 2 confirma e inicia la pre-descarga.', 'detectors'),
           k(CAM.door[0], CAM.door[1], 'Panel, pulsadores y salida', 'Descarga (amarillo) y aborto (azul) junto a la puerta.', 'releasingPanel', 2.8),
           k(CAM.integrity[0], CAM.integrity[1], 'Compuerta, venteo y sellos', 'Hermeticidad para mantener la concentración 10 minutos.', 'hvacDamper', 2.8),
         ],
       },
       {
-        id: 'campus',
-        title: 'Campus del data center',
-        description: 'Vuelo sobre el sitio: chillers, generadores, turbina y subestación.',
-        speed: 9,
+        id: 'site',
+        title: 'Edificio de datos',
+        description: 'Vuelo por el edificio y su entorno: NOC, sala UPS, accesos y punto de encuentro.',
+        speed: 5,
         keys: [
-          k([72, 52, 78], [26, 0, 8], 'Campus del data center', 'Un mismo sitio para los cuatro sistemas de riesgos especiales.', null, 2.6),
-          k([30, 12, -4], [12, 1.5, -17.5], 'Chillers y agua helada', 'Enfrían las salas; la climatización se detiene antes de descargar.'),
-          k([69, 12, 18], [59, 1.5, 2], 'Edificio de generadores', 'Respaldo eléctrico: cada sala se protege con CO₂.'),
-          k([62, 12, 44], [50, 2, 28], 'Turbina-generador', 'Envolvente protegida con agua nebulizada.'),
-          k([-22, 14, 36], [-34, 1, 20], 'Subestación', 'Acometida eléctrica del campus.'),
+          k(CAM.site[0], CAM.site[1], 'Edificio de datos', 'La sala protegida es una de las áreas del edificio.', null, 2.6),
+          k([-1.5, 3.4, 9.0], [-5.6, 1.0, 8.6], 'Centro de operaciones (NOC)', 'Los operadores ven la alarma del panel en el monitoreo 24/7.'),
+          k([1.0, 4.2, -5.0], [-4.5, 1.0, -8.8], 'Sala UPS y baterías', 'Respaldo eléctrico de la sala de servidores.'),
+          k([-14.5, 2.6, 4.5], [-10.4, 1.2, 0.6], 'Pasillo técnico y acceso de servicio', 'Por aquí evacúa el técnico al sonar la pre-descarga.'),
+          k([-4, 6, 44], [-12, 1, 36], 'Punto de encuentro', 'En el estacionamiento, lejos de los accesos.'),
           k(CAM.overview[0], CAM.overview[1], 'De vuelta en la sala de servidores', `Protegida con ${a.agent}.`, 'enclosure', 2.6),
         ],
       },
     ],
     views: [
       { id: 'overview', label: 'Sala', camera: CAM.overview },
-      { id: 'campus', label: 'Campus', camera: [[72, 52, 78], [26, 0, 8]] },
-      { id: 'cylinders', label: 'Cilindros', camera: CAM.cylinders },
+      { id: 'site', label: 'Edificio', camera: CAM.site },
+      { id: 'cylinders', label: 'Cilindros', camera: camCyl },
+      { id: 'piping', label: 'Cañería', camera: CAM.tees },
       { id: 'door', label: 'Panel y acceso', camera: CAM.door },
       { id: 'racks', label: 'Racks', camera: CAM.racks },
-      { id: 'ceiling', label: 'Boquillas', camera: CAM.ceiling },
     ],
     hud: [
       { key: 'conc', label: 'Concentración', unit: '%', max: Math.ceil(a.noael + 2), digits: 1, marks: [{ v: D, label: 'Diseño' }, { v: a.noael, label: 'NOAEL', tone: 'red' }] },
-      { key: 'cylP', label: 'Presión cilindros', unit: 'bar', max: 30, digits: 0 },
+      { key: 'cylP', label: 'Presión cilindros', unit: 'bar', max: P > 50 ? 80 : 30, digits: 0 },
       { key: 'countdown', label: 'Cuenta regresiva', unit: 's', max: 30, digits: 0 },
     ],
     panelLabels: { off: 'Sin energía', normal: 'Normal', alarm: 'Alarma zona 1', predischarge: 'Pre-descarga', test: 'Prueba (sin descarga)', discharge: 'Descargando', discharged: 'Agente descargado' },

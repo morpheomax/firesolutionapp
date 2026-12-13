@@ -11,10 +11,11 @@ import {
   detector,
   door,
   drawPanel,
-  genset,
+  cableTray,
   hornNozzle,
   hornStrobe,
   kitMaterials,
+  pipeHanger,
   pipeRun,
   releasingPanel,
   room,
@@ -24,27 +25,37 @@ import {
   setStrobe,
   sign,
   station,
+  switchgearCell,
+  teeFitting,
 } from '../kit.js';
 import { buildCampus } from '../campus.js';
 import { campusColliders, roomColliders } from '../campusLayout.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Sala de grupo electrógeno 9 × 6 × 4,2 m. Puerta en el muro oeste (z ≈ 1,6);
-// afuera, bajo un alero: banco de cilindros de CO₂, colector con válvula de
-// bloqueo, retardo y odorizador, panel y pulsador. Persianas en el muro norte.
+// Sala eléctrica 9 × 6 × 4,2 m (normalmente desocupada) en el extremo oeste
+// del edificio de energía: línea de 7 tableros sobre una canaleta de cables,
+// bandejas portacables en altura con pasadas selladas. Puerta en el muro oeste
+// (z ≈ 1,6); afuera, bajo un alero: banco de cilindros de CO₂, colector con
+// válvula de bloqueo, retardo y odorizador, panel y pulsador. Persianas de
+// ventilación en el muro norte. Red de cañería en «H» con tees en el plano
+// horizontal y bajadas a boquillas tipo corneta (sin crucetas).
 // ─────────────────────────────────────────────────────────────────────────────
 
 const W = 9;
 const D = 6;
 const H = 4.2;
 const DOOR_Z = 1.6;
-const PIPE_Y = 3.85;
+const PIPE_Y = 3.9;
+const NOZ_Y = 3.7;
+const ZC = 0.05; // eje de la red
+const NX = 2.2;
+const NZS = [-1.5, 1.6];
 const XO = -W / 2 - 0.15; // cara exterior del muro oeste
 
 export function buildCo2(ctx) {
   const { M, env, sim, part } = ctx;
   const K = kitMaterials();
-  const campus = buildCampus(ctx, 'genRoom');
+  const campus = buildCampus(ctx, 'elecRoom');
   const inside = (o, z, y) => {
     o.position.set(-W / 2, y, z);
     o.rotation.y = Math.PI / 2;
@@ -73,7 +84,6 @@ export function buildCo2(ctx) {
       },
     }),
   );
-  enc.add(box(4.2, 0.12, 1.8, M.concrete, 0.3, 0.06, 0.2)); // base de inercia
   env.add(ceiling(W, D, H, K));
 
   // exterior: losa y alero sobre los cilindros
@@ -81,14 +91,48 @@ export function buildCo2(ctx) {
   env.add(box(1.4, 0.06, 3.6, M.roof, XO - 0.7, 3.25, -1.1));
   [-2.8, 0.6].forEach((z) => env.add(box(0.06, 3.25, 0.06, M.structure, XO - 1.35, 1.625, z)));
 
-  // ── Riesgo: grupo electrógeno ────────────────────────────────────────────────
-  const gs = part('genset');
-  const gen = genset(K, M);
-  gen.position.set(0.3, 0.12, 0.2);
-  gs.add(gen);
-  // escape aislado hacia el muro norte
-  gs.add(cylY(0.09, 1.6, M.insulation, 0.1, 2.75, 0.0, 14));
-  gs.add(cylZ(0.09, 3.0, M.insulation, 0.1, 3.55, -1.5, 14));
+  // ── Riesgo: tableros, canaleta y bandejas de cables ─────────────────────────
+  const sw = part('switchgear');
+  const cells = [];
+  for (let i = 0; i < 7; i++) {
+    const c = switchgearCell(K, M, i);
+    c.position.set(-2.4 + i * 0.8, 0, -1.35);
+    sw.add(c);
+    cells.push(c);
+  }
+  sw.add(box(5.7, 0.1, 1.0, M.concrete, 0, 0.05, -1.35)); // zócalo
+  const cellLeds = cells.map((c, i) => {
+    const led = mesh(new THREE.SphereGeometry(0.02, 8, 6), new THREE.MeshBasicMaterial({ color: 0x22c55e }), -2.4 + i * 0.8 - 0.3, 1.95, -0.88);
+    led.userData.dynamicMaterial = true;
+    sw.add(led);
+    return led;
+  });
+  const sign5 = sign(['TABLERO GENERAL', 'MEDIA TENSIÓN'], { w: 0.9, h: 0.22, bg: '#fef08a', fg: '#111827' });
+  sign5.position.set(0, 2.45, -0.88);
+  sw.add(sign5);
+
+  const ct = part('cableSpaces');
+  // canaleta de cables frente a los tableros: tapas de plancha diamantada, una retirada
+  for (let i = 0; i < 9; i++) {
+    const x = -2.8 + i * 0.7;
+    if (i === 5) continue;
+    ct.add(box(0.68, 0.02, 0.6, K.grating, x, 0.01, -0.55));
+  }
+  ct.add(box(0.68, 0.01, 0.6, M.black, -2.8 + 5 * 0.7, 0.002, -0.55));
+  for (let k = 0; k < 5; k++) ct.add(cylX(0.022, 0.64, k % 2 ? K.cableOrange : K.cable, -2.8 + 5 * 0.7, 0.03, -0.78 + k * 0.11, 8));
+  ct.add(box(0.7, 0.02, 0.62, K.grating, -2.8 + 5 * 0.7 + 0.2, 0.25, 0.25)); // tapa apoyada
+  // bandejas en altura que entran por el muro norte (pasadas selladas)
+  [-1.2, 1.6].forEach((x) => {
+    const tr = cableTray(2.2, 0.45, M, K, 7);
+    tr.rotation.y = Math.PI / 2;
+    tr.position.set(x, 3.05, -1.9);
+    ct.add(tr);
+    ct.add(box(0.55, 0.22, 0.08, K.sealant, x, 3.05, -D / 2 + 0.03));
+  });
+  const trayLong = cableTray(5.4, 0.45, M, K, 8);
+  trayLong.position.set(0.2, 3.05, -0.75);
+  ct.add(trayLong);
+  [-2.2, 0, 2.2].forEach((x) => ct.add(box(0.03, H - 3.05, 0.03, M.galv, x, (H + 3.05) / 2, -0.75)));
 
   // ── Persianas con cierre por presión ────────────────────────────────────────
   const vc = part('ventClosures');
@@ -139,20 +183,27 @@ export function buildCo2(ctx) {
     ),
   );
 
-  // ── Colector y cañería ───────────────────────────────────────────────────────
+  // ── Colector y cañería: red en «H» sin crucetas ─────────────────────────────
   const pipes = part('dischargePiping');
   const xm = XO - 0.3;
-  pipeRun(pipes, [[xm, 2.0, -2.5], [xm, 2.0, 0.25], [xm, PIPE_Y, 0.25], [-W / 2 + 0.5, PIPE_Y, 0.25], [2.6, PIPE_Y, 0.25]], 0.04, M.redPipe);
-  [-2.2, 2.2].forEach((x) => pipeRun(pipes, [[x, PIPE_Y, -1.5], [x, PIPE_Y, 1.6]], 0.028, M.redPipe));
-  [[-1.2, 0.25], [1.2, 0.25], [-2.2, 1.0], [2.2, -1.0]].forEach(([x, z]) => pipes.add(box(0.03, H - PIPE_Y, 0.03, M.galv, x, (H + PIPE_Y) / 2, z)));
+  const pr = 0.04;
+  const br = 0.028;
+  pipeRun(pipes, [[xm, 2.0, -2.5], [xm, 2.0, ZC], [xm, PIPE_Y, ZC], [0, PIPE_Y, ZC]], pr, M.redPipe);
+  // tee de paso central: salidas norte y sur en el plano horizontal
+  pipes.add(teeFitting([0, PIPE_Y, ZC], [[-1, 0, 0], [0, 0, -1], [0, 0, 1]], pr, M.redPipe));
+  const nozzlePos = [];
+  NZS.forEach((zn) => {
+    const sz = Math.sign(zn - ZC);
+    pipeRun(pipes, [[0, PIPE_Y, ZC + sz * pr * 2.3], [0, PIPE_Y, zn]], br, M.redPipe);
+    pipes.add(teeFitting([0, PIPE_Y, zn], [[0, 0, -sz], [-1, 0, 0], [1, 0, 0]], br, M.redPipe));
+    [-1, 1].forEach((sx) => {
+      pipeRun(pipes, [[sx * br * 2.3, PIPE_Y, zn], [sx * NX, PIPE_Y, zn], [sx * NX, NOZ_Y, zn]], br, M.redPipe);
+      nozzlePos.push([sx * NX, NOZ_Y, zn]);
+    });
+  });
+  [[-3.4, ZC, true], [-1.4, ZC, true], [0, -0.8, false], [0, 0.9, false], [-1.1, -1.5, true], [1.1, -1.5, true], [-1.1, 1.6, true], [1.1, 1.6, true]].forEach(([x, z, ax]) => pipes.add(pipeHanger(x, PIPE_Y, z, H, pr, M, ax)));
 
   const nz = part('nozzles');
-  const nozzlePos = [
-    [-2.2, PIPE_Y, -1.5],
-    [-2.2, PIPE_Y, 1.6],
-    [2.2, PIPE_Y, -1.5],
-    [2.2, PIPE_Y, 1.6],
-  ];
   nozzlePos.forEach(([x, y, z]) => {
     const n = hornNozzle(M, 0.16);
     n.position.set(x, y, z);
@@ -201,20 +252,21 @@ export function buildCo2(ctx) {
   });
 
   const od = part('odorizer');
-  od.add(cylY(0.045, 0.16, M.stainless, xm - 0.1, 2.9, 0.25, 12));
-  od.add(cylX(0.015, 0.1, M.brass, xm - 0.05, 2.9, 0.25, 8));
+  od.add(cylY(0.045, 0.16, M.stainless, xm - 0.1, 2.9, ZC, 12));
+  od.add(cylX(0.015, 0.1, M.brass, xm - 0.05, 2.9, ZC, 8));
 
   // ── Detección ────────────────────────────────────────────────────────────────
-  const det = part('heatDetectors');
+  const det = part('detectors');
   const dets = [];
   [
-    [-2.6, -1.2, 1],
-    [-2.6, 1.5, 2],
-    [0.6, -1.2, 2],
-    [0.6, 1.5, 1],
-    [3.4, 0.1, 1],
+    [-3.3, -0.6, 1],
+    [-3.3, 2.0, 2],
+    [1.0, 0.6, 2],
+    [1.0, 2.2, 1],
+    [3.6, -0.6, 1],
+    [3.6, 1.8, 2],
   ].forEach(([x, z, zone]) => {
-    const d = detector('heat', M, K, zone === 1 ? 0x22c55e : 0x2563eb);
+    const d = detector('smoke', M, K, zone === 1 ? 0x22c55e : 0x2563eb);
     d.position.set(x, H - 0.02, z);
     d.userData.zone = zone;
     det.add(d);
@@ -262,7 +314,7 @@ export function buildCo2(ctx) {
   dr.add(dg);
 
   // ── Efectos ──────────────────────────────────────────────────────────────────
-  const fireUpdate = createFire(env, new THREE.Vector3(0.0, 0.9, 0.75), { spread: 0.7, height: 1.3, smokeCeil: H - 0.1, smokeColor: 0x27272a });
+  const fireUpdate = createFire(env, new THREE.Vector3(0.8, 1.35, -0.82), { spread: 0.22, height: 0.5, smokeCeil: H - 0.1, smokeColor: 0x27272a });
   const cloud = createAgentCloud(
     env,
     nozzlePos.map((p) => new THREE.Vector3(p[0], p[1] - 0.25, p[2])),
@@ -272,7 +324,7 @@ export function buildCo2(ctx) {
   const person = createPerson(
     env,
     [
-      [-0.8, 1.55],
+      [-0.6, 0.9],
       [-3.6, DOOR_Z],
       [-6.6, DOOR_Z],
     ],
@@ -283,7 +335,7 @@ export function buildCo2(ctx) {
   const design = sim.agent.design;
 
   return {
-    colliders: [...campusColliders('genRoom'), ...roomColliders(W, D, DOOR_Z), [-1.5, 2.1, -0.55, 0.95], [-5.6, -4.65, -2.6, 0.4]],
+    colliders: [...campusColliders('elecRoom'), ...roomColliders(W, D, DOOR_Z), [-2.85, 2.85, -1.85, -0.85], [-5.6, -4.65, -2.6, 0.4]],
     floorAt: () => 0,
     snapshot: () => campus.snapshot(),
     update(s, t) {
@@ -303,9 +355,8 @@ export function buildCo2(ctx) {
       const lockF = Math.max(0, Math.min(1, s.lockout));
       handle.rotation.y = (lockF * Math.PI) / 2;
       padlock.visible = lockF > 0.5;
-      // grupo electrógeno en marcha: vibración leve
-      const gh = gen.userData.homePos;
-      if (gh) gen.position.set(gh.x, gh.y + (s.genset > 0.5 ? Math.sin(t * 90) * 0.004 : 0), gh.z);
+      // tableros energizados: LED verde; el alimentador afectado se desenergiza (rojo)
+      cellLeds.forEach((l, i) => l.material.color.setHex(s.energized > 0.5 || i !== 4 ? 0x22c55e : 0xef4444));
       // sirena neumática (accionada por CO₂)
       const on = s.siren > 0.5;
       sirenRings.forEach((r, i) => {
@@ -325,7 +376,7 @@ export function buildCo2(ctx) {
               label,
               `Z1 ${s.det1 > 0.5 ? 'ALARMA' : 'normal'}  Z2 ${s.det2 > 0.5 ? 'ALARMA' : 'normal'}`,
               p === 'predischarge' || p === 'test' ? `Descarga en ${Math.ceil(s.countdown)} s` : p === 'discharge' || p === 'discharged' ? `CO₂ ${Math.round(s.conc)} %  O₂ ${s.o2.toFixed(1).replace('.', ',')} %` : s.lockout > 0.5 ? 'Válvula de bloqueo CERRADA' : 'Sistema habilitado',
-              s.genset > 0.5 ? 'Generador: en marcha' : 'Generador: detenido',
+              s.vent > 0.5 ? 'Ventilación: en marcha' : 'Ventilación: detenida',
             ];
       const alarmish = p === 'alarm' || p === 'predischarge' || p === 'discharge' || p === 'discharged';
       drawPanel(panel, lines, alarmish ? { bg: '#3b0a0a', fg: '#fecaca', accent: '#fde047' } : p === 'test' || p === 'lockout' ? { bg: '#2a1f05', fg: '#fde68a', accent: '#fbbf24' } : {});

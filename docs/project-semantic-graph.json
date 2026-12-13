@@ -14,7 +14,7 @@
     "productionUrl": "https://fireapp.innext.cl",
     "deployment": "static dist/ (pnpm build) uploaded to hosting; HTTPS required for service worker",
     "status": {
-      "updated": "2026-12-06",
+      "updated": "2026-12-13",
       "done": [
         "module 01 3D + timeline",
         "logistics with outbound dock 0",
@@ -33,7 +33,14 @@
         "timeline per-key interpolation option (interp: 'perKey') for hazard simulators",
         "shared data center campus environment for hazard simulators (src/three/hazards/campus.js, slots serverHall/genRoom/turbine)",
         "one viewer standard: FireSystemViewer shared by pump and hazard simulators (fullscreen F, sound, walk, tours, campus map, HQ, hint, hover)",
-        "SEO/GEO for simulators: per-system OG images, WebApplication JSON-LD, sitemap images, manifest shortcuts per simulator, sw fireapp-v3"
+        "SEO/GEO for simulators: per-system OG images, WebApplication JSON-LD, sitemap images, manifest shortcuts per simulator, sw fireapp-v3",
+        "pump simulator step 9 (a-diesel): fuel tank per NFPA 20-2022 11.4.1.3.1 (12 h of engine consumption + 5 % expansion + 5 % sump); replaced legacy 1 gal/HP in sequences.js, firePumpSystem.js, dieselAux.js tank label ('12 h') and llms.txt",
+        "clean agents split into two scenarios (src/three/hazards/scenarios/serverRoom.js): fk5112 = FK-5-1-12 70 bar (ANSUL SAPPHIRE PLUS), cylinders in the technical corridor outside the room, sealed wall penetration; fm200 = HFC-227ea 25 bar, cylinders inside the room. Single protected room, no selector valves (user choice 2026-12-13)",
+        "clean agent piping per manufacturer design rules: no crosses, every flow-splitting tee with both outlets in the horizontal plane (bull tee / side tee), >=10 pipe diameters straight between an elbow and the next tee, balanced 'H' network above the false ceiling hung from the slab, drops with elbows to nozzles; new kit pieces teeFitting, pipeHanger, elbow collars; new step i-tees",
+        "compact data hall site for the clean agent simulators (src/three/hazards/dataHallSite.js + DATA_SITE/dataSiteColliders in campusLayout.js): only the data building (protected room, technical corridor, UPS room, NOC with operators, office, spare parts) with road loop, parking, gate, assembly point, people and van; second data hall, chillers, generator building, turbine and substation removed from that scene (~13 % fewer triangles); CampusMap.jsx draws the compact plan",
+        "CO2 simulator now protects an electrical room (switchgear lineup, cable trench, cable trays; deep-seated electrical fire, 50 % design, 30 % in 2 min, design in <= 7 min, smoke detection) instead of a diesel genset; slot genRoom renamed elecRoom; same 'H' piping without crosses",
+        "shared outdoor parts extracted to src/three/hazards/siteParts.js (fence, trees, parked cars, van loop, road loop)",
+        "viewer map standard (FireSystemViewer.jsx, all simulators incl. pump): compact bottom-right panel with max height (svg fitted, aspect kept), minimize / enlarge buttons, toolbar layer z-20 above the map z-10 so it never covers Fullscreen/HQ/Plano"
       ],
       "pending": [
         "verify Organization url innext.cl and isAccessibleForFree/'gratuito'",
@@ -46,7 +53,9 @@
         "specialist review of simulator sequences and example values (concentrations, delays, pressures)",
         "mobile performance check of hazard simulators on real devices",
         "next stage: inert gases (INERGEN) guide + simulator, NFPA 72 detection, kitchens (R-102)",
-        "possible future module: mining site environment (user option, not chosen for now)"
+        "possible future module: mining site environment (user option, not chosen for now)",
+        "visual check on a real device of the new clean agent piping (tees, drops, wall penetration) and the electrical room; regenerate og-co2.jpg (still shows the genset room) and og images of FK/FM if they show the old campus",
+        "specialist review: CO2 electrical room values (50 %, 30 % in 2 min, 7 min, ~20 min hold) and clean agent piping rules vs the ANSUL SAPPHIRE PLUS / FM-200 design manuals (10 vs 15 diameters, split limits)"
       ]
     },
     "siteMap": {
@@ -335,6 +344,31 @@
       "source": "src/pages/sistemas/[slug].astro",
       "target": "public/images/og-<slug>.jpg",
       "relation": "per-system OG image + WebApplication JSON-LD"
+    },
+    {
+      "source": "src/three/hazards/scenarios/index.js",
+      "target": "src/three/hazards/scenarios/serverRoom.js",
+      "relation": "registers fk5112 and fm200 (buildServerRoom variants fk / fm)"
+    },
+    {
+      "source": "src/three/hazards/scenarios/serverRoom.js",
+      "target": "src/three/hazards/dataHallSite.js",
+      "relation": "builds the compact data building site around the protected room"
+    },
+    {
+      "source": "src/three/hazards/dataHallSite.js",
+      "target": "src/three/hazards/siteParts.js",
+      "relation": "fence, trees, cars, van and road loop shared with campus.js"
+    },
+    {
+      "source": "src/three/hazards/campus.js",
+      "target": "src/three/hazards/siteParts.js",
+      "relation": "fence, trees, cars, van and road loop"
+    },
+    {
+      "source": "src/components/CampusMap.jsx",
+      "target": "src/three/hazards/campusLayout.js",
+      "relation": "DATA_SITE for the compact plan (slot serverHall), campus constants for elecRoom/turbine"
     }
   ],
   "modules": [

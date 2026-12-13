@@ -79,6 +79,11 @@ export function kitMaterials() {
     sealant: s(0xf97316, 0.6, 0.0),
     doorLeaf: s(0x9aa4ad, 0.45, 0.55),
     caution: s(0xfacc15, 0.5, 0.05),
+    switchgear: s(0xc9ccc8, 0.5, 0.35),
+    switchgearDoor: s(0xd6d8d4, 0.45, 0.35),
+    cable: s(0x1f2937, 0.7, 0.0),
+    cableOrange: s(0xc2410c, 0.7, 0.0),
+    grating: s(0x6b7280, 0.5, 0.7),
   };
   return _K;
 }
@@ -151,7 +156,7 @@ export function ceiling(w, d, y, K) {
 // ── Equipos ──────────────────────────────────────────────────────────────────
 
 /** Cilindro vertical con cúpula, válvula, actuador y manómetro. */
-export function agentCylinder({ r = 0.19, h = 1.45, mat, label, M, K, actuator = true, gauge = true }) {
+export function agentCylinder({ r = 0.19, h = 1.45, mat, label, M, K, actuator = true, gauge = true, gaugeMax = 50 }) {
   const g = new THREE.Group();
   g.add(cylY(r, h - r, mat, 0, (h - r) / 2, 0, 28));
   const dome = mesh(new THREE.SphereGeometry(r, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat, 0, h - r, 0);
@@ -166,7 +171,7 @@ export function agentCylinder({ r = 0.19, h = 1.45, mat, label, M, K, actuator =
     g.add(box(0.05, 0.03, 0.03, M.black, 0, h + 0.27, 0));
   }
   if (gauge) {
-    const pg = pressureGauge(0.07, M, { max: 50, label: 'BAR' });
+    const pg = pressureGauge(0.07, M, { max: gaugeMax, label: 'BAR' });
     pg.position.set(-0.06, h + 0.12, 0.05);
     pg.rotation.y = -0.4;
     g.add(pg);
@@ -208,10 +213,47 @@ export function pipeRun(group, pts, r, mat) {
   for (let i = 0; i < P.length - 1; i++) {
     const seg = new THREE.Group();
     seg.add(cylBetween(P[i], P[i + 1], r, mat, 14));
-    if (i > 0) seg.add(mesh(new THREE.SphereGeometry(r * 1.22, 14, 10), mat, P[i].x, P[i].y, P[i].z));
+    if (i > 0) seg.add(elbowFitting(P[i - 1], P[i], P[i + 1], r, mat));
     group.add(seg);
   }
   return P;
+}
+
+/** Codo de 90°: cuerpo esférico con dos collares (uniones roscadas o soldadas). */
+function elbowFitting(a, b, c, r, mat) {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.SphereGeometry(r * 1.28, 14, 10), mat, b.x, b.y, b.z));
+  [a, c].forEach((q) => {
+    const d = q.clone().sub(b).normalize();
+    g.add(cylBetween(b.clone().addScaledVector(d, r * 0.9), b.clone().addScaledVector(d, r * 2.1), r * 1.3, mat, 14));
+  });
+  return g;
+}
+
+/**
+ * Tee en el punto `at`. `ports` son las direcciones de sus tres bocas (vectores
+ * [x, y, z]). En agentes limpios las dos salidas quedan en el plano horizontal:
+ * tee de paso (bull tee, entrada por el centro) o tee lateral.
+ */
+export function teeFitting(at, ports, r, mat) {
+  const g = new THREE.Group();
+  const c = new THREE.Vector3(...at);
+  g.add(mesh(new THREE.SphereGeometry(r * 1.32, 14, 10), mat, c.x, c.y, c.z));
+  ports.forEach((p) => {
+    const d = new THREE.Vector3(...p).normalize();
+    g.add(cylBetween(c.clone().addScaledVector(d, r * 0.5), c.clone().addScaledVector(d, r * 2.3), r * 1.32, mat, 14));
+  });
+  return g;
+}
+
+/** Colgador: varilla desde la losa y abrazadera alrededor de la cañería. */
+export function pipeHanger(x, y, z, top, r, M, alongX = true) {
+  const g = new THREE.Group();
+  g.add(cylY(0.006, top - y - r, M.galv, x, (top + y + r) / 2, z, 6));
+  const ring = mesh(new THREE.TorusGeometry(r * 1.15, 0.006, 6, 16), M.galv, x, y, z);
+  ring.rotation.y = alongX ? Math.PI / 2 : 0;
+  g.add(ring);
+  return g;
 }
 
 /** Boquilla de descarga 360° (agente) con niple. */
@@ -396,6 +438,31 @@ export function genset(K, M) {
   g.add(box(0.25, 1.5, 1.15, K.engineDark, -1.45, 0.95, 0));
   g.add(box(0.02, 1.3, 1.0, K.grille, -1.59, 0.95, 0));
   g.add(cylY(0.09, 0.6, M.galv, -0.2, 1.75, -0.2, 14));
+  return g;
+}
+
+/** Tablero eléctrico (celda de media o baja tensión) de 0,8 × 2,2 × 0,9 m. */
+export function switchgearCell(K, M, i = 0) {
+  const g = new THREE.Group();
+  g.add(box(0.8, 2.2, 0.9, K.switchgear, 0, 1.1, 0));
+  g.add(box(0.78, 0.08, 0.88, K.engineDark, 0, 2.24, 0));
+  g.add(box(0.7, 0.9, 0.02, K.switchgearDoor, 0, 1.55, 0.455));
+  g.add(box(0.7, 0.7, 0.02, K.switchgearDoor, 0, 0.55, 0.455));
+  g.add(box(0.14, 0.1, 0.02, M.glassDark, -0.18, 1.82, 0.47));
+  g.add(cylZ(0.035, 0.03, i % 3 === 0 ? M.red : K.engine, 0.2, 1.82, 0.47, 12));
+  g.add(cylZ(0.035, 0.03, M.yellow, 0.2, 1.7, 0.47, 12));
+  g.add(box(0.03, 0.18, 0.03, M.chrome, 0.28, 1.4, 0.48));
+  const tag = textCanvasTexture([`Q${i + 1}`], { w: 128, h: 64, bg: '#f8fafc', fg: '#111827', font: 'bold 34px Inter, Arial' });
+  g.add(mesh(new THREE.PlaneGeometry(0.16, 0.08), s(0xffffff, 0.6, 0, { map: tag }), 0, 2.08, 0.467));
+  return g;
+}
+
+/** Bandeja portacables tipo escalera con cables (a lo largo de X). */
+export function cableTray(len, w, M, K, cables = 6) {
+  const g = new THREE.Group();
+  [-w / 2, w / 2].forEach((z) => g.add(box(len, 0.08, 0.012, M.galv, 0, 0, z)));
+  for (let x = -len / 2 + 0.15; x < len / 2; x += 0.3) g.add(box(0.025, 0.012, w, M.galv, x, -0.035, 0));
+  for (let i = 0; i < cables; i++) g.add(cylX(0.016, len, K.cable, 0, -0.012, -w / 2 + 0.04 + (i * (w - 0.08)) / Math.max(1, cables - 1), 8));
   return g;
 }
 

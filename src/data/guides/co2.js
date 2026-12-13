@@ -5,7 +5,7 @@ export default {
   seo: {
     title: 'Sistema de extinción por CO₂ (NFPA 12): guía, seguridad y simulador 3D | FireSolutions Academy',
     description:
-      'Guía y simulador 3D de un sistema de CO₂ según NFPA 12 en una sala de generadores: alta y baja presión, retardo, bloqueo, concentración de diseño y seguridad de las personas.',
+      'Guía y simulador 3D de un sistema de CO₂ según NFPA 12 en una sala eléctrica: alta y baja presión, retardo, bloqueo, concentración de diseño y seguridad de las personas.',
   },
   h1: 'Sistema de extinción por CO₂: cómo funciona y cómo se protege a las personas',
   lead:

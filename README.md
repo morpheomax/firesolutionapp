@@ -91,7 +91,7 @@ src/
     firePumpSystem.js          Componentes del bombeo (ES/EN), subsistemas, normas
     sequences.js               28 pasos: instalación, comisionamiento, incendio
     products.js                Marcas de referencia (texto, verify: true)
-    simulators/                Datos de los simuladores de riesgos especiales (cleanAgent(slug), co2, waterMist)
+    simulators/                Datos de los simuladores de riesgos especiales (cleanAgent(slug) → FK-5-1-12 70 bar / FM-200 25 bar, co2 → sala eléctrica, waterMist)
                                componentes, pasos (instalación → pruebas → incendio), vistas, estado inicial, HUD
   three/
     core/        createViewer (render loop y API), navigation (orbitar/caminar),
@@ -106,9 +106,14 @@ src/
     world.js     Registro de objetos dinámicos (incluye dyn.doors)
     hazards/     engine.js (visor común: selección, línea de tiempo, efectos), kit.js (piezas
                  genéricas: recinto, cilindros, boquillas, detectores, panel, pulsadores, fuego,
-                 nube de agente, niebla, personas), scenarios/ (cleanAgent, co2, waterMist)
-                 campus.js: campus de data center compartido (edificio de datos, generadores,
-                 turbina, chillers, subestación, caminos, vehículos y personas); cada escenario usa un slot
+                 nube de agente, niebla, personas, tees y colgadores de cañería),
+                 scenarios/ (serverRoom → fk5112 y fm200, co2, waterMist)
+                 campus.js: campus de energía y servicios (edificio de datos cerrado, edificio de
+                 energía con sala eléctrica, turbina, chillers, subestación) para CO₂ y agua nebulizada
+                 dataHallSite.js: sitio compacto del edificio de datos para los agentes limpios
+                 siteParts.js: cerco, árboles, autos, camioneta y caminos compartidos
+                 Cañerías de agentes limpios: sin crucetas, tees con salidas en el plano horizontal,
+                 tramo recto ≥ 10 diámetros antes de cada tee, bajadas con codo a las boquillas
 scripts/build-seo.mjs          Genera public/llms.txt y public/sitemap.xml desde los datos
 public/.htaccess               HTTPS, caché, MIME y 404 para hosting Apache/LiteSpeed
 ```
@@ -126,7 +131,7 @@ public/.htaccess               HTTPS, caché, MIME y 404 para hosting Apache/Lit
    - escena en `src/three/hazards/scenarios/<id>.js` usando `kit.js` y `ctx.part(id)` por componente; devuelve `update(estado, t, dt)`; regístrala en `scenarios/index.js`
    - cambia su estado a `status: 'simulator'`: la plantilla `[slug].astro` agrega la sección `#simulador`
    - los estados se interpolan por variable (`interp: 'perKey'`), así que basta fijar cada valor en los keyframes donde cambia
-   - la escena llama a `buildCampus(ctx, slot)` y devuelve `colliders`, `floorAt` y `snapshot` para que funcionen el modo caminar y el plano del campus
+   - la escena llama a `buildCampus(ctx, slot)` (o a `buildDataHallSite(ctx)` en las salas de servidores) y devuelve `colliders`, `floorAt` y `snapshot` para que funcionen el modo caminar y el plano del campus
    - **la experiencia es la misma que la del simulador de bombeo, sin código extra**: `HazardSimulator.jsx` usa el visor común `FireSystemViewer.jsx`, que trae pantalla completa (botón ⤢ o tecla F), sonido, caminar, recorridos (`tours` en los datos), plano, HQ, ayuda inicial y ficha al pasar el mouse
    - captura la imagen social `public/images/og-<slug>.jpg` (1200×630). La página la usa sola y la agrega al sitemap y al manifest
 4. **Normas nuevas:** agrégalas en `src/data/standards.js`.

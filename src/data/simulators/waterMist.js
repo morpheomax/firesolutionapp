@@ -372,13 +372,13 @@ export const waterMistSim = {
     {
       id: 'campus',
       title: 'Campus del data center',
-      description: 'Vuelo sobre el sitio: transformador, generadores y edificio de datos.',
+      description: 'Vuelo sobre el sitio: transformador, edificio de energía y edificio de datos.',
       speed: 9,
       keys: [
         k([22, 52, 50], [-24, 0, -20], 'Campus del data center', 'La turbina aporta energía al campus.', null, 2.6),
         k([22, 8, 10], [13, 1.5, 0], 'Transformador elevador', 'Recibe la energía del generador por el ducto de barras.'),
         k([6, 9, -12], [-1.4, 4, -3.6], 'Casa de filtros y chimenea', 'Aire de combustión y escape de la turbina.'),
-        k([18, 12, -12], [9, 2, -26], 'Edificio de generadores', 'Salas protegidas con CO₂.'),
+        k([18, 12, -12], [9, 2, -26], 'Edificio de energía', 'Generadores de respaldo y sala eléctrica protegida con CO₂.'),
         k([-20, 16, -6], [-38, 3, -24], 'Edificio de datos', 'Salas de servidores con agente limpio.'),
         k(CAM.overview[0], CAM.overview[1], 'De vuelta en la turbina', 'Protegida con agua nebulizada.', 'enclosure', 2.6),
       ],

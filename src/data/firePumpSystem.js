@@ -180,7 +180,7 @@ export const firePumpComponents = {
   dieselFuelTank: c('dieselFuelTank', 'diesel', 'Combustible', { es: 'Estanque de combustible diésel', en: 'Diesel fuel tank' }, ['NFPA 20', 'NFPA 37'],
     { es: 'Almacena el combustible para la autonomía requerida del motor.', en: 'Stores fuel for the required engine autonomy.' },
     { es: 'Estanque de acero sobre bandeja de contención, con nivel, venteo al exterior, llenado y válvula de suministro supervisada. La salida queda sobre la bomba de combustible del motor.', en: 'Steel tank over containment with gauge, outdoor vent, fill and supervised supply valve. Outlet above the engine fuel pump.' },
-    ['Capacidad: 1 gal/HP + 5 % expansión + 5 % sumidero (≈ 760 L para 175 HP)', 'Contención secundaria', 'Mantener lleno; alarma de bajo nivel']),
+    ['Capacidad (NFPA 20-2022, 11.4.1.3.1): consumo del motor × 12 h + 5 % expansión + 5 % sumidero', 'El consumo (L/h) lo entrega la hoja de datos del motor listado', 'Contención secundaria', 'Mantener lleno; alarma de bajo nivel']),
   exhaustSystem: c('exhaustSystem', 'diesel', 'Escape', { es: 'Sistema de escape diésel', en: 'Diesel exhaust system' }, ['NFPA 20', 'NFPA 37'],
     { es: 'Conduce los gases de combustión al exterior sin sobrecalentar la sala.', en: 'Discharges combustion gases outdoors without overheating the room.' },
     { es: 'Fuelle flexible desde el turbo, silenciador aislado, pasamuro y chimenea con sombrerete. La contrapresión queda dentro del límite del fabricante.', en: 'Flexible bellows from the turbo, insulated muffler, wall thimble and stack with rain cap. Back-pressure within the manufacturer limit.' },

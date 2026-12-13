@@ -1,45 +1,25 @@
 import * as THREE from 'three';
-import { makeCar, makeWorker } from '../builders/actors.js';
 import { instanced } from '../geometry/fittings.js';
 import { box, cylX, cylY, cylZ } from '../geometry/util.js';
 import { textCanvasTexture } from '../materials.js';
 import { DH, FENCE, GB, ROAD, SLOTS } from './campusLayout.js';
-import { cracUnit, createPerson, genset, kitMaterials, rand } from './kit.js';
+import { createPerson, genset, kitMaterials, rand } from './kit.js';
+import { addFence, addParkedCars, addRoadLoop, addTrees, std, vanLoop } from './siteParts.js';
 
 export { SLOTS };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Campus de data center compartido por los simuladores de riesgos especiales.
-// Coordenadas de mundo (x este, z sur). Cada simulador ocupa un «slot»:
-//   serverHall → sala de servidores dentro del edificio de datos (FK-5-1-12, FM-200)
-//   genRoom    → primera sala del edificio de generadores (CO₂)
-//   turbine    → envolvente de la turbina-generador (agua nebulizada)
+// Campus de energía y servicios del data center, compartido por los
+// simuladores de CO₂ y agua nebulizada. Coordenadas de mundo (x este, z sur).
+// Cada simulador ocupa un «slot»:
+//   elecRoom → sala eléctrica en el extremo oeste del edificio de energía (CO₂)
+//   turbine  → envolvente de la turbina-generador (agua nebulizada)
 // El escenario construye su recinto en el origen; el campus se desplaza para
 // que ese origen coincida con el slot. El edificio del slot activo se dibuja
 // en corte (interior visible); los demás, cerrados.
+// Las salas de servidores (FK-5-1-12, FM-200) usan un sitio propio, más
+// liviano: dataHallSite.js.
 // ─────────────────────────────────────────────────────────────────────────────
-
-const std = (color, roughness = 0.7, metalness = 0.1, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
-
-function chainTex() {
-  if (typeof document === 'undefined') return null;
-  const c = document.createElement('canvas');
-  c.width = c.height = 64;
-  const g = c.getContext('2d');
-  g.strokeStyle = '#ffffff';
-  g.lineWidth = 3;
-  g.beginPath();
-  g.moveTo(0, 32);
-  g.lineTo(32, 0);
-  g.lineTo(64, 32);
-  g.lineTo(32, 64);
-  g.closePath();
-  g.stroke();
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(40, 8);
-  return t;
-}
 
 export function buildCampus(ctx, slotId) {
   const { M } = ctx;
@@ -53,7 +33,6 @@ export function buildCampus(ctx, slotId) {
   const facadeDark = std(0x5b6670, 0.6, 0.3);
   const gravel = std(0x9a9a92, 1, 0);
   const paint = std(0xffffff, 0.6, 0);
-  const yellowLine = std(0xf2c200, 0.6, 0);
 
   const add = (o, { cast = true, roof = false } = {}) => {
     o.traverse((c) => {
@@ -77,10 +56,7 @@ export function buildCampus(ctx, slotId) {
   B(FENCE.x1 - FENCE.x0 - 4, 0.02, FENCE.z1 - FENCE.z0 - 4, gravel, (FENCE.x0 + FENCE.x1) / 2, -0.03, (FENCE.z0 + FENCE.z1) / 2, { cast: false });
   const roadY = -0.015;
   const rw = ROAD.w;
-  B(ROAD.x1 - ROAD.x0 + rw, 0.02, rw, M.asphalt, (ROAD.x0 + ROAD.x1) / 2, roadY, ROAD.z0, { cast: false });
-  B(ROAD.x1 - ROAD.x0 + rw, 0.02, rw, M.asphalt, (ROAD.x0 + ROAD.x1) / 2, roadY, ROAD.z1, { cast: false });
-  B(rw, 0.02, ROAD.z1 - ROAD.z0, M.asphalt, ROAD.x0, roadY, (ROAD.z0 + ROAD.z1) / 2, { cast: false });
-  B(rw, 0.02, ROAD.z1 - ROAD.z0, M.asphalt, ROAD.x1, roadY, (ROAD.z0 + ROAD.z1) / 2, { cast: false });
+  addRoadLoop(add, ROAD, M, B);
   B(rw, 0.02, FENCE.z1 - ROAD.z1 + 4, M.asphalt, 4.5, roadY, (ROAD.z1 + FENCE.z1) / 2 + 2, { cast: false }); // acceso
   B(18, 0.02, 12, M.asphalt, 48, roadY, -11, { cast: false }); // patio de combustible
   B(12, 0.02, 14, M.concrete, 39, -0.01, 24, { cast: false }); // losa de la turbina
@@ -93,78 +69,17 @@ export function buildCampus(ctx, slotId) {
     stripes.push(new THREE.Matrix4().makeTranslation(x, 0.0, 19.4), new THREE.Matrix4().makeTranslation(x, 0.0, 25.6));
   }
   add(instanced(new THREE.BoxGeometry(0.1, 0.01, 4.6), paint, stripes), { cast: false });
-  // línea central del camino
-  const dashes = [];
-  for (let x = ROAD.x0 + 4; x < ROAD.x1 - 4; x += 4) dashes.push(new THREE.Matrix4().makeTranslation(x, 0.0, ROAD.z0), new THREE.Matrix4().makeTranslation(x, 0.0, ROAD.z1));
-  for (let z = ROAD.z0 + 4; z < ROAD.z1 - 4; z += 4) dashes.push(new THREE.Matrix4().makeTranslation(ROAD.x0, 0.0, z), new THREE.Matrix4().makeTranslation(ROAD.x1, 0.0, z));
-  add(instanced(new THREE.BoxGeometry(1.6, 0.01, 0.12), paint, dashes.filter((_, i) => i < dashes.length)), { cast: false });
-
   // ── Edificio de datos ─────────────────────────────────────────────────────
   const dhW = DH.x1 - DH.x0;
   const dhD = DH.z1 - DH.z0;
   const dhX = (DH.x0 + DH.x1) / 2;
   const dhZ = (DH.z0 + DH.z1) / 2;
   B(dhW + 0.4, 0.2, dhD + 0.4, M.concrete, dhX, -0.105, dhZ, { cast: false });
-  if (slotId === 'serverHall') {
-    const cut = 1.2;
-    // muros exteriores: norte y oeste completos, sur y este cortados
-    B(dhW + 0.5, DH.h, 0.25, facade, dhX, DH.h / 2, DH.z0 - 0.125);
-    B(0.25, DH.h, dhD, facade, DH.x0 - 0.125, DH.h / 2, dhZ - 0);
-    B(dhW + 0.5, cut, 0.25, K.wallCut, dhX, cut / 2, DH.z1 + 0.125);
-    B(0.25, cut, dhD, K.wallCut, DH.x1 + 0.125, cut / 2, dhZ);
-    // pasillos y tabiques bajos
-    B(0.15, cut, 12, K.wallCut, -4, cut / 2, -7.5);
-    B(25, cut, 0.15, K.wallCut, 8.5, cut / 2, -1);
-    B(16, cut, 0.15, K.wallCut, -14, cut / 2, 1.2);
-    B(0.15, cut, 10.8, K.wallCut, -6, cut / 2, 6.6);
-    // demarcación de pasillos
-    B(0.1, 0.005, 19, yellowLine, -20.6, 0.003, 1.5, { cast: false });
-    B(0.1, 0.005, 19, yellowLine, -18.4, 0.003, 1.5, { cast: false });
-    // segunda sala de datos (racks instanciados en pasillo frío / caliente)
-    const racks = [];
-    [-11.2, -9.6, -6.6, -5.0].forEach((z, row) => {
-      for (let x = -2.4; x < 17.5; x += 0.62) racks.push(new THREE.Matrix4().compose(new THREE.Vector3(x, 1.0, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, row % 2 ? Math.PI : 0, 0)), new THREE.Vector3(1, 1, 1)));
-    });
-    add(instanced(new THREE.BoxGeometry(0.6, 2.0, 1.1), K.server, racks));
-    [-10.4, -5.8].forEach((z) => {
-      B(20.2, 0.05, 0.9, M.glass, 7.4, 2.25, z, { cast: false }); // contención de pasillo caliente
-      B(20.2, 0.08, 0.35, M.galv, 7.4, 2.6, z - 1.1); // bandeja de cables
-    });
-    [-11, -7.5, -4].forEach((z) => {
-      const c = cracUnit(K, M);
-      c.position.set(20.9, 0, z);
-      c.rotation.y = -Math.PI / 2;
-      add(c);
-    });
-    // sala UPS y baterías (al norte de la sala protegida)
-    for (let i = 0; i < 7; i++) B(0.8, 2.0, 0.9, facadeDark, -20.5 + i * 0.85, 1.0, -12.8);
-    for (let i = 0; i < 5; i++) B(1.3, 1.6, 0.6, std(0x2b2f33, 0.6, 0.2), -14.5 + i * 1.45, 0.8, -12.9);
-    B(0.15, cut, 6, K.wallCut, -7.6, cut / 2, -11);
-    // centro de operaciones (NOC) con video-wall y operadores
-    const noc = textCanvasTexture(['NOC · MONITOREO 24/7', 'PUE 1,34  ·  CARGA TI 1,8 MW', 'SALA 01  NORMAL   SALA 02  NORMAL'], { w: 1024, h: 256, bg: '#0b1220', fg: '#7dd3fc', font: 'bold 52px Inter, Arial' });
-    B(0.08, 1.4, 5.6, new THREE.MeshBasicMaterial({ map: noc }), -21.85, 2.0, 6.5);
-    [4.4, 6.5, 8.6].forEach((z) => {
-      B(1.6, 0.06, 4.6, std(0xe7e5e4, 0.5, 0), -17.6, 0.75, z);
-      for (let i = 0; i < 3; i++) B(0.05, 0.38, 0.6, M.glassDark, -18.2, 1.05, z - 1.4 + i * 1.4);
-    });
-    [[-16.6, 5.2], [-16.6, 9.0]].forEach(([x, z], i) => {
-      const w = makeWorker({ seed: 20 + i, vest: 'yellow', helmet: 'white' });
-      w.userData.sit?.();
-      w.position.set(x, 0.05, z);
-      w.rotation.y = -Math.PI / 2;
-      add(w);
-    });
-    // bodega de repuestos
-    for (let i = 0; i < 6; i++) B(1.1, 1.0 + rand(i, 3) * 0.6, 1.1, M.cardboard, 2 + (i % 3) * 1.4, 0.6, 5 + Math.floor(i / 3) * 1.6);
-    // techo del edificio (botón «Techo»)
-    B(dhW + 0.6, 0.25, dhD + 0.6, M.roof, dhX, DH.h + 0.12, dhZ, { roof: true });
-  } else {
-    B(dhW, DH.h, dhD, facade, dhX, DH.h / 2, dhZ);
-    B(dhW + 0.4, 0.5, dhD + 0.4, facadeDark, dhX, DH.h + 0.25, dhZ); // parapeto
-    B(22, 2.2, 0.06, M.glassDark, -10, 3.2, DH.z1 + 0.03); // fachada de oficinas
-    B(3, 2.6, 0.08, facadeDark, 8, 1.3, DH.z1 + 0.04);
-    for (let i = 0; i < 6; i++) B(2.4, 1.6, 2.4, std(0xb7bec5, 0.5, 0.5), -15 + i * 6, DH.h + 0.8, -4); // equipos de techo
-  }
+  B(dhW, DH.h, dhD, facade, dhX, DH.h / 2, dhZ);
+  B(dhW + 0.4, 0.5, dhD + 0.4, facadeDark, dhX, DH.h + 0.25, dhZ); // parapeto
+  B(22, 2.2, 0.06, M.glassDark, -10, 3.2, DH.z1 + 0.03); // fachada de oficinas
+  B(3, 2.6, 0.08, facadeDark, 8, 1.3, DH.z1 + 0.04);
+  for (let i = 0; i < 6; i++) B(2.4, 1.6, 2.4, std(0xb7bec5, 0.5, 0.5), -15 + i * 6, DH.h + 0.8, -4); // equipos de techo
 
   // ── Chillers y cañería de agua helada ─────────────────────────────────────
   B(44, 0.25, 9, M.concrete, 0, 0.12, -21.5, { cast: false });
@@ -179,14 +94,14 @@ export function buildCampus(ctx, slotId) {
     B(0.15, 0.12, 1.0, M.structure, x, 2.75, -16.5);
   }
 
-  // ── Edificio de generadores ──────────────────────────────────────────────
+  // ── Edificio de energía: sala eléctrica (oeste) + dos salas de generadores ─
   const gbW = GB.x1 - GB.x0;
   const gbX = (GB.x0 + GB.x1) / 2;
   const gbZ = (GB.z0 + GB.z1) / 2;
   const roomCx = [38, 47.3, 56.6];
-  if (slotId === 'genRoom') {
+  if (slotId === 'elecRoom') {
     [47.3, 56.6].forEach((cx) => {
-      // salas vecinas: solo el muro norte completo, el resto en corte para no tapar la sala del CO₂
+      // salas de generadores vecinas: solo el muro norte completo, el resto en corte para no tapar la sala eléctrica
       B(9.3, 4.2, 0.15, K.wall, cx, 2.1, -5.075);
       B(9.3, 1.05, 0.15, K.wallCut, cx, 0.525, 1.075);
       B(0.15, 1.05, 6, K.wallCut, cx + 4.575, 0.525, -2);
@@ -211,7 +126,7 @@ export function buildCampus(ctx, slotId) {
   }
   // chimeneas de escape con silenciador sobre cada sala
   roomCx.forEach((cx, i) => {
-    if (slotId === 'genRoom' && i === 0) return; // la sala del CO₂ trae su propio escape
+    if (i === 0) return; // la primera sala es la sala eléctrica: sin motor ni escape
     add(cylX(0.45, 2.6, M.insulation, cx + 0.2, GB.h + 0.9, -4.0, 20));
     add(cylY(0.25, 3.2, M.galv, cx + 1.6, GB.h + 1.6, -4.0, 14));
   });
@@ -269,26 +184,8 @@ export function buildCampus(ctx, slotId) {
   });
 
   // ── Cerco perimetral, portería, postes ───────────────────────────────────
-  const fposts = [];
-  const panels = [];
-  const FH = 2.4;
-  const run = (a, b) => {
-    const d = new THREE.Vector3(b[0] - a[0], 0, b[1] - a[1]);
-    const L = d.length();
-    const n = Math.max(1, Math.round(L / 3));
-    for (let i = 0; i <= n; i++) fposts.push(new THREE.Matrix4().makeTranslation(a[0] + (d.x * i) / n, FH / 2, a[1] + (d.z * i) / n));
-    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), d.clone().normalize());
-    panels.push(new THREE.Matrix4().compose(new THREE.Vector3((a[0] + b[0]) / 2, FH / 2, (a[1] + b[1]) / 2), q, new THREE.Vector3(L, 1, 1)));
-  };
-  const { x0, x1, z0, z1, gate } = FENCE;
-  run([x0, z1], [gate[0], z1]);
-  run([gate[1], z1], [x1, z1]);
-  run([x1, z1], [x1, z0]);
-  run([x1, z0], [x0, z0]);
-  run([x0, z0], [x0, z1]);
-  add(instanced(new THREE.CylinderGeometry(0.04, 0.04, FH, 8), M.galv, fposts));
-  const ct = chainTex();
-  add(instanced(new THREE.PlaneGeometry(1, FH - 0.1), new THREE.MeshStandardMaterial({ color: 0xb6bec6, metalness: 0.6, roughness: 0.5, map: ct, alphaMap: ct, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide, depthWrite: false }), panels), { cast: false });
+  addFence(add, FENCE, M);
+  const { x0, x1, z0, z1 } = FENCE;
   const booth = new THREE.Group();
   booth.add(box(2.6, 2.6, 2.4, facade, 0, 1.3, 0));
   booth.add(box(2.9, 0.15, 2.7, facadeDark, 0, 2.68, 0));
@@ -299,49 +196,13 @@ export function buildCampus(ctx, slotId) {
   for (let x = ROAD.x0 + 6; x < ROAD.x1; x += 16) lights.push(new THREE.Matrix4().makeTranslation(x, 4, ROAD.z1 - 4.2), new THREE.Matrix4().makeTranslation(x, 4, ROAD.z0 + 4.2));
   add(instanced(new THREE.CylinderGeometry(0.07, 0.1, 8, 8), M.darkGray, lights));
 
-  // ── Árboles fuera del cerco y en jardines ────────────────────────────────
-  const trunks = [];
-  const crowns = [];
-  const cols = [];
-  const tree = (x, z, i) => {
-    const s = 0.8 + rand(i, 7) * 0.7;
-    trunks.push(new THREE.Matrix4().compose(new THREE.Vector3(x, 1.1 * s, z), new THREE.Quaternion(), new THREE.Vector3(s, s, s)));
-    crowns.push(new THREE.Matrix4().compose(new THREE.Vector3(x, 3.1 * s, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rand(i, 8) * 6, 0)), new THREE.Vector3(s * 1.2, s * 1.3, s * 1.2)));
-    cols.push(new THREE.Color().setHSL(0.24 + rand(i, 9) * 0.07, 0.4, 0.27 + rand(i, 10) * 0.1));
-  };
-  let ti = 0;
-  for (let x = x0 - 3; x < x1 + 4; x += 6) {
-    tree(x + rand(ti, 1) * 2, z0 - 4 - rand(ti, 2) * 4, ti++);
-    tree(x + rand(ti, 1) * 2, z1 + 5 + rand(ti, 2) * 6, ti++);
-  }
-  for (let z = z0; z < z1; z += 6) {
-    tree(x0 - 4 - rand(ti, 3) * 4, z, ti++);
-    tree(x1 + 4 + rand(ti, 3) * 4, z, ti++);
-  }
-  for (let i = 0; i < 12; i++) tree(-30 + rand(i, 4) * 22, 42 - rand(i, 5) * 3, ti++);
-  add(instanced(new THREE.CylinderGeometry(0.12, 0.2, 2.2, 7), std(0x5b4330, 0.95, 0), trunks));
-  const cm = add(instanced(new THREE.IcosahedronGeometry(1.5, 1), std(0xffffff, 0.85, 0, { flatShading: true }), crowns));
-  cols.forEach((c, i) => cm.setColorAt(i, c));
-  cm.instanceColor.needsUpdate = true;
-
-  // ── Vehículos ─────────────────────────────────────────────────────────────
-  const carCols = [0x64748b, 0xf8fafc, 0x1e293b, 0x991b1b, 0x94a3b8, 0x1d4ed8, 0xe2e8f0, 0x334155];
-  [0, 1, 3, 4, 6, 8, 9].forEach((slotI, i) => {
-    const c = makeCar({ color: carCols[i % carCols.length], van: i === 5 });
-    c.position.set(-16.7 + slotI * 2.6, 0, i % 2 ? 19.4 + 2.3 : 25.6 - 2.3);
-    c.rotation.y = i % 2 ? 0 : Math.PI;
-    add(c);
-  });
-  const van = add(makeCar({ color: 0xf8fafc, van: true }));
-  const vanPath = [
-    [ROAD.x0 + 1.6, ROAD.z1 - 1.6],
-    [ROAD.x1 - 1.6, ROAD.z1 - 1.6],
-    [ROAD.x1 - 1.6, ROAD.z0 + 1.6],
-    [ROAD.x0 + 1.6, ROAD.z0 + 1.6],
-    [ROAD.x0 + 1.6, ROAD.z1 - 1.6],
-  ].map(([x, z]) => new THREE.Vector3(x, 0, z));
-  const vanSegs = vanPath.slice(1).map((p, i) => p.distanceTo(vanPath[i]));
-  const vanLen = vanSegs.reduce((a, b) => a + b, 0);
+  // ── Árboles y vehículos ──────────────────────────────────────────────────
+  const extraTrees = [];
+  for (let i = 0; i < 12; i++) extraTrees.push([-30 + rand(i, 4) * 22, 42 - rand(i, 5) * 3]);
+  addTrees(add, FENCE, extraTrees);
+  addParkedCars(add, [0, 1, 3, 4, 6, 8, 9].map((slotI, i) => [-16.7 + slotI * 2.6, i % 2 ? 19.4 + 2.3 : 25.6 - 2.3, i % 2]));
+  const vanL = vanLoop(add, ROAD);
+  const van = vanL.van;
 
   // ── Personas ──────────────────────────────────────────────────────────────
   const walkers = [
@@ -377,17 +238,7 @@ export function buildCampus(ctx, slotId) {
     update(t) {
       walkers.forEach((w, i) => w.up(((t * w.speed + i * 0.31) % 1) * 0.998 + 0.001, t));
       idle.forEach((u) => u(0, t));
-      let d = ((t * 5.5) % vanLen + vanLen) % vanLen;
-      for (let i = 0; i < vanSegs.length; i++) {
-        if (d <= vanSegs[i]) {
-          const a = vanPath[i];
-          const b = vanPath[i + 1];
-          van.position.lerpVectors(a, b, d / vanSegs[i]);
-          van.rotation.y = Math.atan2(b.x - a.x, b.z - a.z);
-          break;
-        }
-        d -= vanSegs[i];
-      }
+      vanL.update(t);
     },
   };
 }

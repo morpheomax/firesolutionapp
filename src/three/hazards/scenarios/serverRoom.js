@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, cylY, mesh } from '../../geometry/util.js';
+import { box, cylX, cylY, mesh } from '../../geometry/util.js';
 import {
   agentCylinder,
   ceiling,
@@ -15,6 +15,7 @@ import {
   hornStrobe,
   kitMaterials,
   nozzle360,
+  pipeHanger,
   pipeRun,
   releasingPanel,
   room,
@@ -25,15 +26,34 @@ import {
   setStrobe,
   sign,
   station,
+  teeFitting,
 } from '../kit.js';
-import { buildCampus } from '../campus.js';
-import { campusColliders, roomColliders } from '../campusLayout.js';
+import { dataSiteColliders, roomColliders } from '../campusLayout.js';
+import { buildDataHallSite } from '../dataHallSite.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Sala de servidores 10 × 7 × 3,2 m con piso técnico (0,3 m) y cielo falso.
-// Ejes: x = largo (oeste −, este +), z = ancho (norte −, sur +). Muros norte y
-// oeste completos; sur y este cortados para ver el interior. Puerta en el
-// muro oeste (z ≈ 1,2). Cilindros en la esquina noroeste.
+// Sala de servidores 10 × 7 × 3,2 m con piso técnico (0,3 m) y cielo falso
+// (2,9 m), dentro del edificio de datos compacto. Ejes: x = largo (oeste −,
+// este +), z = ancho (norte −, sur +). Muros norte y oeste completos; sur y
+// este en corte. Puerta en el muro oeste (z ≈ 1,2), hacia el pasillo técnico.
+//
+// Dos variantes (un escenario cada una):
+//   · fk → FK-5-1-12 a 70 bar: banco de cilindros en el pasillo técnico, fuera
+//     de la sala; la cañería entra por el muro oeste con pasada sellada.
+//   · fm → HFC-227ea (FM-200) a 25 bar: cilindros dentro de la sala, en la
+//     esquina noroeste, junto al riesgo.
+//
+// Red de cañería según las reglas de los manuales de diseño de agentes limpios
+// (el agente viaja líquido o en dos fases, no como gas):
+//   · sin crucetas;
+//   · toda tee que divide el flujo tiene sus dos salidas en el plano
+//     horizontal (tee de paso o «bull tee», y tee lateral);
+//   · tramo recto ≥ 10 diámetros entre un codo y la tee siguiente;
+//   · red balanceada en «H»: tee de paso central → dos tees de paso → cuatro
+//     bajadas con codo a boquillas perpendiculares al cielo;
+//   · ramal al piso técnico desde una tee lateral horizontal, con bajada a una
+//     boquilla perpendicular al piso.
+// La red va sobre el cielo falso, colgada de la losa.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const W = 10;
@@ -42,13 +62,21 @@ const H = 3.2;
 const RF = 0.3; // piso técnico
 const CEIL = 2.9;
 const DOOR_Z = 1.2;
-const PIPE_Y = 2.72;
+const PY = 3.05; // eje de la cañería, sobre el cielo falso
+const NOZ_Y = 2.95; // conexión de las boquillas, justo bajo el cielo
+const ZE = -D / 2 + 0.42; // eje del colector y de la entrada a la red
+const XE = -3.2; // primer codo de la red (inicio del tramo principal)
+const NX = 2.5; // boquillas de cielo en ±NX, ±NZ
+const NZ = 1.75;
+const UF = { x: -4.55, z: -2.0 }; // bajada al piso técnico
+const GAP = { x0: -4.95, x1: -3.75, z0: -2.6, z1: -1.4 }; // baldosas retiradas
 
-export function buildCleanAgent(ctx) {
+export function buildServerRoom(ctx, variant) {
   const { M, env, sim, part } = ctx;
   const K = kitMaterials();
-  const campus = buildCampus(ctx, 'serverHall');
+  const site = buildDataHallSite(ctx);
   const agent = sim.agent;
+  const outside = variant === 'fk';
   const westFace = (o, z, y) => {
     o.position.set(-W / 2, y, z);
     o.rotation.y = Math.PI / 2;
@@ -72,16 +100,17 @@ export function buildCleanAgent(ctx) {
       },
     }),
   );
-  // piso técnico con un sector de baldosas retiradas (se ve el pleno y la boquilla inferior)
-  const gap = { x0: 1.7, x1: 3.1, z0: 2.3 };
-  enc.add(box(W, 0.04, gap.z0 + D / 2, K.floorTile, 0, RF - 0.02, (gap.z0 - D / 2) / 2));
-  enc.add(box(gap.x0 + W / 2, 0.04, D / 2 - gap.z0, K.floorTile, (gap.x0 - W / 2) / 2, RF - 0.02, (gap.z0 + D / 2) / 2));
-  enc.add(box(W / 2 - gap.x1, 0.04, D / 2 - gap.z0, K.floorTile, (gap.x1 + W / 2) / 2, RF - 0.02, (gap.z0 + D / 2) / 2));
-  for (let x = gap.x0 + 0.3; x < gap.x1; x += 0.6) for (let z = gap.z0 + 0.3; z < D / 2; z += 0.6) enc.add(cylY(0.02, RF - 0.04, K.pedestal, x, (RF - 0.04) / 2, z, 8));
-  // borde del piso técnico visible en el corte
-  enc.add(box(W, RF, 0.02, K.pedestal, 0, RF / 2, D / 2 - 0.01));
-  // bandeja de cables sobre los racks
-  enc.add(box(4.6, 0.06, 0.4, M.galv, 1.6, 2.55, 0.2));
+  // piso técnico con un sector de baldosas retiradas (se ve la bajada y la boquilla del pleno)
+  const tiles = [
+    [-W / 2, W / 2, -D / 2, GAP.z0],
+    [-W / 2, W / 2, GAP.z1, D / 2],
+    [-W / 2, GAP.x0, GAP.z0, GAP.z1],
+    [GAP.x1, W / 2, GAP.z0, GAP.z1],
+  ];
+  tiles.forEach(([x0, x1, z0, z1]) => enc.add(box(x1 - x0, 0.04, z1 - z0, K.floorTile, (x0 + x1) / 2, RF - 0.02, (z0 + z1) / 2)));
+  for (let x = GAP.x0 + 0.3; x < GAP.x1; x += 0.6) for (let z = GAP.z0 + 0.3; z < GAP.z1; z += 0.6) enc.add(cylY(0.02, RF - 0.04, K.pedestal, x, (RF - 0.04) / 2, z, 8));
+  enc.add(box(W, RF, 0.02, K.pedestal, 0, RF / 2, D / 2 - 0.01)); // borde del piso técnico en el corte
+  enc.add(box(4.6, 0.06, 0.4, M.galv, 1.6, 2.55, 0.2)); // bandeja de cables sobre los racks
 
   // ── Equipos del riesgo ───────────────────────────────────────────────────────
   const racks = part('serverRacks');
@@ -129,62 +158,117 @@ export function buildCleanAgent(ctx) {
   seals.add(box(0.5, 0.16, 0.06, K.sealant, 3.4, 2.55, -D / 2 + 0.04));
   seals.add(box(0.06, 0.12, 0.34, K.sealant, -W / 2 + 0.04, RF + 0.08, -1.8));
   seals.add(box(0.06, 0.05, 1.02, K.sealant, -W / 2 + 0.06, RF + 0.03, DOOR_Z));
+  if (outside) seals.add(cylX(0.075, 0.24, K.sealant, -W / 2, PY, ZE, 16)); // pasada sellada de la cañería
 
   // ── Cilindros, colector y presostato ─────────────────────────────────────────
   const cyl = part('agentCylinders');
-  const cylX = [-4.15, -3.6];
-  const cyls = cylX.map((x) => {
-    const c = agentCylinder({ mat: K.cylRed, label: [agent.agent, `${agent.pressure} bar`], M, K });
-    c.position.set(x, RF, -D / 2 + 0.42);
-    cyl.add(c);
-    return c;
-  });
-  const rk = cylinderRack(2, 0.55, 1.45, M);
-  rk.position.set(-3.875, RF, -D / 2 + 0.42);
-  cyl.add(rk);
-  // mangueras flexibles hasta el colector
-  cylX.forEach((x) => {
-    const hose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(x + 0.1, RF + 1.57, -D / 2 + 0.42), new THREE.Vector3(x + 0.2, RF + 1.78, -D / 2 + 0.42), new THREE.Vector3(x + 0.14, 2.24, -D / 2 + 0.42)]), 12, 0.018, 8), M.black);
-    cyl.add(hose);
-  });
-
-  const ps = part('pressureSwitch');
-  ps.add(box(0.1, 0.12, 0.08, M.darkGray, -3.05, 2.33, -D / 2 + 0.42));
-  ps.add(box(0.07, 0.04, 0.02, K.yellowBox, -3.05, 2.35, -D / 2 + 0.47));
-
-  // ── Red de cañería ───────────────────────────────────────────────────────────
+  const cylLabel = [agent.agent, `${agent.pressure} bar`];
+  const gaugeMax = agent.pressure > 50 ? 100 : 50;
   const pipes = part('dischargePiping');
-  const pr = 0.032;
-  const zMain = 0.2;
-  pipeRun(pipes, [[-4.3, 2.25, -D / 2 + 0.42], [-2.9, 2.25, -D / 2 + 0.42]], 0.04, M.redPipe);
-  pipeRun(pipes, [[-3.2, 2.25, -D / 2 + 0.42], [-3.2, PIPE_Y, -D / 2 + 0.42], [-3.2, PIPE_Y, zMain], [3.0, PIPE_Y, zMain]], pr, M.redPipe);
-  const brX = [-2.0, 2.4];
-  brX.forEach((x) => pipeRun(pipes, [[x, PIPE_Y, -1.75], [x, PIPE_Y, 2.0]], 0.024, M.redPipe));
-  pipeRun(pipes, [[2.4, PIPE_Y, 2.0], [2.4, PIPE_Y, 2.95], [2.4, 0.2, 2.95]], 0.024, M.redPipe);
-  // soportes
-  [[-3.2, -1.5], [-3.2, -0.2], [-1.0, zMain], [1.0, zMain], [-2.0, 1.2], [2.4, -1.2], [2.4, 1.2]].forEach(([x, z]) => pipes.add(box(0.03, CEIL - PIPE_Y + 0.1, 0.03, M.galv, x, (PIPE_Y + CEIL) / 2 + 0.05, z)));
+  const pr = 0.032; // tramo principal
+  const br = 0.026; // ramales
+  const dr = 0.02; // bajadas
+  const ps = part('pressureSwitch');
+  let cyls;
+  if (outside) {
+    // banco en el pasillo técnico, sobre el piso del edificio, a lo largo del muro oeste
+    const XC = -W / 2 - 0.62;
+    const cz = [-3.0, -2.45];
+    cyls = cz.map((z) => {
+      const c = agentCylinder({ r: 0.2, h: 1.5, mat: K.cylRed, label: cylLabel, M, K, gaugeMax });
+      c.position.set(XC, 0, z);
+      c.rotation.y = -Math.PI / 2;
+      cyl.add(c);
+      return c;
+    });
+    const rk = cylinderRack(2, 0.55, 1.5, M);
+    rk.position.set(XC, 0, -2.725);
+    rk.rotation.y = -Math.PI / 2;
+    cyl.add(rk);
+    cyl.add(box(0.9, 0.05, 1.6, M.concrete, XC, 0.025, -2.6)); // base
+    const cylSign = sign([`${agent.agent} · ${agent.pressure} bar`, 'NO MANIPULAR'], { w: 0.6, h: 0.2, bg: '#fefce8', fg: '#a16207' });
+    cylSign.position.set(-W / 2 - 0.16, 2.35, -2.7);
+    cylSign.rotation.y = -Math.PI / 2;
+    cyl.add(cylSign);
+    cz.forEach((z) => {
+      const hose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(XC, 1.62, z), new THREE.Vector3(XC - 0.08, 1.82, z + 0.06), new THREE.Vector3(XC, 1.98, z + 0.02)]), 12, 0.018, 8), M.black);
+      cyl.add(hose);
+    });
+    // colector a lo largo del banco, subida y entrada horizontal a la sala sobre el cielo falso
+    pipeRun(pipes, [[XC, 1.98, -2.2], [XC, 1.98, ZE], [XC, PY, ZE], [XE, PY, ZE]], pr, M.redPipe);
+    ps.add(box(0.08, 0.12, 0.1, M.darkGray, XC, 2.1, -2.3));
+    ps.add(box(0.02, 0.04, 0.07, K.yellowBox, XC + 0.05, 2.12, -2.3));
+    pipes.add(pipeHanger(-4.2, PY, ZE, H, pr, M, true));
+  } else {
+    // cilindros dentro de la sala, esquina noroeste, sobre el piso técnico
+    const cylX0 = [-4.15, -3.6];
+    cyls = cylX0.map((x) => {
+      const c = agentCylinder({ mat: K.cylRed, label: cylLabel, M, K, gaugeMax });
+      c.position.set(x, RF, ZE);
+      cyl.add(c);
+      return c;
+    });
+    const rk = cylinderRack(2, 0.55, 1.45, M);
+    rk.position.set(-3.875, RF, ZE);
+    cyl.add(rk);
+    cylX0.forEach((x) => {
+      const hose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(x + 0.1, RF + 1.57, ZE), new THREE.Vector3(x + 0.2, RF + 1.78, ZE), new THREE.Vector3(x + 0.14, 2.24, ZE)]), 12, 0.018, 8), M.black);
+      cyl.add(hose);
+    });
+    // colector y subida hasta el plano de la red
+    pipeRun(pipes, [[-4.3, 2.25, ZE], [XE, 2.25, ZE], [XE, PY, ZE]], pr, M.redPipe);
+    ps.add(box(0.1, 0.12, 0.08, M.darkGray, -3.5, 2.37, ZE));
+    ps.add(box(0.07, 0.04, 0.02, K.yellowBox, -3.5, 2.39, ZE + 0.05));
+  }
+
+  // ── Red de cañería (común): principal, tees de paso, bajadas ─────────────────
+  // principal: codo en (XE, ZE) y tramo recto hacia el sur hasta el eje de la sala
+  pipeRun(pipes, [[XE, PY, ZE], [XE, PY, 0], [0, PY, 0]], pr, M.redPipe);
+  // tee lateral para el ramal del piso técnico (salida horizontal, 1,1 m después del codo)
+  pipes.add(teeFitting([XE, PY, UF.z], [[0, 0, -1], [0, 0, 1], [-1, 0, 0]], pr, M.redPipe));
+  pipeRun(pipes, [[XE - pr * 2.3, PY, UF.z], [UF.x, PY, UF.z], [UF.x, RF - 0.03, UF.z]], dr, M.redPipe);
+  // tee de paso central: entra desde el oeste, salidas norte y sur (plano horizontal)
+  pipes.add(teeFitting([0, PY, 0], [[-1, 0, 0], [0, 0, -1], [0, 0, 1]], pr, M.redPipe));
+  const ends = [];
+  [-1, 1].forEach((sz) => {
+    pipeRun(pipes, [[0, PY, sz * pr * 2.3], [0, PY, sz * NZ]], br, M.redPipe);
+    // tee de paso secundaria: entra desde el centro, salidas este y oeste
+    pipes.add(teeFitting([0, PY, sz * NZ], [[0, 0, -sz], [-1, 0, 0], [1, 0, 0]], br, M.redPipe));
+    [-1, 1].forEach((sx) => {
+      pipeRun(pipes, [[sx * br * 2.3, PY, sz * NZ], [sx * NX, PY, sz * NZ], [sx * NX, NOZ_Y, sz * NZ]], dr, M.redPipe);
+      ends.push([sx * NX, NOZ_Y, sz * NZ]);
+    });
+  });
+  // colgadores desde la losa
+  [
+    [XE, -1.2, false],
+    [XE, -0.4, false],
+    [-1.6, 0, true],
+    [-0.6, 0, true],
+    [0, -0.9, false],
+    [0, 0.9, false],
+    [-1.3, -NZ, true],
+    [1.3, -NZ, true],
+    [-1.3, NZ, true],
+    [1.3, NZ, true],
+    [-4.0, UF.z, true],
+  ].forEach(([x, z, alongX]) => pipes.add(pipeHanger(x, PY, z, H, x === -4.0 ? dr : pr, M, alongX)));
 
   const nz = part('nozzles');
-  const nozzlePos = [
-    [-2.0, PIPE_Y, -1.75],
-    [-2.0, PIPE_Y, 2.0],
-    [2.4, PIPE_Y, -1.75],
-    [2.4, PIPE_Y, 2.0],
-  ];
-  nozzlePos.forEach(([x, y, z]) => {
+  ends.forEach(([x, y, z]) => {
     const n = nozzle360(M);
     n.position.set(x, y, z);
     nz.add(n);
   });
   const under = nozzle360(M);
-  under.position.set(2.4, 0.2, 2.95);
+  under.position.set(UF.x, RF - 0.03, UF.z);
   nz.add(under);
 
   // ── Detección ────────────────────────────────────────────────────────────────
   const det = part('detectors');
   const dets = [];
-  [-3.0, 0.3, 3.4].forEach((x, i) =>
-    [-1.6, 1.9].forEach((z, j) => {
+  [-3.0, 0.9, 3.9].forEach((x, i) =>
+    [-2.6, 2.6].forEach((z, j) => {
       const zone = (i + j) % 2 === 0 ? 1 : 2;
       const d = detector('smoke', M, K, zone === 1 ? 0x22c55e : 0x2563eb);
       d.position.set(x, CEIL - 0.01, z);
@@ -221,14 +305,18 @@ export function buildCleanAgent(ctx) {
   westFace(warn, -1.05, RF + 1.55);
   warn.position.x += 0.02;
   sg.add(warn);
+  const warnOut = sign(['PRECAUCIÓN', `SALA PROTEGIDA CON ${agent.agent}`, 'NO ENTRAR CON ALARMA'], { w: 0.7, h: 0.36, bg: '#fefce8', fg: '#a16207' });
+  warnOut.position.set(-W / 2 - 0.16, 1.75, DOOR_Z - 0.95);
+  warnOut.rotation.y = -Math.PI / 2;
+  sg.add(warnOut);
 
   // ── Puerta ───────────────────────────────────────────────────────────────────
-  const dr = part('roomDoor');
+  const drp = part('roomDoor');
   const dg = door(1.0, 2.1, K, M);
   dg.position.set(-W / 2 - 0.075, RF, DOOR_Z);
   dg.rotation.y = Math.PI / 2;
-  dr.add(dg);
-  dr.add(westFace(box(0.04, 0.05, 0.3, M.black, 0, 0, 0), DOOR_Z - 0.3, RF + 2.05));
+  drp.add(dg);
+  drp.add(westFace(box(0.04, 0.05, 0.3, M.black, 0, 0, 0), DOOR_Z - 0.3, RF + 2.05));
 
   // ── Ventilador de prueba (door fan), temporal ───────────────────────────────
   const fan = new THREE.Group();
@@ -250,17 +338,16 @@ export function buildCleanAgent(ctx) {
   fan.traverse((c) => (c.userData.noPick = true));
   env.add(fan);
 
-  // ── Cielo falso ──────────────────────────────────────────────────────────────
+  // ── Cielo falso, losa y accesos ─────────────────────────────────────────────
   env.add(ceiling(W, D, CEIL + 0.02, K));
-  // piso exterior frente a la puerta
-  env.add(box(3, 0.1, 4, K.epoxy, -W / 2 - 1.65, -0.05, DOOR_Z));
+  // rampa/escalón del pasillo técnico al piso técnico frente a la puerta
   env.add(box(0.6, RF, 1.2, K.epoxy, -W / 2 - 0.45, RF / 2 - 0.02, DOOR_Z));
 
   // ── Efectos ──────────────────────────────────────────────────────────────────
   const fireUpdate = createFire(env, new THREE.Vector3(1.4, RF + 1.0, 0.82), { spread: 0.25, height: 0.5, smokeCeil: CEIL - 0.05, smokeColor: 0x3f3f46 });
   const cloud = createAgentCloud(
     env,
-    [...nozzlePos.map((p) => new THREE.Vector3(p[0], p[1] - 0.15, p[2])), new THREE.Vector3(2.4, 0.1, 2.95)],
+    [...ends.map((p) => new THREE.Vector3(p[0], p[1] - 0.2, p[2])), new THREE.Vector3(UF.x, 0.12, UF.z)],
     { min: new THREE.Vector3(-W / 2 + 0.2, RF + 0.05, -D / 2 + 0.2), max: new THREE.Vector3(W / 2 - 0.2, CEIL - 0.1, D / 2 - 0.2) },
     { color: 0xeef2f7, count: 1600, size: 0.5, opacity: 0.22 },
   );
@@ -277,13 +364,14 @@ export function buildCleanAgent(ctx) {
 
   const labels = sim.panelLabels;
   const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
+  const cylCollider = outside ? [-W / 2 - 1.0, -W / 2 - 0.15, -3.4, -2.0] : [-4.5, -3.2, -3.5, -2.6];
 
   return {
-    colliders: [...campusColliders('serverHall'), ...roomColliders(W, D, DOOR_Z), [-0.8, 4.0, -1.6, -0.4], [-0.8, 4.0, 0.8, 2.0], [-4.5, -3.2, -3.5, -2.6], [1.5, 5.0, -3.5, -2.5]],
-    floorAt: (x, z) => (Math.abs(x) < W / 2 && Math.abs(z) < D / 2 ? RF : 0),
-    snapshot: () => campus.snapshot(),
+    colliders: [...dataSiteColliders(), ...roomColliders(W, D, DOOR_Z), [-0.8, 4.0, -1.6, -0.4], [-0.8, 4.0, 0.8, 2.0], cylCollider, [1.5, 5.0, -3.5, -2.5]],
+    floorAt: (x, z) => (Math.abs(x) < W / 2 && Math.abs(z) < D / 2 && !(x > GAP.x0 && x < GAP.x1 && z > GAP.z0 && z < GAP.z1) ? RF : 0),
+    snapshot: () => site.snapshot(),
     update(s, t) {
-      campus.update(t);
+      site.update(t);
       fireUpdate(s.fire, s.smoke, t);
       const lvl = agent.design > 0 ? s.conc / agent.design : 0;
       cloud(s.discharge, Math.min(1, lvl), t);
@@ -319,3 +407,8 @@ export function buildCleanAgent(ctx) {
     },
   };
 }
+
+/** FK-5-1-12 alta presión (70 bar): cilindros en el pasillo técnico. */
+export const buildFk5112 = (ctx) => buildServerRoom(ctx, 'fk');
+/** HFC-227ea (FM-200) 25 bar: cilindros dentro de la sala. */
+export const buildFm200 = (ctx) => buildServerRoom(ctx, 'fm');

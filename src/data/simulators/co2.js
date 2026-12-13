@@ -1,20 +1,22 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Simulador: sala de grupo electrógeno con inundación total de CO₂ alta
-// presión (NFPA 12). Sala no ocupada normalmente. Valores didácticos de
-// ejemplo: verificar con el manual listado del fabricante (referencia: ANSUL
-// High Pressure CO₂) y la edición NFPA vigente.
+// Simulador: sala eléctrica (tableros y canaleta de cables) con inundación
+// total de CO₂ alta presión (NFPA 12). Sala no ocupada normalmente. Riesgo
+// eléctrico de fuego profundo (deep-seated): concentración de diseño 50 %.
+// Valores didácticos de ejemplo: verificar con el manual listado del
+// fabricante (referencia: ANSUL High Pressure CO₂) y la edición NFPA vigente.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CAM = {
   overview: [[8.4, 7.2, 9.4], [-0.6, 1.4, 0]],
   outside: [[-10.2, 3.0, 4.6], [-5.2, 1.4, 0.5]],
   cylinders: [[-8.2, 2.4, -0.4], [-5.5, 1.3, -1.8]],
-  genset: [[4.6, 3.2, 4.4], [0.4, 1.0, 0.2]],
+  switchgear: [[3.4, 2.4, 3.2], [0.4, 1.3, -1.0]],
+  trench: [[2.6, 1.8, 1.0], [0.8, 0.0, -0.6]],
   ceiling: [[5.4, 6.6, 5.6], [-0.4, 3.2, -0.4]],
   louvers: [[3.2, 3.4, 2.6], [0.0, 2.6, -3.0]],
 };
 
-const DESIGN = 34;
+const DESIGN = 50;
 const P = 58;
 
 const k = (p, t, label, sub, focus = null, hold = 2.4) => ({ p, t, label, sub, focus, hold });
@@ -28,17 +30,24 @@ const chapterDefs = {
 const components = {
   enclosure: {
     shortLabel: 'Recinto',
-    name: { es: 'Sala del grupo electrógeno (no ocupada)' },
-    nfpa: ['NFPA 12', 'NFPA 37', 'NFPA 110'],
-    function: { es: 'Es el volumen que se inunda con CO₂. Solo entra personal de mantenimiento y nunca con el sistema habilitado sin procedimiento.' },
-    description: { es: 'Sala de 9 × 6 × 4,2 m. Las aberturas que no cierran automáticamente se compensan con CO₂ adicional según NFPA 12.' },
+    name: { es: 'Sala eléctrica (no ocupada)' },
+    nfpa: ['NFPA 12', 'NFPA 70E'],
+    function: { es: 'Es el volumen que se inunda con CO₂, incluida la canaleta de cables. Solo entra personal autorizado y nunca con el sistema habilitado sin procedimiento de bloqueo.' },
+    description: { es: 'Sala de 9 × 6 × 4,2 m en el edificio de energía. Las aberturas que no cierran automáticamente se compensan con CO₂ adicional según NFPA 12.' },
   },
-  genset: {
-    shortLabel: 'Generador',
-    name: { es: 'Grupo electrógeno diésel' },
-    nfpa: ['NFPA 110', 'NFPA 37'],
-    function: { es: 'Es el riesgo protegido: combustible líquido (clase B) y equipos eléctricos.' },
-    description: { es: 'Un derrame de combustible sobre el múltiple de escape caliente es el escenario típico de incendio. El panel lo detiene antes de descargar.' },
+  switchgear: {
+    shortLabel: 'Tableros',
+    name: { es: 'Línea de tableros eléctricos' },
+    nfpa: ['NFPA 12', 'NFPA 70'],
+    function: { es: 'Es el riesgo protegido: equipos eléctricos con aislación de cables, un fuego profundo (deep-seated) que puede arder sin llama.' },
+    description: { es: 'Siete celdas sobre una canaleta de cables. Una conexión floja o sobrecargada se calienta y quema la aislación desde adentro: mucho humo y poca llama. Para este riesgo NFPA 12 pide una concentración de diseño del 50 %.' },
+  },
+  cableSpaces: {
+    shortLabel: 'Cables',
+    name: { es: 'Canaleta y bandejas de cables' },
+    nfpa: ['NFPA 12'],
+    function: { es: 'Llevan los cables de poder; forman parte del volumen inundado y del riesgo.' },
+    description: { es: 'Canaleta con tapas de plancha diamantada frente a los tableros y bandejas portacables en altura. Las pasadas por muros se sellan para que el CO₂ no escape.' },
   },
   co2Cylinders: {
     shortLabel: 'Cilindros',
@@ -80,7 +89,7 @@ const components = {
     shortLabel: 'Cañería',
     name: { es: 'Cañería de descarga' },
     nfpa: ['NFPA 12'],
-    function: { es: 'Lleva el CO₂ desde el colector a las boquillas, calculada para descargar la concentración de diseño en 1 minuto (fuego superficial).' },
+    function: { es: 'Lleva el CO₂ desde el colector a las boquillas. Para un fuego profundo, el cálculo debe alcanzar la concentración de diseño en 7 minutos como máximo, con al menos 30 % a los 2 minutos.' },
     description: { es: 'Acero cédula 80 con fittings para alta presión. Debe soportar la presión de los cilindros y el enfriamiento por la expansión del gas.' },
   },
   nozzles: {
@@ -88,20 +97,20 @@ const components = {
     name: { es: 'Boquillas de descarga tipo corneta' },
     nfpa: ['NFPA 12'],
     function: { es: 'Reducen la velocidad del CO₂ y lo distribuyen por toda la sala.' },
-    description: { es: 'Cuatro boquillas en el cielo. La descarga forma una nube blanca de hielo seco y humedad condensada que baja al piso: el CO₂ es más pesado que el aire.' },
+    description: { es: 'Cuatro boquillas en el cielo, al final de bajadas con codo, alimentadas por una red en «H» con tees en el plano horizontal y sin crucetas. La descarga forma una nube blanca de hielo seco y humedad condensada que baja al piso: el CO₂ es más pesado que el aire.' },
   },
-  heatDetectors: {
+  detectors: {
     shortLabel: 'Detectores',
-    name: { es: 'Detectores de temperatura en zona cruzada' },
+    name: { es: 'Detectores de humo en zona cruzada' },
     nfpa: ['NFPA 72'],
-    function: { es: 'Detectan el aumento de temperatura del incendio de combustible. Dos zonas: alarma y confirmación.' },
-    description: { es: 'En salas de generadores se prefiere la detección térmica, porque el humo de escape provocaría falsas alarmas.' },
+    function: { es: 'Detectan el humo de la aislación que se quema, antes de que haya llama. Dos zonas: alarma y confirmación.' },
+    description: { es: 'Detectores fotoeléctricos en el cielo (anillo verde = zona 1, azul = zona 2). En salas eléctricas críticas se suele sumar detección por aspiración.' },
   },
   releasingPanel: {
     shortLabel: 'Panel',
     name: { es: 'Panel de detección y liberación' },
     nfpa: ['NFPA 72', 'NFPA 12'],
-    function: { es: 'Recibe la detección, detiene el generador y el combustible, cierra persianas, activa la pre-descarga y energiza el piloto.' },
+    function: { es: 'Recibe la detección, detiene la ventilación, cierra persianas, activa la pre-descarga y energiza el piloto. Si la operación lo permite, envía la orden de desenergizar el alimentador afectado.' },
     description: { es: 'Se ubica fuera del recinto, junto al acceso. Supervisa la válvula de bloqueo, los detectores y el actuador.' },
   },
   manualStations: {
@@ -122,7 +131,7 @@ const components = {
     shortLabel: 'Persianas',
     name: { es: 'Persianas con cierre por presión' },
     nfpa: ['NFPA 12'],
-    function: { es: 'Las persianas de ventilación del generador se cierran antes de la descarga, con disparos por presión de CO₂ o actuadores comandados por el panel.' },
+    function: { es: 'Las persianas de ventilación de la sala se cierran antes de la descarga, con disparos por presión de CO₂ o actuadores comandados por el panel.' },
     description: { es: 'Si una abertura no puede cerrarse, se compensa con CO₂ adicional en el cálculo.' },
   },
   roomDoor: {
@@ -175,7 +184,7 @@ const steps = [
     focus: 'dischargePiping',
     also: ['nozzles'],
     title: { es: 'Cañería y boquillas' },
-    text: { es: 'La cañería de alta presión entra al recinto y se distribuye a las boquillas del cielo. El cálculo fija diámetros y orificios para alcanzar la concentración en el tiempo exigido.' },
+    text: { es: 'La cañería de alta presión entra al recinto y se reparte en «H»: una tee de paso central y dos tees de paso, todas con sus salidas en el plano horizontal, sin crucetas. De cada tee salen las bajadas con codo a las boquillas del cielo. El cálculo fija diámetros y orificios para alcanzar la concentración en el tiempo exigido.' },
     nfpa: ['NFPA 12 · cálculo y tiempo de descarga'],
     install: [
       { id: 'dischargePiping', style: 'build', to: 0.8 },
@@ -188,12 +197,12 @@ const steps = [
     duration: 6,
     camera: CAM.outside,
     focus: 'releasingPanel',
-    also: ['heatDetectors', 'manualStations'],
-    title: { es: 'Detección térmica, panel y pulsador' },
-    text: { es: 'Se instalan los detectores de temperatura en dos zonas y, fuera de la sala, el panel de liberación y el pulsador de descarga manual.' },
+    also: ['detectors', 'manualStations'],
+    title: { es: 'Detección de humo, panel y pulsador' },
+    text: { es: 'Se instalan los detectores de humo en dos zonas y, fuera de la sala, el panel de liberación y el pulsador de descarga manual.' },
     nfpa: ['NFPA 72'],
     install: [
-      { id: 'heatDetectors', style: 'build', to: 0.5 },
+      { id: 'detectors', style: 'build', to: 0.5 },
       { id: 'releasingPanel', style: 'drop', from: 0.4, to: 0.8 },
       { id: 'manualStations', style: 'drop', from: 0.7, to: 1 },
     ],
@@ -219,10 +228,14 @@ const steps = [
     duration: 6,
     camera: CAM.louvers,
     focus: 'ventClosures',
-    title: { es: 'Cierre automático de persianas' },
-    text: { es: 'Las persianas de aire del generador reciben disparos por presión (o actuadores) para cerrarse antes de la descarga. También se cablea la parada del generador y de la bomba de combustible.' },
+    also: ['cableSpaces'],
+    title: { es: 'Persianas y sellado de pasadas' },
+    text: { es: 'Las persianas de ventilación reciben disparos por presión (o actuadores) para cerrarse antes de la descarga, y se cablea la parada de la ventilación. Las pasadas de bandejas y canaletas se sellan para mantener la concentración.' },
     nfpa: ['NFPA 12 · aberturas y enclavamientos'],
-    install: [{ id: 'ventClosures', style: 'build' }],
+    install: [
+      { id: 'ventClosures', style: 'build', to: 0.6 },
+      { id: 'cableSpaces', style: 'build', from: 0.5, to: 1 },
+    ],
   },
   // ── B · Pruebas ──
   {
@@ -233,15 +246,15 @@ const steps = [
     focus: 'releasingPanel',
     also: ['lockoutValve', 'ventClosures'],
     title: { es: 'Prueba funcional con el sistema bloqueado' },
-    text: { es: 'Con la válvula de bloqueo cerrada y los actuadores desconectados se simula la secuencia: alarma, confirmación, parada del generador, cierre de persianas y cuenta regresiva. Se prueba que el panel detecte la válvula de bloqueo cerrada como falla.' },
+    text: { es: 'Con la válvula de bloqueo cerrada y los actuadores desconectados se simula la secuencia: alarma, confirmación, parada de la ventilación, cierre de persianas y cuenta regresiva. Se prueba que el panel detecte la válvula de bloqueo cerrada como falla.' },
     nfpa: ['NFPA 12 · pruebas de aceptación', 'NFPA 72'],
     sim: [
       { at: 0, panel: 'lockout', lockout: 1 },
       { at: 0.15, panel: 'alarm', det1: 1, strobe: 1 },
-      { at: 0.3, panel: 'test', det2: 1, louvers: 0, countdown: 30 },
+      { at: 0.3, panel: 'test', det2: 1, louvers: 0, vent: 0, countdown: 30 },
       { at: 0.45, louvers: 1, countdown: 20 },
       { at: 0.8, countdown: 0 },
-      { at: 0.9, panel: 'lockout', det1: 0, det2: 0, strobe: 0, louvers: 1, countdown: 0 },
+      { at: 0.9, panel: 'lockout', det1: 0, det2: 0, strobe: 0, louvers: 1, vent: 1, countdown: 0 },
       { at: 1, louvers: 0 },
     ],
   },
@@ -277,32 +290,32 @@ const steps = [
   },
   // ── C · Incendio ──
   {
-    id: 'f-leak',
+    id: 'f-overheat',
     chapter: 'fire',
     duration: 7,
-    camera: CAM.genset,
-    focus: 'genset',
-    title: { es: 'Fuga de combustible sobre el escape' },
-    text: { es: 'El generador funciona en una prueba semanal con un técnico en la sala. Se suelta una línea de combustible y el diésel cae sobre el múltiple de escape caliente: se inicia un incendio.' },
-    nfpa: ['NFPA 110 · pruebas del generador'],
+    camera: CAM.switchgear,
+    focus: 'switchgear',
+    title: { es: 'Conexión sobrecalentada en un tablero' },
+    text: { es: 'Un técnico hace una inspección termográfica en la sala. Dentro de una celda, una conexión floja se sobrecalienta y la aislación de los cables empieza a quemarse: humo denso y casi sin llama, un fuego profundo.' },
+    nfpa: ['NFPA 70B · mantenimiento eléctrico'],
     sim: [
-      { at: 0, genset: 1, personVisible: 1, person: 0, fire: 0, smoke: 0 },
-      { at: 1, fire: 0.45, smoke: 0.4 },
+      { at: 0, personVisible: 1, person: 0, fire: 0, smoke: 0 },
+      { at: 1, fire: 0.2, smoke: 0.45 },
     ],
   },
   {
     id: 'f-detect',
     chapter: 'fire',
     duration: 6,
-    camera: CAM.genset,
-    focus: 'heatDetectors',
+    camera: CAM.switchgear,
+    focus: 'detectors',
     title: { es: 'Primer detector: alarma' },
-    text: { es: 'El detector de temperatura de la zona 1 se activa. Suenan las alarmas dentro y fuera, y el técnico debe salir de inmediato.' },
+    text: { es: 'El detector de humo de la zona 1 se activa. Suenan las alarmas dentro y fuera, y el técnico debe salir de inmediato.' },
     nfpa: ['NFPA 72 · alarma'],
     sim: [
       { at: 0, det1: 1, panel: 'alarm', strobe: 1 },
       { at: 0.2, person: 0.02 },
-      { at: 1, fire: 0.7, smoke: 0.6, person: 0.6 },
+      { at: 1, fire: 0.3, smoke: 0.65, person: 0.6 },
     ],
   },
   {
@@ -313,12 +326,12 @@ const steps = [
     focus: 'releasingPanel',
     also: ['timeDelay', 'ventClosures'],
     title: { es: 'Confirmación: pre-descarga y evacuación' },
-    text: { es: 'La zona 2 confirma. El panel detiene el generador y la bomba de combustible, cierra las persianas y empieza la pre-descarga: cuenta regresiva y sirena neumática. El técnico ya salió y la puerta se cerró.' },
+    text: { es: 'La zona 2 confirma. El panel detiene la ventilación, cierra las persianas, envía la orden de desenergizar el alimentador afectado y empieza la pre-descarga: cuenta regresiva y sirena neumática. El técnico ya salió y la puerta se cerró.' },
     nfpa: ['NFPA 12 · pre-descarga ≥ 20 s'],
     sim: [
-      { at: 0, det2: 1, panel: 'predischarge', countdown: 30, genset: 0, door: 0 },
+      { at: 0, det2: 1, panel: 'predischarge', countdown: 30, vent: 0, door: 0 },
       { at: 0.08, louvers: 0, person: 0.72, door: 1 },
-      { at: 0.2, louvers: 1, person: 1, siren: 1 },
+      { at: 0.2, louvers: 1, person: 1, siren: 1, energized: 0 },
       { at: 0.3, door: 0, personVisible: 0 },
       { at: 1, countdown: 0 },
     ],
@@ -331,11 +344,12 @@ const steps = [
     focus: 'nozzles',
     also: ['co2Cylinders'],
     title: { es: 'Descarga de CO₂: nube que baja al piso' },
-    text: { es: `Se abren los cilindros. El CO₂ sale de las boquillas como una nube blanca muy fría que cae y llena la sala desde el piso. En menos de 1 minuto se supera el ${DESIGN} % de CO₂ y el oxígeno baja a ≈14 %: el fuego se apaga por sofocación.` },
-    nfpa: ['NFPA 12 · fuego superficial: descarga ≤ 1 min'],
+    text: { es: `Se abren los cilindros. El CO₂ sale de las boquillas como una nube blanca muy fría que cae y llena la sala y la canaleta desde el piso. Para un fuego profundo se exige llegar al 30 % en 2 minutos y al ${DESIGN} % de diseño en 7 minutos; el oxígeno baja a ≈10 % y el fuego se sofoca.` },
+    nfpa: ['NFPA 12 · fuego profundo: 30 % en 2 min, diseño en ≤ 7 min'],
     sim: [
       { at: 0, panel: 'discharge', discharge: 0, conc: 0, o2: 21, cylP: P, sign: 1 },
-      { at: 0.8, discharge: 1, conc: DESIGN + 2, o2: 21 * (1 - (DESIGN + 2) / 100), cylP: 2, fire: 0, smoke: 0.3, siren: 0 },
+      { at: 0.4, discharge: 0.8, conc: 30, o2: 21 * 0.7, fire: 0.05, smoke: 0.5 },
+      { at: 0.85, discharge: 1, conc: DESIGN + 2, o2: 21 * (1 - (DESIGN + 2) / 100), cylP: 2, fire: 0, smoke: 0.35, siren: 0 },
       { at: 1, panel: 'discharged' },
     ],
   },
@@ -345,12 +359,12 @@ const steps = [
     duration: 8,
     camera: CAM.overview,
     focus: 'enclosure',
-    title: { es: 'Retención y enfriamiento' },
-    text: { es: 'La concentración se mantiene el tiempo necesario para que el escape y el combustible se enfríen y no haya reignición. La atmósfera es letal: nadie entra.' },
-    nfpa: ['NFPA 12 · tiempo de retención'],
+    title: { es: 'Retención: fuego profundo' },
+    text: { es: 'En un fuego profundo la aislación sigue caliente aunque ya no haya llama. La concentración se mantiene durante el tiempo de retención (en el orden de 20 minutos) para que los cables se enfríen y no haya reignición. La atmósfera es letal: nadie entra.' },
+    nfpa: ['NFPA 12 · tiempo de retención (fuego profundo)'],
     sim: [
-      { at: 0, conc: DESIGN + 2, smoke: 0.3 },
-      { at: 1, conc: DESIGN - 1, o2: 21 * (1 - (DESIGN - 1) / 100), smoke: 0.05 },
+      { at: 0, conc: DESIGN + 2, smoke: 0.35 },
+      { at: 1, conc: DESIGN - 2, o2: 21 * (1 - (DESIGN - 2) / 100), smoke: 0.05 },
     ],
   },
   {
@@ -360,15 +374,15 @@ const steps = [
     camera: CAM.outside,
     focus: 'lockoutValve',
     title: { es: 'Bloqueo, ventilación y reingreso seguro' },
-    text: { es: 'Antes de abrir se cierra la válvula de bloqueo. La sala se ventila hacia el exterior y solo se entra con equipo de respiración autónomo, midiendo O₂ y CO₂. Luego se recargan los cilindros.' },
+    text: { es: 'Antes de abrir se cierra la válvula de bloqueo. La sala se ventila hacia el exterior y solo se entra con equipo de respiración autónomo, midiendo O₂ y CO₂. Se repara la conexión dañada, se prueba el tablero antes de energizarlo y se recargan los cilindros.' },
     nfpa: ['NFPA 12 · reingreso y reposición'],
     sim: [
       { at: 0, lockout: 0 },
       { at: 0.15, lockout: 1, panel: 'lockout' },
       { at: 0.3, louvers: 1 },
-      { at: 0.4, louvers: 0 },
+      { at: 0.4, louvers: 0, vent: 1 },
       { at: 0.85, conc: 0, o2: 21, discharge: 0, smoke: 0, sign: 0 },
-      { at: 1, det1: 0, det2: 0, strobe: 0 },
+      { at: 1, det1: 0, det2: 0, strobe: 0, energized: 1 },
     ],
   },
 ];
@@ -376,13 +390,13 @@ const steps = [
 export const co2Sim = {
   scenario: 'co2',
   agent: { agent: 'CO₂', design: DESIGN, pressure: P, ref: 'ANSUL High Pressure CO₂' },
-  title: 'Sala de grupo electrógeno protegida con CO₂',
+  title: 'Sala eléctrica protegida con CO₂',
   components,
-  order: ['co2Cylinders', 'pilotActuation', 'lockoutValve', 'timeDelay', 'odorizer', 'dischargePiping', 'nozzles', 'heatDetectors', 'releasingPanel', 'manualStations', 'notification', 'ventClosures', 'roomDoor', 'genset', 'enclosure'],
+  order: ['co2Cylinders', 'pilotActuation', 'lockoutValve', 'timeDelay', 'odorizer', 'dischargePiping', 'nozzles', 'detectors', 'releasingPanel', 'manualStations', 'notification', 'ventClosures', 'roomDoor', 'switchgear', 'cableSpaces', 'enclosure'],
   defaultSelected: 'lockoutValve',
   chapterDefs,
   steps,
-  initial: { panel: 'off', countdown: 0, fire: 0, smoke: 0, det1: 0, det2: 0, strobe: 0, siren: 0, louvers: 0, genset: 0, door: 0, discharge: 0, conc: 0, o2: 21, cylP: 0, sign: 0, lockout: 1, person: 0, personVisible: 0 },
+  initial: { panel: 'off', countdown: 0, fire: 0, smoke: 0, det1: 0, det2: 0, strobe: 0, siren: 0, louvers: 0, vent: 1, energized: 1, door: 0, discharge: 0, conc: 0, o2: 21, cylP: 0, sign: 0, lockout: 1, person: 0, personVisible: 0 },
   tours: [
     {
       id: 'system',
@@ -390,14 +404,15 @@ export const co2Sim = {
       description: 'Del banco de cilindros a las boquillas, con la seguridad de las personas.',
       speed: 2.6,
       keys: [
-        k(CAM.outside[0], CAM.outside[1], 'Acceso a la sala del generador', 'Panel, pulsador y letreros quedan afuera.', 'releasingPanel', 2.8),
+        k(CAM.outside[0], CAM.outside[1], 'Acceso a la sala eléctrica', 'Panel, pulsador y letreros quedan afuera.', 'releasingPanel', 2.8),
         k(CAM.cylinders[0], CAM.cylinders[1], 'Banco de cilindros de CO₂', 'Fuera del riesgo, anclados y pesados en cada inspección.', 'co2Cylinders', 2.8),
         k([-7.0, 2.4, 0.8], [-4.95, 2.0, -0.4], 'Válvula de bloqueo', 'Cerrada con candado mientras hay personas dentro.', 'lockoutValve', 2.8),
         k([-6.6, 2.2, 1.2], [-4.95, 1.8, -0.05], 'Retardo neumático', 'Retiene el CO₂ ≥ 20 s mientras suena la sirena neumática.', 'timeDelay'),
         k([-6.4, 3.3, 1.6], [-5.05, 2.9, 0.25], 'Odorizador', 'Hace perceptible un gas incoloro e inodoro.', 'odorizer'),
-        k(CAM.ceiling[0], CAM.ceiling[1], 'Cañería y boquillas', 'Concentración de diseño en menos de 1 minuto.', 'dischargePiping', 2.6),
-        k([2.4, 2.6, 3.2], [0.6, 4.1, 1.5], 'Detectores de temperatura', 'Dos zonas: alarma y confirmación.', 'heatDetectors'),
-        k(CAM.genset[0], CAM.genset[1], 'El riesgo: grupo electrógeno', 'Combustible sobre el escape caliente.', 'genset'),
+        k(CAM.ceiling[0], CAM.ceiling[1], 'Cañería y boquillas', 'Red en «H» con tees horizontales, sin crucetas.', 'dischargePiping', 2.6),
+        k([2.4, 2.6, 3.2], [1.0, 4.1, 1.2], 'Detectores de humo', 'Dos zonas: alarma y confirmación.', 'detectors'),
+        k(CAM.switchgear[0], CAM.switchgear[1], 'El riesgo: tableros eléctricos', 'Fuego profundo en la aislación de los cables.', 'switchgear'),
+        k(CAM.trench[0], CAM.trench[1], 'Canaleta y bandejas de cables', 'También se inundan; las pasadas van selladas.', 'cableSpaces'),
         k(CAM.louvers[0], CAM.louvers[1], 'Persianas con cierre por presión', 'Se cierran antes de la descarga.', 'ventClosures', 2.6),
       ],
     },
@@ -407,11 +422,11 @@ export const co2Sim = {
       description: 'Vuelo sobre el sitio: edificio de datos, combustible y turbina.',
       speed: 9,
       keys: [
-        k([22, 52, 76], [-24, 0, 6], 'Campus del data center', 'La sala de generadores respalda el edificio de datos.', null, 2.6),
+        k([22, 52, 76], [-24, 0, 6], 'Campus de energía', 'La sala eléctrica distribuye la energía de los generadores.', null, 2.6),
         k([-20, 14, 22], [-38, 3, 2], 'Edificio de datos', 'Salas de servidores protegidas con agente limpio.'),
         k([20, 9, -2], [9, 2, -10.5], 'Estanque de diésel', 'Con muro de contención; el camión cisterna repone combustible.'),
         k([12, 10, 40], [0, 2, 26], 'Turbina-generador', 'Protegida con agua nebulizada.'),
-        k(CAM.outside[0], CAM.outside[1], 'De vuelta en la sala del generador', 'Protegida con CO₂ alta presión.', 'enclosure', 2.6),
+        k(CAM.outside[0], CAM.outside[1], 'De vuelta en la sala eléctrica', 'Protegida con CO₂ alta presión.', 'enclosure', 2.6),
       ],
     },
   ],
@@ -420,11 +435,11 @@ export const co2Sim = {
     { id: 'campus', label: 'Campus', camera: [[22, 52, 76], [-24, 0, 6]] },
     { id: 'outside', label: 'Acceso y panel', camera: CAM.outside },
     { id: 'cylinders', label: 'Cilindros', camera: CAM.cylinders },
-    { id: 'genset', label: 'Generador', camera: CAM.genset },
+    { id: 'switchgear', label: 'Tableros', camera: CAM.switchgear },
     { id: 'ceiling', label: 'Boquillas', camera: CAM.ceiling },
   ],
   hud: [
-    { key: 'conc', label: 'CO₂ en la sala', unit: '%', max: 50, digits: 0, marks: [{ v: DESIGN, label: 'Diseño' }], danger: 'Letal: nadie dentro' },
+    { key: 'conc', label: 'CO₂ en la sala', unit: '%', max: 60, digits: 0, marks: [{ v: DESIGN, label: 'Diseño' }], danger: 'Letal: nadie dentro' },
     { key: 'o2', label: 'Oxígeno', unit: '%', max: 21, digits: 1, marks: [{ v: 19.5, label: 'Deficiente', tone: 'red' }], invert: true },
     { key: 'cylP', label: 'Presión cilindros', unit: 'bar', max: 70, digits: 0 },
     { key: 'countdown', label: 'Cuenta regresiva', unit: 's', max: 30, digits: 0 },

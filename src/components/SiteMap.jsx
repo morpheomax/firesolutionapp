@@ -30,7 +30,7 @@ export default function SiteMap({ cam, agents, onPick, evacuating }) {
   };
   const yaw = cam?.yaw ?? 0;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full cursor-crosshair select-none" onClick={handle} role="img" aria-label="Plano del sitio">
+    <svg viewBox={`0 0 ${W} ${H}`} className="block cursor-crosshair select-none" onClick={handle} role="img" aria-label="Plano del sitio">
       <rect x={0} y={0} width={W} height={H} fill="#1e293b" />
       <rect {...rect(FENCE.x0, FENCE.x1, FENCE.z0, FENCE.z1)} fill="#334a33" stroke="#94a3b8" strokeWidth={0.6} strokeDasharray="2 1.5" />
       <rect {...rect(X0, X1, ROAD.z - ROAD.width / 2, ROAD.z + ROAD.width / 2)} fill="#475569" />

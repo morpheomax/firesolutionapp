@@ -74,6 +74,8 @@ export default function FireSystemViewer({
   const [quality, setQuality] = useState(true);
   const isSmall = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
   const [showMap, setShowMap] = useState(!isSmall);
+  // Plano: compacto por defecto; se puede minimizar (solo la barra) o agrandar
+  const [mapSize, setMapSize] = useState('normal'); // 'min' | 'normal' | 'large'
   const [toolsOpen, setToolsOpen] = useState(false);
   const [hint, setHint] = useState(() => {
     try {
@@ -177,7 +179,7 @@ export default function FireSystemViewer({
       )}
 
       {status === 'ready' && (
-        <div className="absolute inset-x-2 top-2 z-10 flex flex-col items-end gap-1.5 sm:inset-x-auto sm:right-3 sm:top-3 sm:max-w-[70%] sm:gap-2">
+        <div className="absolute inset-x-2 top-2 z-20 flex flex-col items-end gap-1.5 sm:inset-x-auto sm:right-3 sm:top-3 sm:max-w-[70%] sm:gap-2">
           <div className="flex w-full items-center gap-1.5 sm:w-auto">
           <nav aria-label="Vistas del modelo" className={`no-scrollbar flex min-w-0 flex-1 flex-nowrap gap-1 overflow-x-auto sm:flex-wrap sm:justify-end ${panel}`}>
             {views.map((v) => (
@@ -320,24 +322,55 @@ export default function FireSystemViewer({
       )}
 
       {status === 'ready' && showMap && (
-        <div className="absolute bottom-2 right-2 z-10 w-[min(300px,58%)] overflow-hidden rounded-xl sm:bottom-3 sm:right-3 sm:w-[min(300px,36%)] border border-white/20 bg-slate-900/90 shadow-2xl">
-          <div className="flex items-center justify-between px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-300">
-            <span>{mapTitle}</span>
-            <span className="font-normal normal-case tracking-normal text-slate-400">{live?.evacuating ? '⚠ Evacuación en curso' : 'clic para ir'}</span>
+        // Estándar de todos los visores: esquina inferior derecha, bajo la barra de
+        // herramientas (z-10 < z-20), con alto máximo para no tapar los controles.
+        <div
+          className={`absolute bottom-2 right-2 z-10 overflow-hidden rounded-xl border border-white/20 bg-slate-900/90 shadow-2xl sm:bottom-3 sm:right-3 ${
+            mapSize === 'large' ? 'w-[min(420px,70%)] sm:w-[min(420px,45%)]' : mapSize === 'min' ? 'w-[min(220px,60%)]' : 'w-[min(220px,46%)] sm:w-[min(240px,28%)]'
+          }`}
+        >
+          <div className="flex items-center gap-1 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+            <span className="min-w-0 flex-1 truncate" title={`${mapTitle} · clic en el plano para ir a ese punto`}>{mapTitle}</span>
+            {(mapSize === 'large' || live?.evacuating) && <span className="hidden shrink-0 font-normal normal-case tracking-normal text-slate-400 sm:inline">{live?.evacuating ? '⚠ Evacuación' : 'clic para ir'}</span>}
+            <button
+              type="button"
+              className="shrink-0 rounded px-1.5 py-0.5 text-[11px] font-normal normal-case tracking-normal text-slate-300 hover:bg-white/10"
+              title={mapSize === 'large' ? 'Achicar el plano' : 'Agrandar el plano'}
+              aria-label={mapSize === 'large' ? 'Achicar el plano' : 'Agrandar el plano'}
+              onClick={() => setMapSize((m) => (m === 'large' ? 'normal' : 'large'))}
+            >
+              {mapSize === 'large' ? '⤡' : '⤢'}
+            </button>
+            <button
+              type="button"
+              className="shrink-0 rounded px-1.5 py-0.5 text-[11px] font-normal normal-case tracking-normal text-slate-300 hover:bg-white/10"
+              title={mapSize === 'min' ? 'Mostrar el plano' : 'Minimizar el plano'}
+              aria-label={mapSize === 'min' ? 'Mostrar el plano' : 'Minimizar el plano'}
+              aria-expanded={mapSize !== 'min'}
+              onClick={() => setMapSize((m) => (m === 'min' ? 'normal' : 'min'))}
+            >
+              {mapSize === 'min' ? '▴' : '▾'}
+            </button>
           </div>
-          {renderMap ? (
-            renderMap(live, api)
-          ) : (
-            <SiteMap cam={live?.cam} agents={live?.agents} evacuating={live?.evacuating} onPick={(x, z) => api?.teleport(x, z)} />
+          {mapSize !== 'min' && (
+            <>
+              <div className={`flex justify-center [&_svg]:h-full [&_svg]:max-h-full [&_svg]:w-auto [&_svg]:max-w-full ${mapSize === 'large' ? 'h-[min(50vh,380px)]' : 'h-[min(26vh,170px)]'}`}>
+                {renderMap ? (
+                  renderMap(live, api)
+                ) : (
+                  <SiteMap cam={live?.cam} agents={live?.agents} evacuating={live?.evacuating} onPick={(x, z) => api?.teleport(x, z)} />
+                )}
+              </div>
+              <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 px-2 py-1 text-[9px] text-slate-400">
+                {(mapLegend ?? PUMP_LEGEND).map((l) => (
+                  <span key={l.label}>
+                    <i className={l.line ? `mr-1 inline-block h-1.5 w-2 border-t border-dashed ${l.color}` : `mr-1 inline-block h-1.5 w-1.5 rounded-full ${l.color}`} />
+                    {l.label}
+                  </span>
+                ))}
+              </div>
+            </>
           )}
-          <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 px-2.5 py-1.5 text-[9px] text-slate-400">
-            {(mapLegend ?? PUMP_LEGEND).map((l) => (
-              <span key={l.label}>
-                <i className={l.line ? `mr-1 inline-block h-1.5 w-2 border-t border-dashed ${l.color}` : `mr-1 inline-block h-1.5 w-1.5 rounded-full ${l.color}`} />
-                {l.label}
-              </span>
-            ))}
-          </div>
         </div>
       )}
 
