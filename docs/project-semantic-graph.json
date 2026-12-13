@@ -40,7 +40,8 @@
         "compact data hall site for the clean agent simulators (src/three/hazards/dataHallSite.js + DATA_SITE/dataSiteColliders in campusLayout.js): only the data building (protected room, technical corridor, UPS room, NOC with operators, office, spare parts) with road loop, parking, gate, assembly point, people and van; second data hall, chillers, generator building, turbine and substation removed from that scene (~13 % fewer triangles); CampusMap.jsx draws the compact plan",
         "CO2 simulator now protects an electrical room (switchgear lineup, cable trench, cable trays; deep-seated electrical fire, 50 % design, 30 % in 2 min, design in <= 7 min, smoke detection) instead of a diesel genset; slot genRoom renamed elecRoom; same 'H' piping without crosses",
         "shared outdoor parts extracted to src/three/hazards/siteParts.js (fence, trees, parked cars, van loop, road loop)",
-        "viewer map standard (FireSystemViewer.jsx, all simulators incl. pump): compact bottom-right panel with max height (svg fitted, aspect kept), minimize / enlarge buttons, toolbar layer z-20 above the map z-10 so it never covers Fullscreen/HQ/Plano"
+        "viewer map standard (FireSystemViewer.jsx, all simulators incl. pump): compact bottom-right panel with max height (svg fitted, aspect kept), minimize / enlarge buttons, toolbar layer z-20 above the map z-10 so it never covers Fullscreen/HQ/Plano",
+        "Google Tag Manager GTM-5PRTLZN9 on every page (official head snippet with gtm.start + body noscript) in src/layouts/BaseLayout.astro; GA4 is configured inside the GTM container"
       ],
       "pending": [
         "verify Organization url innext.cl and isAccessibleForFree/'gratuito'",
@@ -55,7 +56,8 @@
         "next stage: inert gases (INERGEN) guide + simulator, NFPA 72 detection, kitchens (R-102)",
         "possible future module: mining site environment (user option, not chosen for now)",
         "visual check on a real device of the new clean agent piping (tees, drops, wall penetration) and the electrical room; regenerate og-co2.jpg (still shows the genset room) and og images of FK/FM if they show the old campus",
-        "specialist review: CO2 electrical room values (50 %, 30 % in 2 min, 7 min, ~20 min hold) and clean agent piping rules vs the ANSUL SAPPHIRE PLUS / FM-200 design manuals (10 vs 15 diameters, split limits)"
+        "specialist review: CO2 electrical room values (50 %, 30 % in 2 min, 7 min, ~20 min hold) and clean agent piping rules vs the ANSUL SAPPHIRE PLUS / FM-200 design manuals (10 vs 15 diameters, split limits)",
+        "in tagmanager.google.com: add a Google tag (GA4 measurement ID) with trigger All Pages and publish the container; verify with Tag Assistant / GA4 Realtime after deploy"
       ]
     },
     "siteMap": {

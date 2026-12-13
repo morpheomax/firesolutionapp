@@ -220,7 +220,15 @@
   - It has buttons to minimize (header only) and to enlarge it.
   - The toolbar sits on a higher layer (z-20) than the map (z-10), so the map never covers Fullscreen, HQ or Plano again.
 
+## Revision 12 (Dec 2026) — traffic analytics
+
+- Google Tag Manager (`GTM-5PRTLZN9`) is on every page through `src/layouts/BaseLayout.astro`.
+  - It uses the official snippet: a script in `<head>` that pushes the `gtm.start` event, plus a `<noscript>` iframe right after `<body>`.
+  - The snippet the user pasted mixed GTM with gtag.js. That version never fires the `gtm.js` event, so "All Pages" triggers would not run.
+- GA4 is configured inside the GTM container, not in the code.
+
 ## Pending (next session)
+- In Tag Manager: add a Google tag with the GA4 measurement ID and the "All Pages" trigger, then publish the container. After deploying, check it in GA4 Realtime.
 
 - Verify the facts the JSON-LD and `llms.txt` assert: the organization URL (`https://innext.cl`), `isAccessibleForFree`, and the word "gratuito".
 - Test native fullscreen, walk pad, sound and the PWA install on iOS and Android once deployed (hazard simulators included).
