@@ -1,0 +1,43 @@
+---
+// Layout de página: <head> SEO (BaseLayout) + cabecera + contenido + pie.
+// Si recibe breadcrumbs, agrega también el JSON-LD BreadcrumbList.
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+	image?: string;
+	imageAlt?: string;
+	jsonLd?: Record<string, unknown>[];
+	noindex?: boolean;
+	wide?: boolean;
+	current?: string;
+	breadcrumbs?: { label: string; href?: string }[];
+}
+const { title, description, image, imageAlt, jsonLd = [], noindex, wide = false, current, breadcrumbs } = Astro.props;
+const site = Astro.site ?? new URL('https://fireapp.innext.cl');
+const ld = [...jsonLd];
+if (breadcrumbs?.length) {
+	ld.push({
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: breadcrumbs.map((b, i) => ({
+			'@type': 'ListItem',
+			position: i + 1,
+			name: b.label,
+			item: new URL(b.href ?? Astro.url.pathname, site).href,
+		})),
+	});
+}
+---
+
+<BaseLayout title={title} description={description} image={image} imageAlt={imageAlt} jsonLd={ld} noindex={noindex}>
+	<SiteHeader wide={wide} current={current} />
+	<main id="contenido" class="text-slate-900">
+		<slot />
+	</main>
+	<SiteFooter wide={wide} />
+</BaseLayout>

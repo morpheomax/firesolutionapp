@@ -1,0 +1,141 @@
+{
+  "name": "FireSolutions Academy · Sistemas contra incendio NFPA",
+  "short_name": "FireApp",
+  "description": "Sistemas contra incendio NFPA explicados paso a paso y con simuladores 3D: Bombeo contra incendio, Agente limpio FK-5-1-12, HFC-227ea (FM-200), Dióxido de carbono (CO₂), Agua nebulizada.",
+  "lang": "es-CL",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Simulador 3D de la caseta de bombas y la bodega"
+    },
+    {
+      "src": "/images/og-fk-5-1-12.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Simulador 3D: Agente limpio FK-5-1-12"
+    },
+    {
+      "src": "/images/og-hfc-227ea.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Simulador 3D: HFC-227ea (FM-200)"
+    },
+    {
+      "src": "/images/og-co2.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Simulador 3D: Dióxido de carbono (CO₂)"
+    },
+    {
+      "src": "/images/og-agua-nebulizada.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Simulador 3D: Agua nebulizada"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Simulador 3D: Bombeo contra incendio",
+      "short_name": "Bombeo contra incendio",
+      "url": "/sistemas/bombeo-contra-incendio/#simulador",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Simulador 3D: Agente limpio FK-5-1-12",
+      "short_name": "Agente limpio FK-5-1-12",
+      "url": "/sistemas/fk-5-1-12/#simulador",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Simulador 3D: HFC-227ea (FM-200)",
+      "short_name": "HFC-227ea (FM-200)",
+      "url": "/sistemas/hfc-227ea/#simulador",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Simulador 3D: Dióxido de carbono (CO₂)",
+      "short_name": "Dióxido de carbono (CO₂)",
+      "url": "/sistemas/co2/#simulador",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Simulador 3D: Agua nebulizada",
+      "short_name": "Agua nebulizada",
+      "url": "/sistemas/agua-nebulizada/#simulador",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

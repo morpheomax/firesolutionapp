@@ -1,0 +1,20 @@
+---
+interface Props {
+	faqs: { q: string; a: string }[];
+}
+const { faqs } = Astro.props;
+---
+
+<div class="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+	{
+		faqs.map((f) => (
+			<details class="group px-5 py-4 open:bg-slate-50/60">
+				<summary class="flex cursor-pointer items-start justify-between gap-4 text-[15px] font-medium text-slate-900">
+					<h3>{f.q}</h3>
+					<span aria-hidden="true" class="mt-0.5 text-lg leading-none text-slate-400 transition group-open:rotate-45">+</span>
+				</summary>
+				<p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{f.a}</p>
+			</details>
+		))
+	}
+</div>
