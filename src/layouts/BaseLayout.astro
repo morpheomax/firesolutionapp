@@ -32,18 +32,15 @@ const imageUrl = new URL(image, site).href;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<!-- Google Tag Manager (GTM-5PRTLZN9): Google Analytics se configura dentro del contenedor -->
+		<!-- Google Analytics 4 (G-SCP3PP9VKL) -->
+		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-SCP3PP9VKL"></script>
 		<script is:inline>
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != 'dataLayer' ? '&l=' + l : '';
-				j.async = true;
-				j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, 'script', 'dataLayer', 'GTM-5PRTLZN9');
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag('js', new Date());
+			gtag('config', 'G-SCP3PP9VKL');
 		</script>
 		<title>{title}</title>
 		<meta name="description" content={description} />
@@ -90,7 +87,6 @@ const imageUrl = new URL(image, site).href;
 		{jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
 	</head>
 	<body>
-		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5PRTLZN9" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 		<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:shadow">Saltar al contenido</a>
 		<slot />
 		{
