@@ -45,7 +45,9 @@
         "sponsors: src/data/sponsors.js + SponsorStrip.astro above the footer on every page + /auspicia/ page (tiers, transparency rules, mailto form, rel=sponsored)",
         "realistic people: CC0 animated humans (public/models/people, meshopt) via src/three/people/realHumans.js, swapped into makeWorker() with procedural fallback; outfits worker/casual/business/woman/woman-dress",
         "inert gases IG-541 guide + 3D simulator (/sistemas/gases-inertes/): serverRoom variant 'ig' (8-cylinder 300 bar bank, orifice plate, larger relief vent), 60 s discharge, O2 HUD",
-        "selector valves on high-pressure systems (CO2: 3 hazards, IG-541: 2 hazards) via highPressureBank.js; piping faithful to fluid mechanics (balanced, horizontal tees, step-down sizes)"
+        "selector valves on high-pressure systems (CO2: 3 hazards, IG-541: 2 hazards) via highPressureBank.js; piping faithful to fluid mechanics (balanced, horizontal tees, step-down sizes)",
+        "FK-5-1-12 with selector valves (2+2 bank, server room + UPS room)",
+        "detection & alarm system NFPA 72: guide + 3D simulator (addressable FACP, SLC class A, ASD, duct detector, supervised sprinkler riser, modules) in data building"
       ],
       "pending": [
         "verify Organization url innext.cl and isAccessibleForFree/'gratuito'",

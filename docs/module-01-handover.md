@@ -240,6 +240,35 @@
 - **Guides** `co2.js` and `gases-inertes.js` now cover selectors, pilots, reserve, relief, the orifice plate per hazard and the piping layout rules.
 - FK-5-1-12 and HFC-227ea keep cylinders without selectors (the user's earlier decision).
 
+## Revision 13 (2026-12-26) — FK-5-1-12 with selector valves; detection and alarm system (NFPA 72)
+
+- **FK-5-1-12 with selectors** (user request): the `fk` variant of `serverRoom.js` now uses `buildHighPressureBank`:
+  - 2 main + 2 connected reserve cylinders, all identical.
+  - R1 server room: 2 cylinders. R2 UPS room: 1 cylinder.
+  - No orifice plate: each network is calculated including the manifold and its selector.
+  - `cleanAgent.js` uses the `SEL` flag (`IG || a.selectors`) for manifold, selectors, pilots and the UPS room. The orifice plate stays IG-only.
+  - Warning signs now split the agent name onto its own line.
+  - Only HFC-227ea keeps dedicated cylinders inside the room.
+- **New system `deteccion-alarma`** (status `simulator`; standards NFPA 72, 90A, 101, 13). Files:
+  - guide `src/data/guides/deteccion-alarma.js`;
+  - sim `src/data/simulators/detection.js` (slot `serverHall`);
+  - scenario `src/three/hazards/scenarios/detection.js`;
+  - devices `src/three/hazards/detectionDevices.js`.
+- **The building:** the compact data building gets `buildDataHallSite(ctx, { cut: 2.6 })`. The slab sits at 6 m. A kitchen was added with a heat detector.
+- **Real components:**
+  - addressable FACP in the NOC, battery cabinet, dual-path communicator, annunciator at the main entrance;
+  - SLC class A loop with its return on a separate route, isolators at zone boundaries, NAC class B with end-of-line;
+  - 13 photoelectric smoke detectors D001–D014 (spacing 9.1 m, ≤ 4.55 m to walls) and a heat detector D008;
+  - ASD in the server room (transport time ≤ 120 s), duct detector on the AHU supply;
+  - pull stations within 1.5 m of each exit at 1.07–1.22 m, horn/strobes at 2.3 m, synchronized;
+  - monitor modules (waterflow, OS&Y tamper, releasing panel) and control modules (AHU shutdown, door maglock).
+- **Timeline:**
+  - Installation, in order: design, wiring, detectors, ASD, duct detector, manual stations and notification, modules, panel.
+  - Acceptance tests: power-up, device-by-device test, ASD transport time, class A open circuit, supervisory (valve, duct), waterflow (≤ 90 s), battery test (24 h + 5 min).
+  - Fire in the storage area: alarm, control functions, transmission, evacuation to the assembly point, silence, reset.
+- `standards.js` gains NFPA 90A and NFPA 101.
+- **Orbit limit:** cameras must stay slightly above their target, because `maxPolarAngle` is π/2.05.
+
 ## Revision 12 (Dec 2026) — traffic analytics
 
 - Google Analytics 4 (`G-SCP3PP9VKL`) is installed directly with gtag.js on every page through `src/layouts/BaseLayout.astro` (an `is:inline` script in `<head>`).

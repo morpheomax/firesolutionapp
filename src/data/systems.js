@@ -73,12 +73,12 @@ export const systems = [
   },
   {
     slug: 'deteccion-alarma',
-    status: 'planned',
+    status: 'simulator',
     category: 'detection',
     name: 'Detección y alarma',
-    tagline: 'Sistemas convencionales y direccionables.',
-    summary: 'Detectores, pulsadores, notificación y paneles, y su integración con rociadores y agentes de extinción.',
-    standards: ['nfpa-72'],
+    tagline: 'Sistema direccionable con lazo clase A, aspiración y detector de ducto.',
+    summary: 'Central, detectores de humo y temperatura, aspiración, pulsadores, sirenas con estrobo y módulos, integrados con rociadores, ventilación y agentes de extinción.',
+    standards: ['nfpa-72', 'nfpa-90a', 'nfpa-101', 'nfpa-13'],
   },
   {
     slug: 'agua-nebulizada',

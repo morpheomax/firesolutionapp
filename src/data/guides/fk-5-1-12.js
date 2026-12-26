@@ -38,6 +38,7 @@ export default {
     { name: 'Actuador eléctrico y manual', fn: 'Solenoide comandado por el panel de liberación; el actuador manual permite la descarga local.' },
     { name: 'Manómetro y supervisor de presión', fn: 'Muestra la presión del cilindro y avisa al panel si baja por una fuga.' },
     { name: 'Manguera de descarga y colector', fn: 'Unen uno o varios cilindros con la red de cañerías; con varios cilindros se usan válvulas de retención.' },
+    { name: 'Válvulas selectoras (banco central)', fn: 'En sistemas de alta presión (por ejemplo, 70 bar), un banco central protege varios recintos. Hay una selectora por recinto sobre el colector y un cilindro piloto que abre primero la selectora y luego solo los cilindros de ese recinto. Todos los cilindros del banco deben ser iguales en tamaño y carga. El colector cerrado lleva alivio de presión, y conviene una reserva conectada.' },
     { name: 'Cañería calculada', fn: 'Diámetros definidos con el software listado del fabricante (flujo bifásico) para descargar en 10 s. Red balanceada sin crucetas, con las salidas de cada tee en el plano horizontal, tramo recto de al menos 10 diámetros entre un codo y la tee siguiente, y bajadas con codo a las boquillas.' },
     { name: 'Boquillas 180° / 360°', fn: 'Distribuyen el agente de forma homogénea; su ubicación y altura máxima vienen del listado.' },
     { name: 'Panel de liberación (NFPA 72)', fn: 'Recibe la detección, gestiona alarmas, retardo y aborto, y energiza el actuador.' },

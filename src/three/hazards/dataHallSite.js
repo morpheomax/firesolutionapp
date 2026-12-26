@@ -21,7 +21,7 @@ import { addFence, addParkedCars, addRoadLoop, addTrees, std, vanLoop } from './
 // de repuestos al este de la sala.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export function buildDataHallSite(ctx) {
+export function buildDataHallSite(ctx, { cut: cutH = 1.2 } = {}) {
   const { M } = ctx;
   const K = kitMaterials();
   const slot = SLOTS.serverHall;
@@ -78,7 +78,7 @@ export function buildDataHallSite(ctx) {
   const bd = b.z1 - b.z0;
   const bx = (b.x0 + b.x1) / 2;
   const bz = (b.z0 + b.z1) / 2;
-  const cut = 1.2;
+  const cut = cutH; // altura de los muros en corte (más alta si hay dispositivos de muro)
   B(bw + 3, 0.12, bd + 3, M.concrete, bx, -0.06, bz, { cast: false }); // vereda perimetral
   B(bw + 0.4, 0.2, bd + 0.4, M.concrete, bx, -0.1, bz, { cast: false });
   B(bw, 0.02, bd, K.epoxy, bx, 0.0, bz, { cast: false }); // piso interior

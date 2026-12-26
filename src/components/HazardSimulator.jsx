@@ -11,7 +11,7 @@ const MODES = [
 ];
 
 /** Edificio del campus que protege cada escenario (ver src/three/hazards/campusLayout.js). */
-const SLOT_BY_SCENARIO = { fk5112: 'serverHall', hfc227ea: 'serverHall', ig541: 'serverHall', co2: 'elecRoom', waterMist: 'turbine' };
+const SLOT_BY_SCENARIO = { fk5112: 'serverHall', hfc227ea: 'serverHall', ig541: 'serverHall', co2: 'elecRoom', waterMist: 'turbine', detection: 'serverHall' };
 
 const CAMPUS_LEGEND = [
   { label: 'Personal', color: 'bg-lime-400' },

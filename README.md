@@ -5,12 +5,13 @@ Webapp educativa que explica sistemas contra incendio según NFPA: cómo funcion
 | Sistema | Ruta | Estado |
 | --- | --- | --- |
 | Bombeo contra incendio (NFPA 20, 22, 24, 13, 72) | `/sistemas/bombeo-contra-incendio/` | Simulador 3D + guía |
-| Agente limpio FK-5-1-12 (NFPA 2001) | `/sistemas/fk-5-1-12/` | Simulador 3D (sala de servidores, 70 bar) + guía |
+| Agente limpio FK-5-1-12 (NFPA 2001) | `/sistemas/fk-5-1-12/` | Simulador 3D (banco de 70 bar con reserva y selectoras: sala de servidores y sala UPS) + guía |
 | Agente limpio HFC-227ea (NFPA 2001) | `/sistemas/hfc-227ea/` | Simulador 3D (sala de servidores, 25 bar) + guía |
 | Gases inertes IG-541 / IG-55 (NFPA 2001) | `/sistemas/gases-inertes/` | Simulador 3D (banco de 300 bar con selectoras: sala de servidores y sala UPS, placa orificio por riesgo) + guía |
 | Dióxido de carbono CO₂ (NFPA 12) | `/sistemas/co2/` | Simulador 3D (banco central con válvulas selectoras: sala eléctrica y dos salas de generadores) + guía |
 | Agua nebulizada (NFPA 750) | `/sistemas/agua-nebulizada/` | Simulador 3D (turbina a gas con generador) + guía |
-| Detección y alarma, espuma, cocinas comerciales, extintores | — | Próximamente (en el catálogo) |
+| Detección y alarma (NFPA 72, 90A, 101) | `/sistemas/deteccion-alarma/` | Simulador 3D (edificio de datos: central direccionable, lazo SLC clase A, aspiración, detector de ducto, rociadores supervisados) + guía |
+| Espuma, cocinas comerciales, extintores | — | Próximamente (en el catálogo) |
 | Auspicia | `/auspicia/` | Niveles de auspicio y formulario de contacto |
 
 **Política de marcas (decisión del usuario, 2026-12-26):**

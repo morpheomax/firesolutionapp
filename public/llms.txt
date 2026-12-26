@@ -17,7 +17,7 @@
 - [Gases inertes IG-541 / IG-55](https://fireapp.innext.cl/sistemas/gases-inertes/) (Simulador 3D; NFPA 2001, NFPA 72): Gas comprimido a 200–300 bar que baja el oxígeno a ≈ 12,5 %: apaga el fuego pero permite respirar durante la evacuación. Sin residuos ni impacto climático.
 
 ### Detección y alarma
-- Detección y alarma (próximamente; NFPA 72): Detectores, pulsadores, notificación y paneles, y su integración con rociadores y agentes de extinción.
+- [Detección y alarma](https://fireapp.innext.cl/sistemas/deteccion-alarma/) (Simulador 3D; NFPA 72, NFPA 90A, NFPA 101, NFPA 13): Central, detectores de humo y temperatura, aspiración, pulsadores, sirenas con estrobo y módulos, integrados con rociadores, ventilación y agentes de extinción.
 
 ### Riesgos especiales
 - Espuma para inflamables (próximamente; NFPA 11): Proporcionadores, cámaras de espuma y monitores para líquidos inflamables.
@@ -146,20 +146,23 @@ Funciones: pantalla completa (tecla F), caminar en primera persona por el campus
 Línea de tiempo interactiva en la misma página:
 1. Levantamiento y sellado del recinto (NFPA 2001 · integridad del recinto)
 2. Montaje de cilindros de FK-5-1-12 (NFPA 2001 · almacenamiento del agente)
-3. Cañería, boquillas y presostato (NFPA 2001 · cálculo hidráulico listado)
-4. Reglas de la red: tees y bajadas (NFPA 2001 · manual de diseño listado del fabricante)
-5. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
-6. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
-7. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
-8. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
-9. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
-10. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
-11. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
-12. Detección en la zona 1: alarma (NFPA 72 · alarma)
-13. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
-14. Descarga de FK-5-1-12 en 10 s (NFPA 2001 · tiempo de descarga ≤ 10 s)
-15. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
-16. Ventilación y reposición (NFPA 2001 · reposición del sistema)
+3. Colector y válvulas selectoras (NFPA 2001 · selectoras y tramos cerrados)
+4. Cilindros piloto y líneas piloto (NFPA 2001 · actuación)
+5. Cañería de cada recinto y boquillas (NFPA 2001 · cálculo hidráulico listado)
+6. Reglas de la red: tees y bajadas (NFPA 2001 · manual de diseño listado del fabricante)
+7. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
+8. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
+9. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
+10. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
+11. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
+12. Prueba de selectoras y líneas piloto (NFPA 2001 · pruebas de aceptación)
+13. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
+14. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
+15. Detección en la zona 1: alarma (NFPA 72 · alarma)
+16. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
+17. Descarga de FK-5-1-12 en 10 s (NFPA 2001 · tiempo de descarga ≤ 10 s)
+18. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
+19. Ventilación y reposición (NFPA 2001 · reposición del sistema)
 
 ### Cómo funciona
 - Absorbe calor: al vaporizarse y mezclarse con el aire enfría la llama hasta que la combustión no se sostiene.
@@ -172,6 +175,7 @@ Línea de tiempo interactiva en la misma página:
 - Actuador eléctrico y manual: Solenoide comandado por el panel de liberación; el actuador manual permite la descarga local.
 - Manómetro y supervisor de presión: Muestra la presión del cilindro y avisa al panel si baja por una fuga.
 - Manguera de descarga y colector: Unen uno o varios cilindros con la red de cañerías; con varios cilindros se usan válvulas de retención.
+- Válvulas selectoras (banco central): En sistemas de alta presión (por ejemplo, 70 bar), un banco central protege varios recintos. Hay una selectora por recinto sobre el colector y un cilindro piloto que abre primero la selectora y luego solo los cilindros de ese recinto. Todos los cilindros del banco deben ser iguales en tamaño y carga. El colector cerrado lleva alivio de presión, y conviene una reserva conectada.
 - Cañería calculada: Diámetros definidos con el software listado del fabricante (flujo bifásico) para descargar en 10 s. Red balanceada sin crucetas, con las salidas de cada tee en el plano horizontal, tramo recto de al menos 10 diámetros entre un codo y la tee siguiente, y bajadas con codo a las boquillas.
 - Boquillas 180° / 360°: Distribuyen el agente de forma homogénea; su ubicación y altura máxima vienen del listado.
 - Panel de liberación (NFPA 72): Recibe la detección, gestiona alarmas, retardo y aborto, y energiza el actuador.
@@ -454,6 +458,90 @@ Línea de tiempo interactiva en la misma página:
 - IG-100 (nitrógeno): Nitrógeno puro: el más simple y económico de recargar.
 - IG-01 (argón): Argón puro, usado en algunos riesgos especiales.
 - Nota: Cada sistema listado define en su manual la presión de almacenamiento, el tipo de válvula, la placa orificio y los largos máximos: el cálculo final se hace con ese manual.
+
+## Detección y alarma — guía técnica (https://fireapp.innext.cl/sistemas/deteccion-alarma/)
+
+Un sistema de detección y alarma descubre el incendio en su etapa temprana, avisa a todos los ocupantes para que evacúen, informa a bomberos y ejecuta funciones de seguridad: detiene la ventilación, libera puertas y supervisa los sistemas de extinción. Es la base sobre la que se integran rociadores y agentes de extinción.
+
+- Norma: NFPA 72
+- Separación de humo: 9,1 m (cielo liso)
+- Baterías: 24 h reposo + 5 min alarma
+- Señales: Alarma · supervisión · falla
+
+### Simulador 3D (Edificio de datos con detección y alarma direccionable)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Diseño: planos, direcciones y cálculos (NFPA 72 · planos y documentación)
+2. Canalización y cableado (NFPA 72 cap. 12 · clases de circuito, NFPA 70 art. 760)
+3. Bases y detectores puntuales (NFPA 72 cap. 17 · ubicación y separación)
+4. Detección por aspiración en la sala de servidores (NFPA 72 · detección por aspiración, NFPA 75)
+5. Detector de ducto en la UMA (NFPA 90A, NFPA 72 · detectores de ducto)
+6. Pulsadores y notificación (NFPA 72 cap. 17 · pulsadores, NFPA 72 cap. 18 · notificación)
+7. Módulos de monitoreo, de control y aisladores (NFPA 72 cap. 21 · funciones de control, NFPA 72 cap. 23)
+8. Central, baterías, comunicador y repetidor (NFPA 72 cap. 10 · equipos y fuentes de energía)
+9. Energización y programación (NFPA 72 cap. 14 · pruebas de aceptación)
+10. Prueba de cada dispositivo (NFPA 72 cap. 14 · métodos de prueba)
+11. Tiempo de transporte de la aspiración (NFPA 72 · detección por aspiración)
+12. Prueba del lazo clase A (NFPA 72 cap. 12 · desempeño de los circuitos)
+13. Señales de supervisión: válvula y ducto (NFPA 72 · señales de supervisión, NFPA 90A)
+14. Alarma de flujo de rociadores (NFPA 72 · alarma de flujo, NFPA 25)
+15. Prueba de baterías: 24 h + 5 min (NFPA 72 cap. 10 · fuente secundaria, NFPA 72 cap. 14)
+16. Fuego incipiente en la bodega (NFPA 72 · detección de humo)
+17. Alarma: D006 HUMO BODEGA (NFPA 72 cap. 10 · señales de alarma, NFPA 72 cap. 21)
+18. Evacuación al punto de encuentro (NFPA 101 · medios de egreso, NFPA 72 cap. 18)
+19. Bomberos: repetidor, extinción y silencio (NFPA 72 · silenciamiento)
+20. Ventilación y restablecimiento (NFPA 72 · restablecimiento, NFPA 72 cap. 14)
+
+### Cómo funciona
+- Los dispositivos de iniciación (detectores, pulsadores y contactos de flujo) informan a la central. En un sistema direccionable, cada uno tiene una dirección propia y la central muestra exactamente dónde está el evento.
+- La central distingue tres tipos de señal. Alarma: hay un incendio. Supervisión: un sistema de protección está fuera de su estado normal, por ejemplo una válvula de rociadores cerrada. Falla: un problema del propio sistema, como un cable cortado o la batería baja.
+- En alarma activa la notificación (sirenas y estrobos), transmite a una central receptora y ejecuta las funciones de control según la matriz de causa y efecto.
+- Todo queda supervisado: un cable cortado o un equipo desconectado no pasa inadvertido, porque la central lo informa como falla.
+
+### Componentes
+- Central de detección y alarma: Equipo listado que supervisa los circuitos, procesa alarma, supervisión y falla, activa la notificación y comanda las funciones de control. Se ubica en un lugar con vigilancia permanente o accesible a bomberos.
+- Fuentes de energía: Circuito exclusivo con interruptor bloqueable rotulado «ALARMA DE INCENDIO», más baterías de respaldo para 24 h en reposo y 5 min en alarma (15 min con evacuación por voz).
+- Lazo de señalización (SLC): Une la central con los dispositivos direccionables. En clase A el retorno va por una ruta separada y el lazo sigue funcionando si se abre en un punto. En clase B termina en el último dispositivo.
+- Aisladores de cortocircuito: Separan el tramo dañado si hay un cortocircuito, para que una sola falla no deje sin servicio más de 50 dispositivos.
+- Detectores de humo: Fotoeléctricos en la mayoría de las áreas. Separación de referencia en cielo liso: 9,1 m, máximo 4,55 m hasta un muro, y al menos 0,9 m de las rejillas de inyección.
+- Detectores de temperatura: Termovelocimétricos o de temperatura fija (por ejemplo 57 °C). Para cocinas y áreas donde el humo de proceso daría falsas alarmas. Su separación se reduce en cielos altos.
+- Detección por aspiración: Cañería de muestreo con orificios calculados. El aire del orificio más lejano debe llegar al equipo en 120 s o menos.
+- Detector de ducto: En la inyección de equipos de ventilación de más de 944 L/s (2.000 cfm), según NFPA 90A. Detiene la unidad para no repartir el humo. No reemplaza la detección de área.
+- Pulsadores manuales: A no más de 1,5 m de cada salida, con la parte operable entre 1,07 y 1,22 m del piso, y a no más de 61 m de recorrido desde cualquier punto.
+- Sirenas y estrobos: Señal de evacuación con patrón temporal 3, a 15 dB sobre el ruido ambiente. Estrobos entre 2,03 y 2,44 m del piso, sincronizados cuando hay más de dos a la vista.
+- Módulos de monitoreo y de control: Los de monitoreo dan dirección a contactos de flujo, válvulas y paneles de liberación. Los de control (relés) detienen la ventilación, liberan puertas o llaman ascensores, a no más de 0,9 m del equipo controlado.
+- Comunicador y panel repetidor: El comunicador transmite a una central receptora por doble vía. El repetidor muestra la alarma a bomberos en el acceso principal.
+
+### Secuencia de activación
+1. [T0] Iniciación: Un detector supera su umbral, alguien activa un pulsador o fluye agua en los rociadores.
+2. [T0 + s] Alarma en la central: La central identifica la dirección y la descripción del punto, y registra el evento.
+3. [Inmediato] Notificación general: Sirenas y estrobos con patrón temporal 3 en todo el edificio, o en las zonas que defina el plan de evacuación.
+4. [Inmediato] Funciones de control: Detención de la ventilación, liberación de puertas, llamada de ascensores y cierre de compuertas, según la matriz de causa y efecto.
+5. [≤ 90 s] Transmisión: El comunicador envía la alarma a la central receptora, que avisa a bomberos.
+6. [Después] Silencio y restablecimiento: Bomberos silencia la notificación. La central se restablece solo cuando el detector ya no tiene humo, y el evento queda registrado.
+
+### Criterios de diseño
+- Separación de detectores de humo: 9,1 m de referencia en cielo liso; todo punto del cielo a 0,7 × S o menos de un detector; máximo S/2 hasta los muros. (NFPA 72 cap. 17)
+- Detectores de temperatura en cielos altos: La separación listada se multiplica por un factor que baja con la altura: 0,64 entre 5,5 y 6,1 m. (NFPA 72 cap. 17)
+- Pulsadores: A 1,5 m o menos de cada salida; parte operable entre 1,07 y 1,22 m; recorrido máximo de 61 m. (NFPA 72 cap. 17)
+- Audibilidad: 15 dB sobre el ruido ambiente promedio, o 5 dB sobre el máximo de 60 s de duración, medido a 1,5 m del piso. (NFPA 72 cap. 18)
+- Estrobos: En muro, entre 2,03 y 2,44 m; sincronizados cuando hay más de dos a la vista; candelas según el tamaño del recinto. (NFPA 72 cap. 18)
+- Baterías: 24 h en reposo + 5 min en alarma (15 min con evacuación por voz), calculadas con margen de seguridad. (NFPA 72 cap. 10)
+- Clase A: Retorno por una ruta separada de la ida, para que un corte o daño no afecte ambos conductores a la vez. (NFPA 72 cap. 12)
+- Inspección y pruebas: Prueba funcional anual de todos los dispositivos. Sensibilidad de los detectores de humo verificada dentro del primer año y luego cada dos años. (NFPA 72 cap. 14)
+
+### Seguridad
+- No desconectar ni deshabilitar zonas sin avisar a la central receptora y sin una vigilancia alternativa.
+- Si se hacen trabajos con polvo, cubrir los detectores y quitar las cubiertas al terminar: un detector cubierto no detecta.
+- Una alarma nunca se trata como falsa sin revisar el lugar.
+- Las fallas y supervisiones se atienden de inmediato: el sistema protege a las personas solo si está en servicio.
+
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- Direccionable con lazo clase A: La configuración más usada en edificios medianos y grandes, con aisladores entre zonas.
+- Convencional por zonas: Para instalaciones pequeñas con pocos dispositivos.
+- Aspiración de muy alta sensibilidad: Complemento en data centers, salas limpias y bodegas de gran altura.
+- Evacuación por voz: Mensajes hablados para edificios altos y de gran ocupación.
+- Nota: Todos los equipos de un sistema deben ser compatibles y listados entre sí. Detectores, módulos y central deben pertenecer al mismo sistema listado.
 
 ## Agua nebulizada — guía técnica (https://fireapp.innext.cl/sistemas/agua-nebulizada/)
 
