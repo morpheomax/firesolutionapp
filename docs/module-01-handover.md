@@ -220,6 +220,26 @@
   - It has buttons to minimize (header only) and to enlarge it.
   - The toolbar sits on a higher layer (z-20) than the map (z-10), so the map never covers Fullscreen, HQ or Plano again.
 
+## Revision 11 (2026-12-26) — selector valves on high-pressure systems, faithful piping
+
+- **New shared module** `src/three/hazards/highPressureBank.js`, used by CO₂ and IG-541. It builds a central bank:
+  - Main and reserve rows. Each cylinder hose has a check valve, and each row has its own check valve.
+  - A selector manifold with a relief device.
+  - One selector valve per hazard (brass ball, red pneumatic actuator, lever, position switch and open/closed flag).
+  - One N₂ pilot cylinder per hazard, with solenoid and manual actuator, and copper pilot lines to its selector and to the cylinders that hazard needs.
+- **CO₂** (`scenarios/co2.js`, `simulators/co2.js`): one bank protects three hazards:
+  - R1 electrical room: 7 cylinders.
+  - R2 and R3 generator rooms: 5 cylinders each.
+  - Each selector outlet carries a supervised lockout valve, a pneumatic time delay and a pressure switch.
+  - New install steps (manifold, selectors, pilots) and a selector commissioning test.
+- **IG-541** (`scenarios/serverRoom.js`, `cleanAgent.js`): one bank protects two hazards:
+  - R1 server room: 8 cylinders.
+  - R2 UPS room: 5 cylinders.
+  - Each hazard has an orifice plate between flanges and a pressure switch. The UPS room signage sits on its full-height north wall.
+- **Piping faithful to fluid mechanics.** Every network is balanced and center-fed, with horizontal-plane split tees and at least 10 pipe diameters of straight run after an elbow before a tee. Pipe sizes step down main → branch → drop: the CO₂ H networks and the UPS tee now reduce on the last leg.
+- **Guides** `co2.js` and `gases-inertes.js` now cover selectors, pilots, reserve, relief, the orifice plate per hazard and the piping layout rules.
+- FK-5-1-12 and HFC-227ea keep cylinders without selectors (the user's earlier decision).
+
 ## Revision 12 (Dec 2026) — traffic analytics
 
 - Google Analytics 4 (`G-SCP3PP9VKL`) is installed directly with gtag.js on every page through `src/layouts/BaseLayout.astro` (an `is:inline` script in `<head>`).

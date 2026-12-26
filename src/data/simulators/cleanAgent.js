@@ -60,10 +60,13 @@ export const cleanAgents = {
     pressure: 300,
     discharge: 60,
     nCyl: 8,
+    nUps: 5,
     ref: 'Banco de IG-541 a 300 bar con placa orificio',
     cylinders: 'outside',
-    camCylinders: [[-8.9, 2.6, 0.2], [-5.6, 1.1, -2.6]],
-    camManifold: [[-7.4, 3.2, -0.8], [-5.6, 2.6, -2.9]],
+    camCylinders: [[-8.6, 2.6, 1.6], [-5.6, 1.2, -1.2]],
+    camManifold: [[-7.2, 2.9, -0.6], [-5.2, 2.4, -2.3]],
+    camPilots: [[-6.9, 1.6, -0.9], [-5.1, 1.0, -2.3]],
+    camUps: [[-1.5, 5.2, -2.6], [-5.2, 2.0, -7.3]],
     note: 'Concentración de diseño de ejemplo para riesgo clase C (sala de servidores), con O₂ residual ≈ 12,5 %.',
   },
 };
@@ -130,7 +133,7 @@ export function cleanAgentSim(slug) {
       function: { es: IG ? `Almacenan el ${a.agent} como gas comprimido a ${P} bar y lo liberan al recibir la señal del panel: el actuador abre el cilindro piloto y la presión abre los demás.` : `Almacenan el ${a.agent} líquido presurizado con nitrógeno a ${P} bar y lo liberan al recibir la señal del panel.` },
       description: {
         es: IG
-          ? `Banco de ${a.nCyl} cilindros de 80 L en dos filas, anclados a un bastidor en el pasillo técnico, fuera de la sala. Un gas inerte necesita mucho más volumen de agente que un halocarbonado, por eso el banco es grande. Cada cilindro tiene manómetro, válvula y manguera con retención hacia el colector.`
+          ? `Banco central de ${a.nCyl} cilindros de 80 L en dos filas, anclados en el pasillo técnico, fuera de los recintos. Protege dos recintos con válvulas selectoras y se dimensiona para el mayor (esta sala, ${a.nCyl} cilindros); la sala UPS usa ${a.nUps}. Cada cilindro tiene manómetro, válvula con actuador neumático y manguera con retención hacia el colector.`
           : out
           ? 'Dos cilindros de alta presión anclados a un bastidor en el pasillo técnico, fuera de la sala: se inspeccionan sin entrar al recinto protegido. Con 70 bar el agente puede recorrer tramos más largos y los cilindros pueden quedar lejos del riesgo. Llevan manómetro, actuador eléctrico, actuador manual, manguera de descarga y válvula de retención hacia el colector.'
           : 'Dos cilindros anclados a un bastidor dentro de la sala, junto al riesgo, con manómetro, actuador eléctrico (solenoide), actuador manual, manguera de descarga y válvula de retención hacia el colector.',
@@ -210,12 +213,40 @@ export function cleanAgentSim(slug) {
     },
     ...(IG
       ? {
+          manifold: {
+            shortLabel: 'Colector',
+            name: { es: 'Colector, retenciones y alivio de presión' },
+            nfpa: ['NFPA 2001'],
+            function: { es: 'Reúne la descarga de los cilindros y la lleva a las selectoras; las retenciones impiden que un cilindro descargue en otro.' },
+            description: { es: 'El colector de selectoras queda cerrado mientras las selectoras no abren, por eso lleva un dispositivo de alivio de presión (disco de ruptura) en su extremo.' },
+          },
+          selectorValves: {
+            shortLabel: 'Selectoras',
+            name: { es: 'Válvulas selectoras: R1 sala de servidores, R2 sala UPS' },
+            nfpa: ['NFPA 2001'],
+            function: { es: 'Dirigen el gas solo al recinto con incendio. Normalmente cerradas; abren antes que los cilindros.' },
+            description: { es: 'Válvula de paso total con actuador neumático (lo mueve el cilindro piloto), palanca manual con pasador y switch de posición supervisado. Cada una lleva la placa de su recinto.' },
+          },
+          pilotActuation: {
+            shortLabel: 'Pilotos',
+            name: { es: 'Cilindros piloto y líneas piloto' },
+            nfpa: ['NFPA 2001'],
+            function: { es: `Un piloto de nitrógeno por recinto. El panel energiza su solenoide: la presión abre la selectora del recinto y, por la línea piloto de cobre, los cilindros que necesita (${a.nCyl} para la sala de servidores, ${a.nUps} para la sala UPS).` },
+            description: { es: 'Cada piloto tiene actuador manual para disparo local. Las líneas piloto se prueban por hermeticidad en el comisionamiento.' },
+          },
+          upsRoom: {
+            shortLabel: 'Sala UPS',
+            name: { es: 'Sala UPS y baterías (recinto 2)' },
+            nfpa: ['NFPA 2001', 'NFPA 75'],
+            function: { es: 'El segundo recinto que protege el mismo banco a través de la selectora R2.' },
+            description: { es: `Red en «T» con dos boquillas, detectores de humo en dos zonas, sirena con estrobo y letrero. Es más pequeña: su piloto abre ${a.nUps} cilindros.` },
+          },
           orificePlate: {
             shortLabel: 'Orificio',
-            name: { es: 'Placa orificio reductora de presión' },
+            name: { es: 'Placas orificio reductoras (una por recinto)' },
             nfpa: ['NFPA 2001'],
-            function: { es: `Reduce la presión de ${P} bar del colector a unos 60 bar en la red y fija el caudal de descarga.` },
-            description: { es: 'Placa calibrada montada entre bridas, justo después del colector. Su diámetro sale del cálculo listado; una placa equivocada cambia el tiempo de descarga.' },
+            function: { es: `Reducen la presión de ${P} bar del colector a unos 60 bar en la red de cada recinto y fijan su caudal de descarga.` },
+            description: { es: 'Placa calibrada entre bridas en la salida de cada selectora, con lengüeta de identificación. Su diámetro sale del cálculo listado de cada recinto; una placa equivocada cambia el tiempo de descarga.' },
           },
         }
       : {}),
@@ -251,6 +282,38 @@ export function cleanAgentSim(slug) {
       nfpa: ['NFPA 2001 · almacenamiento del agente'],
       install: [{ id: 'agentCylinders', style: 'drop' }],
     },
+    ...(IG
+      ? [
+          {
+            id: 'i-selectors',
+            chapter: 'install',
+            duration: 9,
+            camera: a.camManifold,
+            focus: 'selectorValves',
+            also: ['manifold', 'orificePlate'],
+            title: { es: 'Colector, selectoras y placas orificio' },
+            text: { es: 'Cada cilindro se une al colector con manguera flexible y retención. El colector de selectoras lleva un alivio de presión en su extremo. Sobre él se monta una selectora por recinto (R1 sala de servidores, R2 sala UPS) y, en cada salida, la placa orificio calculada para ese recinto y el presostato.' },
+            nfpa: ['NFPA 2001 · selectoras y tramos cerrados'],
+            install: [
+              { id: 'manifold', style: 'build', to: 0.45 },
+              { id: 'selectorValves', style: 'drop', from: 0.35, to: 0.75 },
+              { id: 'orificePlate', style: 'drop', from: 0.65, to: 1 },
+            ],
+          },
+          {
+            id: 'i-pilots',
+            chapter: 'install',
+            duration: 7,
+            camera: a.camPilots,
+            focus: 'pilotActuation',
+            also: ['selectorValves'],
+            title: { es: 'Cilindros piloto y líneas piloto' },
+            text: { es: `Bajo las selectoras va un piloto de nitrógeno por recinto. Con tubo de cobre se une al actuador de su selectora y a los cilindros que ese recinto necesita: ${a.nCyl} para la sala de servidores y ${a.nUps} para la sala UPS. La selectora siempre abre antes que los cilindros.` },
+            nfpa: ['NFPA 2001 · actuación'],
+            install: [{ id: 'pilotActuation', style: 'build' }],
+          },
+        ]
+      : []),
     {
       id: 'i-pipe',
       chapter: 'install',
@@ -259,11 +322,11 @@ export function cleanAgentSim(slug) {
       focus: 'dischargePiping',
       also: ['nozzles', 'pressureSwitch'],
       title: { es: IG ? 'Colector, placa orificio, cañería y boquillas' : 'Cañería, boquillas y presostato' },
-      text: { es: IG ? 'Del colector sale la cañería con la placa orificio entre bridas, que baja la presión antes de entrar a la sala. La red se cuelga de la losa sobre el cielo falso y termina en boquillas en el cielo y en el piso técnico. El presostato va en el colector.' : `La cañería sigue exactamente el cálculo listado: diámetros, largos, codos y tees definen el tiempo de descarga. ${out ? 'Desde el colector del pasillo sube y entra a la sala por una pasada sellada, sobre el cielo falso. ' : ''}Se cuelga de la losa y termina en bajadas con codo a las boquillas del cielo y del piso técnico. El presostato va en el colector.` },
+      text: { es: IG ? 'Desde cada selectora sale la cañería de su recinto. La línea R1 sube y entra a la sala por una pasada sellada, se cuelga de la losa sobre el cielo falso y termina en boquillas en el cielo y en el piso técnico. La línea R2 corre por el pasillo hasta la sala UPS y reparte a dos boquillas.' : `La cañería sigue exactamente el cálculo listado: diámetros, largos, codos y tees definen el tiempo de descarga. ${out ? 'Desde el colector del pasillo sube y entra a la sala por una pasada sellada, sobre el cielo falso. ' : ''}Se cuelga de la losa y termina en bajadas con codo a las boquillas del cielo y del piso técnico. El presostato va en el colector.` },
       nfpa: ['NFPA 2001 · cálculo hidráulico listado'],
       install: [
-        ...(IG ? [{ id: 'orificePlate', style: 'drop', from: 0.1, to: 0.35 }] : []),
         { id: 'dischargePiping', style: 'build', to: 0.75 },
+        ...(IG ? [{ id: 'upsRoom', style: 'build', from: 0.6, to: 1 }] : []),
         { id: 'nozzles', style: 'drop', from: 0.55, to: 0.9 },
         { id: 'pressureSwitch', style: 'drop', from: 0.8, to: 1 },
       ],
@@ -362,6 +425,29 @@ export function cleanAgentSim(slug) {
         { at: 1, damper: 0 },
       ],
     },
+    ...(IG
+      ? [
+          {
+            id: 'c-selectors',
+            chapter: 'commissioning',
+            duration: 8,
+            camera: a.camManifold,
+            focus: 'selectorValves',
+            also: ['pilotActuation'],
+            title: { es: 'Prueba de selectoras y líneas piloto' },
+            text: { es: 'Con los actuadores retirados de los cilindros, se dispara cada recinto desde el panel: su piloto debe abrir solo su selectora (R1 y luego R2) y el switch de posición debe reportarlo. Se revisa la hermeticidad de las líneas piloto y se prueba la palanca manual.' },
+            nfpa: ['NFPA 2001 · pruebas de aceptación'],
+            sim: [
+              { at: 0, panel: 'test', sel1: 0, sel2: 0 },
+              { at: 0.12, sel1: 1 },
+              { at: 0.42, sel1: 0 },
+              { at: 0.55, sel2: 1 },
+              { at: 0.85, sel2: 0 },
+              { at: 1, panel: 'normal' },
+            ],
+          },
+        ]
+      : []),
     {
       id: 'c-service',
       chapter: 'commissioning',
@@ -372,8 +458,8 @@ export function cleanAgentSim(slug) {
       text: { es: `Se instalan los actuadores en las válvulas de los cilindros, se verifica la presión (${P} bar) y el peso del agente, y el panel queda en estado normal. Se entregan planos, manual y plan de inspección semestral.` },
       nfpa: ['NFPA 2001 · inspección y mantención'],
       sim: [
-        { at: 0, panel: 'normal', cylP: 0 },
-        { at: 0.6, cylP: P },
+        { at: 0, panel: 'normal', cylP: 0, ...(IG ? { fullP: 0 } : {}) },
+        { at: 0.6, cylP: P, ...(IG ? { fullP: P } : {}) },
       ],
     },
     // ── C · Incendio ──
@@ -433,11 +519,12 @@ export function cleanAgentSim(slug) {
       focus: 'nozzles',
       also: ['agentCylinders', 'reliefVent'],
       title: { es: `Descarga de ${a.agent} en ${T} s` },
-      text: { es: IG ? `El panel energiza el actuador del cilindro piloto y la presión abre los demás. El gas pasa por la placa orificio y sale por las boquillas: en ${T} s llega a ${fmt1(D)} % de ${a.agent} y el oxígeno baja de 20,9 % a ${fmt1(a.o2)} %, bajo el mínimo que necesita la llama pero respirable para evacuar. El venteo de sobrepresión abre, el presostato enciende el letrero y el fuego se apaga.` : `El panel energiza el actuador y los cilindros descargan. El agente se vaporiza en las boquillas y en 10 s alcanza la concentración de diseño (${D.toFixed(1).replace('.', ',')} % en este ejemplo). El venteo alivia la presión, el presostato enciende el letrero y el fuego se apaga.` },
+      text: { es: IG ? `El panel energiza el piloto R1: abre primero la selectora de la sala de servidores y luego los ${a.nCyl} cilindros (la selectora R2 sigue cerrada). El gas pasa por la placa orificio y sale por las boquillas: en ${T} s llega a ${fmt1(D)} % de ${a.agent} y el oxígeno baja de 20,9 % a ${fmt1(a.o2)} %, bajo el mínimo que necesita la llama pero respirable para evacuar. El venteo de sobrepresión abre, el presostato enciende el letrero y el fuego se apaga.` : `El panel energiza el actuador y los cilindros descargan. El agente se vaporiza en las boquillas y en 10 s alcanza la concentración de diseño (${D.toFixed(1).replace('.', ',')} % en este ejemplo). El venteo alivia la presión, el presostato enciende el letrero y el fuego se apaga.` },
       nfpa: [IG ? `NFPA 2001 · 95 % de la concentración en ${T} s` : 'NFPA 2001 · tiempo de descarga ≤ 10 s'],
       sim: IG
         ? [
-            { at: 0, panel: 'discharge', discharge: 0, conc: 0, o2: 20.9, cylP: P, sign: 0, vent: 0 },
+            { at: 0, panel: 'discharge', discharge: 0, conc: 0, o2: 20.9, cylP: P, sign: 0, vent: 0, sel1: 0 },
+            { at: 0.05, sel1: 1 },
             { at: 0.1, sign: 1, vent: 1 },
             { at: 0.45, fire: 0.1, conc: D * 0.6, o2: 15.5 },
             { at: 0.85, discharge: 1, conc: D, o2: a.o2, cylP: 15, vent: 1, fire: 0, smoke: 0.5 },
@@ -478,7 +565,7 @@ export function cleanAgentSim(slug) {
         { at: 0, damper: 1, hvac: 0 },
         { at: 0.2, damper: 0, hvac: 1 },
         { at: 0.75, conc: 0, discharge: 0, smoke: 0, sign: 0, ...(IG ? { o2: 20.9 } : {}) },
-        { at: 1, panel: 'normal', det1: 0, det2: 0, strobe: 0, cylP: IG ? 15 : 3 },
+        { at: 1, panel: 'normal', det1: 0, det2: 0, strobe: 0, cylP: IG ? 15 : 3, ...(IG ? { sel1: 0 } : {}) },
       ],
     },
   ];
@@ -488,11 +575,11 @@ export function cleanAgentSim(slug) {
     agent: a,
     title: `Sala de servidores protegida con ${a.agent}`,
     components,
-    order: ['agentCylinders', 'pressureSwitch', ...(IG ? ['orificePlate'] : []), 'dischargePiping', 'nozzles', 'detectors', 'releasingPanel', 'manualStations', 'hornStrobes', 'warningSigns', 'roomDoor', 'hvacDamper', 'reliefVent', 'roomSeals', 'enclosure', 'serverRacks', 'cracUnits'],
+    order: ['agentCylinders', ...(IG ? ['manifold', 'selectorValves', 'pilotActuation', 'orificePlate'] : []), 'pressureSwitch', 'dischargePiping', ...(IG ? ['upsRoom'] : []), 'nozzles', 'detectors', 'releasingPanel', 'manualStations', 'hornStrobes', 'warningSigns', 'roomDoor', 'hvacDamper', 'reliefVent', 'roomSeals', 'enclosure', 'serverRacks', 'cracUnits'],
     defaultSelected: 'agentCylinders',
     chapterDefs,
     steps,
-    initial: { o2: 20.9, panel: 'off', countdown: 0, fire: 0, smoke: 0, det1: 0, det2: 0, strobe: 0, hvac: 1, damper: 0, door: 0, discharge: 0, conc: 0, cylP: 0, sign: 0, person: 0, personVisible: 0, doorfan: 0, vent: 0 },
+    initial: { o2: 20.9, sel1: 0, sel2: 0, fullP: 0, nUsed: a.nCyl ?? 2, panel: 'off', countdown: 0, fire: 0, smoke: 0, det1: 0, det2: 0, strobe: 0, hvac: 1, damper: 0, door: 0, discharge: 0, conc: 0, cylP: 0, sign: 0, person: 0, personVisible: 0, doorfan: 0, vent: 0 },
     tours: [
       {
         id: 'system',
@@ -503,7 +590,14 @@ export function cleanAgentSim(slug) {
           k(CAM.overview[0], CAM.overview[1], 'Sala de servidores protegida', 'Recinto de 10 × 7 m con piso técnico: el agente debe llenar ambos volúmenes.', 'enclosure', 2.8),
           k(camCyl[0], camCyl[1], `Cilindros de ${a.agent}`, IG ? `Banco de ${a.nCyl} cilindros a ${P} bar, fuera de la sala.` : out ? `Alta presión (${P} bar), en el pasillo técnico, fuera de la sala.` : `Líquido presurizado con nitrógeno a ${P} bar, junto al riesgo.`, 'agentCylinders', 2.8),
           k(a.camManifold[0], a.camManifold[1], 'Colector y presostato', 'Confirma la descarga y enciende el letrero.', 'pressureSwitch'),
-          ...(IG ? [k(a.camManifold[0], a.camManifold[1], 'Placa orificio', `Baja de ${P} bar a ≈ 60 bar antes de la red.`, 'orificePlate')] : []),
+          ...(IG
+            ? [
+                k(a.camManifold[0], a.camManifold[1], 'Válvulas selectoras', 'R1 sala de servidores, R2 sala UPS; alivio en el colector.', 'selectorValves', 2.8),
+                k(a.camPilots[0], a.camPilots[1], 'Cilindros piloto', 'Cada piloto abre su selectora y los cilindros de su recinto.', 'pilotActuation'),
+                k(a.camManifold[0], a.camManifold[1], 'Placas orificio', `Bajan de ${P} bar a ≈ 60 bar en cada línea.`, 'orificePlate'),
+                k(a.camUps[0], a.camUps[1], 'Sala UPS (recinto 2)', `Mismo banco, ${a.nUps} cilindros.`, 'upsRoom', 2.6),
+              ]
+            : []),
           k(CAM.ceiling[0], CAM.ceiling[1], 'Red de cañería calculada', `Red balanceada sobre el cielo falso: descarga en ${T} s.`, 'dischargePiping', 2.6),
           ...(IG ? [] : [k(CAM.tees[0], CAM.tees[1], 'Tees de paso en el plano horizontal', 'Sin crucetas ni salidas verticales: el agente viaja líquido.', 'dischargePiping', 2.8)]),
           k(CAM.underfloor[0], CAM.underfloor[1], 'Bajada al piso técnico', 'Tee lateral horizontal y bajada a la boquilla del pleno.', 'nozzles'),
@@ -531,6 +625,7 @@ export function cleanAgentSim(slug) {
       { id: 'overview', label: 'Sala', camera: CAM.overview },
       { id: 'site', label: 'Edificio', camera: CAM.site },
       { id: 'cylinders', label: 'Cilindros', camera: camCyl },
+      ...(IG ? [{ id: 'selectors', label: 'Selectoras', camera: a.camManifold }, { id: 'ups', label: 'Sala UPS', camera: a.camUps }] : []),
       { id: 'piping', label: 'Cañería', camera: CAM.tees },
       { id: 'door', label: 'Panel y acceso', camera: CAM.door },
       { id: 'racks', label: 'Racks', camera: CAM.racks },

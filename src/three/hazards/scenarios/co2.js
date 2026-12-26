@@ -29,16 +29,21 @@ import {
   teeFitting,
 } from '../kit.js';
 import { buildCampus } from '../campus.js';
+import { buildHighPressureBank } from '../highPressureBank.js';
 import { campusColliders, roomColliders } from '../campusLayout.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Sala eléctrica 9 × 6 × 4,2 m (normalmente desocupada) en el extremo oeste
-// del edificio de energía: línea de 7 tableros sobre una canaleta de cables,
-// bandejas portacables en altura con pasadas selladas. Puerta en el muro oeste
-// (z ≈ 1,6); afuera, bajo un alero: banco de cilindros de CO₂, colector con
-// válvula de bloqueo, retardo y odorizador, panel y pulsador. Persianas de
-// ventilación en el muro norte. Red de cañería en «H» con tees en el plano
-// horizontal y bajadas a boquillas tipo corneta (sin crucetas).
+// Edificio de energía protegido con un banco central de CO₂ alta presión y
+// válvulas selectoras (NFPA 12): un mismo banco protege tres recintos.
+//   R1 · sala eléctrica 9 × 6 × 4,2 m (extremo oeste): 7 tableros sobre una
+//        canaleta de cables; fuego profundo, 50 %. Usa el banco completo.
+//   R2 / R3 · salas de generadores diésel (al este): fuego superficial; usan
+//        5 cilindros cada una.
+// Afuera, bajo el alero del muro oeste: banco principal (7 × 45 kg) + reserva
+// conectada (7 × 45 kg), mangueras con retención, colectores, colector de
+// selectoras con alivio de presión y odorizador, una selectora por recinto con
+// su cilindro piloto, y en cada salida: bloqueo supervisado, retardo neumático
+// y presostato. Redes en «H» con tees en el plano horizontal (sin crucetas).
 // ─────────────────────────────────────────────────────────────────────────────
 
 const W = 9;
@@ -51,6 +56,57 @@ const ZC = 0.05; // eje de la red
 const NX = 2.2;
 const NZS = [-1.5, 1.6];
 const XO = -W / 2 - 0.15; // cara exterior del muro oeste
+const GEN_PIPE_Y = 3.95; // red de las salas de generadores
+const GEN_ROOF = 4.3;
+// Cilindros del banco (z) y recintos servidos por las selectoras.
+const BANK_Z = [0.6, 0.28, -0.04, -0.36, -0.68, -1.0, -1.32];
+const HAZARDS = [
+  { id: 'elec', tag: 'R1 SALA ELÉCTRICA', z: -1.8, nCyl: 7 },
+  { id: 'gen1', tag: 'R2 GENERADOR 1', z: -2.2, nCyl: 5, cx: 9.3 },
+  { id: 'gen2', tag: 'R3 GENERADOR 2', z: -2.6, nCyl: 5, cx: 18.6 },
+];
+
+/** Red en «H» sin crucetas: tee de paso central → dos tees de paso → cuatro bajadas con codo. */
+// Red balanceada en «H»: tee de paso central (salidas en el plano horizontal),
+// ramales iguales a dos tees secundarias y bajadas a las boquillas. El diámetro
+// se reduce después de cada división: principal pr → ramal br → bajada tr.
+function hNetwork(pipes, M, { cx, zc, y, noz, nx, nzs, pr, br, tr = br * 0.78 }) {
+  pipes.add(teeFitting([cx, y, zc], [[-1, 0, 0], [0, 0, -1], [0, 0, 1]], pr, M.redPipe));
+  const out = [];
+  nzs.forEach((zn) => {
+    const sz = Math.sign(zn - zc);
+    pipeRun(pipes, [[cx, y, zc + sz * pr * 2.3], [cx, y, zn]], br, M.redPipe);
+    pipes.add(teeFitting([cx, y, zn], [[0, 0, -sz], [-1, 0, 0], [1, 0, 0]], br, M.redPipe));
+    [-1, 1].forEach((sx) => {
+      pipeRun(pipes, [[cx + sx * br * 2.3, y, zn], [cx + sx * nx, y, zn], [cx + sx * nx, noz, zn]], tr, M.redPipe);
+      out.push([cx + sx * nx, noz, zn]);
+    });
+  });
+  return out;
+}
+
+/** Válvula de bloqueo (bola) en una cañería vertical, con palanca, candado y switch de posición. */
+function lockoutValve(M, K, r) {
+  const group = new THREE.Group();
+  group.add(mesh(new THREE.SphereGeometry(r * 2.1, 18, 12), M.brass, 0, 0, 0));
+  group.add(cylY(r * 1.5, r * 5.5, M.brass, 0, 0, 0, 14));
+  const handle = new THREE.Group();
+  handle.position.set(-r * 2.4, 0, 0);
+  handle.add(box(0.03, 0.3, 0.035, M.red, -0.02, 0.12, 0));
+  handle.add(cylX(0.016, 0.05, M.steel, 0, 0, 0, 8));
+  group.add(handle);
+  const padlock = new THREE.Group();
+  padlock.add(box(0.05, 0.06, 0.025, K.caution, 0, 0, 0));
+  padlock.add(mesh(new THREE.TorusGeometry(0.018, 0.005, 6, 12, Math.PI), M.chrome, 0, 0.03, 0));
+  padlock.position.set(-r * 2.4 - 0.05, -0.06, 0.04);
+  group.add(padlock);
+  group.add(box(0.08, 0.07, 0.05, M.darkGray, 0, -r * 3.3, r * 2.2)); // switch de posición
+  const tag = sign(['BLOQUEO'], { w: 0.16, h: 0.05, bg: '#fef08a', fg: '#111827' });
+  tag.position.set(-r * 2.2, r * 3.6, 0);
+  tag.rotation.y = -Math.PI / 2;
+  group.add(tag);
+  return { group, handle, padlock };
+}
 
 export function buildCo2(ctx) {
   const { M, env, sim, part } = ctx;
@@ -88,8 +144,8 @@ export function buildCo2(ctx) {
 
   // exterior: losa y alero sobre los cilindros
   env.add(box(4.2, 0.1, D + 2, M.concrete, XO - 2.1, -0.05, 0));
-  env.add(box(1.4, 0.06, 3.6, M.roof, XO - 0.7, 3.25, -1.1));
-  [-2.8, 0.6].forEach((z) => env.add(box(0.06, 3.25, 0.06, M.structure, XO - 1.35, 1.625, z)));
+  env.add(box(1.4, 0.06, 4.1, M.roof, XO - 0.7, 3.25, -1.0));
+  [-2.9, 0.85].forEach((z) => env.add(box(0.06, 3.25, 0.06, M.structure, XO - 1.35, 1.625, z)));
 
   // ── Riesgo: tableros, canaleta y bandejas de cables ─────────────────────────
   const sw = part('switchgear');
@@ -145,63 +201,62 @@ export function buildCo2(ctx) {
     return d;
   });
 
-  // ── Cilindros de CO₂ (afuera, contra el muro oeste) ─────────────────────────
-  const cyl = part('co2Cylinders');
-  const bank = new THREE.Group();
-  const cylinders = [];
-  for (let i = 0; i < 4; i++) {
-    const c = agentCylinder({ r: 0.19, h: 1.45, mat: K.cylRed, label: ['CO₂', '45 kg'], M, K });
-    c.position.set(-0.825 + i * 0.55, 0, 0);
-    bank.add(c);
-    cylinders.push(c);
-  }
-  bank.add(cylinderRack(4, 0.55, 1.45, M));
-  bank.position.set(XO - 0.34, 0, -1.5);
-  bank.rotation.y = -Math.PI / 2;
-  cyl.add(bank);
-  // mangueras al colector
-  for (let i = 0; i < 4; i++) {
-    const z = -1.5 - 0.825 + i * 0.55;
-    const hose = new THREE.Mesh(
-      new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(XO - 0.34, 1.62, z + 0.06), new THREE.Vector3(XO - 0.34, 1.86, z + 0.16), new THREE.Vector3(XO - 0.3, 2.0, z + 0.12)]), 10, 0.018, 8),
-      M.black,
-    );
-    cyl.add(hose);
-  }
-
-  // ── Piloto ───────────────────────────────────────────────────────────────────
-  const pil = part('pilotActuation');
-  const pilot = agentCylinder({ r: 0.09, h: 0.62, mat: K.cylGray, label: ['N₂ PILOTO'], M, K, gauge: false });
-  pilot.position.set(XO - 0.3, 0.75, 0.2);
-  pil.add(pilot);
-  pil.add(box(0.3, 0.05, 0.25, M.structure, XO - 0.3, 0.73, 0.2));
-  pil.add(box(0.1, 0.1, 0.1, M.black, XO - 0.3, 1.47, 0.2));
-  pil.add(
-    new THREE.Mesh(
-      new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(XO - 0.3, 1.5, 0.2), new THREE.Vector3(XO - 0.45, 1.75, -0.4), new THREE.Vector3(XO - 0.45, 1.75, -2.4)]), 24, 0.008, 6),
-      M.copper,
-    ),
-  );
-
-  // ── Colector y cañería: red en «H» sin crucetas ─────────────────────────────
-  const pipes = part('dischargePiping');
-  const xm = XO - 0.3;
-  const pr = 0.04;
-  const br = 0.028;
-  pipeRun(pipes, [[xm, 2.0, -2.5], [xm, 2.0, ZC], [xm, PIPE_Y, ZC], [0, PIPE_Y, ZC]], pr, M.redPipe);
-  // tee de paso central: salidas norte y sur en el plano horizontal
-  pipes.add(teeFitting([0, PIPE_Y, ZC], [[-1, 0, 0], [0, 0, -1], [0, 0, 1]], pr, M.redPipe));
-  const nozzlePos = [];
-  NZS.forEach((zn) => {
-    const sz = Math.sign(zn - ZC);
-    pipeRun(pipes, [[0, PIPE_Y, ZC + sz * pr * 2.3], [0, PIPE_Y, zn]], br, M.redPipe);
-    pipes.add(teeFitting([0, PIPE_Y, zn], [[0, 0, -sz], [-1, 0, 0], [1, 0, 0]], br, M.redPipe));
-    [-1, 1].forEach((sx) => {
-      pipeRun(pipes, [[sx * br * 2.3, PIPE_Y, zn], [sx * NX, PIPE_Y, zn], [sx * NX, NOZ_Y, zn]], br, M.redPipe);
-      nozzlePos.push([sx * NX, NOZ_Y, zn]);
-    });
+  // ── Banco central de CO₂ con válvulas selectoras ─────────────────────────────
+  // Un banco protege tres recintos del edificio de energía: la sala eléctrica
+  // (7 cilindros, el recinto mayor) y las dos salas de generadores (5 cada una).
+  // Banco principal + reserva conectada (misma cantidad), bajo el alero oeste.
+  const bank = buildHighPressureBank(ctx, {
+    K,
+    wallX: XO,
+    rows: [{ x: XO - 0.3 }, { x: XO - 0.68, reserve: true }],
+    zs: BANK_Z,
+    cyl: { r: 0.135, h: 1.5, label: ['CO₂', '45 kg'], gaugeMax: 100 },
+    headerY: 1.98,
+    pr: 0.04,
+    selectors: HAZARDS.map((h) => ({ z: h.z, label: h.tag, nCyl: h.nCyl })),
+    parts: { cylinders: 'co2Cylinders', manifold: 'manifold', selectors: 'selectorValves', pilots: 'pilotActuation' },
+    faceWall: -Math.PI / 2,
   });
+  const SX = bank.selectorX;
+  const pipes = part('dischargePiping');
+  const lk = part('lockoutValve');
+  const td = part('timeDelay');
+  const prs = part('pressureSwitches');
+  const pr = 0.035;
+  const br = 0.028;
+
+  // Por recinto, sobre la salida de su selectora: válvula de bloqueo
+  // supervisada, retardo neumático y presostato de descarga.
+  const locks = [];
+  HAZARDS.forEach((h, i) => {
+    const [x, y0, z] = bank.outlets[i];
+    const L = lockoutValve(M, K, pr);
+    L.group.position.set(x, y0 + 0.22, z);
+    lk.add(L.group);
+    locks.push(L);
+    td.add(cylY(pr * 1.9, 0.2, M.steel, x, y0 + 0.52, z, 16)); // retardo neumático en línea
+    td.add(cylY(pr * 0.5, 0.05, M.brass, x - 0.06, y0 + 0.58, z, 8));
+    prs.add(box(0.07, 0.1, 0.06, M.darkGray, x - 0.075, y0 + 0.75, z));
+    prs.add(box(0.05, 0.035, 0.012, K.yellowBox, x - 0.075, y0 + 0.77, z + 0.032));
+    pipeRun(pipes, [[x, y0, z], [x, y0 + 0.62, z]], pr, M.redPipe); // tramo de salida bajo las válvulas
+  });
+  const outs = bank.outlets;
+  // recinto 1 · sala eléctrica: baja por el muro bajo el alero, entra y sube a la red en «H»
+  pipeRun(pipes, [[SX, outs[0][1] + 0.62, outs[0][2]], [SX, 3.1, outs[0][2]], [SX, 3.1, ZC], [-W / 2 + 0.35, 3.1, ZC], [-W / 2 + 0.35, PIPE_Y, ZC], [0, PIPE_Y, ZC]], pr, M.redPipe);
+  const nozzlePos = hNetwork(pipes, M, { cx: 0, zc: ZC, y: PIPE_Y, noz: NOZ_Y, nx: NX, nzs: NZS, pr, br });
   [[-3.4, ZC, true], [-1.4, ZC, true], [0, -0.8, false], [0, 0.9, false], [-1.1, -1.5, true], [1.1, -1.5, true], [-1.1, 1.6, true], [1.1, 1.6, true]].forEach(([x, z, ax]) => pipes.add(pipeHanger(x, PIPE_Y, z, H, pr, M, ax)));
+  // recintos 2 y 3 · salas de generadores: cruzan la sala eléctrica en altura junto al muro norte
+  const genNozzles = [];
+  HAZARDS.slice(1).forEach((h, k) => {
+    const i = k + 1;
+    const [x, y0, z] = outs[i];
+    const ly = 3.5 + k * 0.16;
+    const fx = h.cx - 3.2;
+    pipeRun(pipes, [[x, y0 + 0.62, z], [x, ly, z], [fx, ly, z], [fx, ly, 0], [fx, GEN_PIPE_Y, 0], [h.cx, GEN_PIPE_Y, 0]], pr, M.redPipe);
+    genNozzles.push(hNetwork(pipes, M, { cx: h.cx, zc: 0, y: GEN_PIPE_Y, noz: GEN_PIPE_Y - 0.2, nx: 2.3, nzs: [-1.6, 1.6], pr, br }));
+    [-3.0, 0, 3.0, 6.0, h.cx - 4.5].forEach((hx) => hx < fx && pipes.add(pipeHanger(hx, ly, z, H, pr, M, true)));
+    [-0.9, 0.9].forEach((hz) => pipes.add(pipeHanger(h.cx, GEN_PIPE_Y, hz, GEN_ROOF, pr, M, false)));
+  });
 
   const nz = part('nozzles');
   nozzlePos.forEach(([x, y, z]) => {
@@ -209,32 +264,31 @@ export function buildCo2(ctx) {
     n.position.set(x, y, z);
     nz.add(n);
   });
+  // salas de generadores: boquillas, detectores de calor, sirena neumática y letrero
+  const gen = part('genRooms');
+  const genDets = [];
+  const genSirens = [];
+  HAZARDS.slice(1).forEach((h, k) => {
+    genNozzles[k].forEach(([x, y, z]) => {
+      const n = hornNozzle(M, 0.16);
+      n.position.set(x, y, z);
+      gen.add(n);
+    });
+    [[-2.0, -0.5], [2.4, 1.2]].forEach(([dx, dz], j) => {
+      const d = detector('heat', M, K, j === 0 ? 0x22c55e : 0x2563eb);
+      d.position.set(h.cx + dx, GEN_ROOF - 0.03, dz);
+      gen.add(d);
+      genDets.push(d);
+    });
+    const sr = cylX(0.07, 0.12, M.red, h.cx - 3.6, 2.7, -3.0, 16);
+    gen.add(sr);
+    genSirens.push(sr);
+    const ws = sign(['PELIGRO', 'PROTEGIDO CON CO₂', 'AL SONAR LA ALARMA SALGA'], { w: 0.62, h: 0.4, bg: '#fef2f2', fg: '#b91c1c' });
+    ws.position.set(h.cx - 1.4, 1.7, -3.06);
+    gen.add(ws);
+  });
 
-  // ── Válvula de bloqueo ───────────────────────────────────────────────────────
-  const lk = part('lockoutValve');
-  lk.add(mesh(new THREE.SphereGeometry(0.085, 18, 12), M.brass, xm, 2.0, -0.4));
-  lk.add(cylZ(0.06, 0.26, M.brass, xm, 2.0, -0.4, 14));
-  const handle = new THREE.Group();
-  handle.position.set(xm, 2.1, -0.4);
-  handle.add(box(0.04, 0.03, 0.34, M.red, 0, 0.02, 0.13));
-  handle.add(cylY(0.018, 0.04, M.steel, 0, 0, 0, 8));
-  lk.add(handle);
-  const padlock = new THREE.Group();
-  padlock.add(box(0.06, 0.07, 0.03, K.caution, 0, 0, 0));
-  const shackle = mesh(new THREE.TorusGeometry(0.022, 0.006, 6, 12, Math.PI), M.chrome, 0, 0.035, 0);
-  padlock.add(shackle);
-  padlock.position.set(xm - 0.12, 1.98, -0.32);
-  lk.add(padlock);
-  lk.add(box(0.1, 0.08, 0.06, M.darkGray, xm + 0.02, 1.86, -0.4)); // switch de posición
-  const lkSign = sign(['BLOQUEO CO₂'], { w: 0.28, h: 0.08, bg: '#fef08a', fg: '#111827' });
-  outside(lkSign, -0.4, 1.7);
-  lkSign.position.x = XO - 0.005;
-  lk.add(lkSign);
-
-  // ── Retardo, sirena neumática, odorizador ────────────────────────────────────
-  const td = part('timeDelay');
-  td.add(cylY(0.07, 0.32, M.steel, xm, 1.78, -0.05, 16));
-  td.add(cylY(0.02, 0.08, M.brass, xm, 1.95, -0.05, 8));
+  // ── Sirena neumática de la sala eléctrica ─────────────────────────────────────
   const siren = new THREE.Group();
   siren.add(cylX(0.07, 0.12, M.red, 0, 0, 0, 16));
   const bell = mesh(new THREE.CylinderGeometry(0.06, 0.12, 0.12, 18, 1, true), M.red, 0.12, 0, 0);
@@ -251,9 +305,10 @@ export function buildCo2(ctx) {
     return r;
   });
 
+  // ── Odorizador en el colector de selectoras ─────────────────────────────────
   const od = part('odorizer');
-  od.add(cylY(0.045, 0.16, M.stainless, xm - 0.1, 2.9, ZC, 12));
-  od.add(cylX(0.015, 0.1, M.brass, xm - 0.05, 2.9, ZC, 8));
+  od.add(cylY(0.045, 0.16, M.stainless, SX - 0.1, 2.12, BANK_Z[BANK_Z.length - 1] - 0.18, 12));
+  od.add(cylX(0.015, 0.1, M.brass, SX - 0.05, 2.0, BANK_Z[BANK_Z.length - 1] - 0.18, 8));
 
   // ── Detección ────────────────────────────────────────────────────────────────
   const det = part('detectors');
@@ -299,7 +354,7 @@ export function buildCo2(ctx) {
   warnIn.position.x += 0.01;
   nt.add(warnIn);
   const warnCyl = sign(['CILINDROS DE CO₂', 'NO MANIPULAR'], { w: 0.6, h: 0.2, bg: '#fefce8', fg: '#a16207' });
-  outside(warnCyl, -1.5, 2.6);
+  outside(warnCyl, -0.4, 2.75);
   warnCyl.position.x = XO - 0.01;
   nt.add(warnCyl);
   const strobeLight = new THREE.PointLight(0xffffff, 0, 9, 1.5);
@@ -335,7 +390,7 @@ export function buildCo2(ctx) {
   const design = sim.agent.design;
 
   return {
-    colliders: [...campusColliders('elecRoom'), ...roomColliders(W, D, DOOR_Z), [-2.85, 2.85, -1.85, -0.85], [-5.6, -4.65, -2.6, 0.4]],
+    colliders: [...campusColliders('elecRoom'), ...roomColliders(W, D, DOOR_Z), [-2.85, 2.85, -1.85, -0.85], [-5.6, -4.65, -3.05, 0.85]],
     floorAt: () => 0,
     snapshot: () => campus.snapshot(),
     update(s, t) {
@@ -350,11 +405,16 @@ export function buildCo2(ctx) {
       louvers.forEach((l) => setDamper(l, s.louvers));
       dg.userData.leaf.rotation.y = s.door * 1.45;
       lit.material.emissiveIntensity = s.sign > 0.5 ? 1.4 + Math.sin(t * 6) * 0.3 : 0.05;
-      cylinders.forEach((c) => c.userData.gauge?.userData.setValue(s.cylP));
-      // válvula de bloqueo: palanca a lo largo del tubo = abierta; transversal = cerrada
+      // banco: los cilindros del recinto descargado bajan; el resto y la reserva quedan llenos
+      bank.setCylinders(s.cylP, s.nUsed ?? 7, s.fullP ?? s.cylP, s.resP ?? 0);
+      HAZARDS.forEach((_, i) => bank.setSelector(i, s[`sel${i + 1}`] ?? 0));
+      // válvulas de bloqueo: palanca a lo largo del tubo = abierta; transversal = cerrada
       const lockF = Math.max(0, Math.min(1, s.lockout));
-      handle.rotation.y = (lockF * Math.PI) / 2;
-      padlock.visible = lockF > 0.5;
+      locks.forEach((L) => {
+        L.handle.rotation.x = (lockF * Math.PI) / 2;
+        L.padlock.visible = lockF > 0.5;
+      });
+      genDets.forEach((d) => setLed(d, false, t));
       // tableros energizados: LED verde; el alimentador afectado se desenergiza (rojo)
       cellLeds.forEach((l, i) => l.material.color.setHex(s.energized > 0.5 || i !== 4 ? 0x22c55e : 0xef4444));
       // sirena neumática (accionada por CO₂)

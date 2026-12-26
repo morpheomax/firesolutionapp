@@ -299,24 +299,27 @@ El dióxido de carbono apaga el fuego desplazando el oxígeno del recinto. Es ef
 - Pre-descarga: ≥ 20 s
 - Personas: Recinto evacuado
 
-### Simulador 3D (Sala eléctrica protegida con CO₂)
+### Simulador 3D (Edificio de energía protegido con CO₂ y válvulas selectoras)
 Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
 Línea de tiempo interactiva en la misma página:
-1. Banco de cilindros fuera del riesgo (NFPA 12 · almacenamiento)
-2. Colector: bloqueo, retardo y odorizador (NFPA 12 · válvula de bloqueo y retardo)
-3. Cañería y boquillas (NFPA 12 · cálculo y tiempo de descarga)
-4. Detección de humo, panel y pulsador (NFPA 72)
-5. Alarmas, letreros de peligro y puerta (NFPA 12 · letreros de advertencia)
-6. Persianas y sellado de pasadas (NFPA 12 · aberturas y enclavamientos)
-7. Prueba funcional con el sistema bloqueado (NFPA 12 · pruebas de aceptación, NFPA 72)
-8. Prueba neumática y pesaje de cilindros (NFPA 12 · pruebas e inspección)
-9. Apertura del bloqueo: sistema en servicio (NFPA 12 · procedimiento de bloqueo)
-10. Conexión sobrecalentada en un tablero (NFPA 70B · mantenimiento eléctrico)
-11. Primer detector: alarma (NFPA 72 · alarma)
-12. Confirmación: pre-descarga y evacuación (NFPA 12 · pre-descarga ≥ 20 s)
-13. Descarga de CO₂: nube que baja al piso (NFPA 12 · fuego profundo: 30 % en 2 min, diseño en ≤ 7 min)
-14. Retención: fuego profundo (NFPA 12 · tiempo de retención (fuego profundo))
-15. Bloqueo, ventilación y reingreso seguro (NFPA 12 · reingreso y reposición)
+1. Banco central: principal y reserva (NFPA 12 · almacenamiento y reserva)
+2. Mangueras, retenciones y colectores (NFPA 12 · colectores y tramos cerrados)
+3. Válvulas selectoras, bloqueos y presostatos (NFPA 12 · selectoras, bloqueo y retardo)
+4. Cilindros piloto y líneas piloto (NFPA 12 · actuación)
+5. Cañerías y boquillas de los tres recintos (NFPA 12 · cálculo y tiempo de descarga)
+6. Detección de humo, panel y pulsador (NFPA 72)
+7. Alarmas, letreros de peligro y puerta (NFPA 12 · letreros de advertencia)
+8. Persianas y sellado de pasadas (NFPA 12 · aberturas y enclavamientos)
+9. Prueba funcional con el sistema bloqueado (NFPA 12 · pruebas de aceptación, NFPA 72)
+10. Prueba de selectoras y líneas piloto (NFPA 12 · pruebas de aceptación)
+11. Prueba neumática y pesaje de cilindros (NFPA 12 · pruebas e inspección)
+12. Apertura del bloqueo: sistema en servicio (NFPA 12 · procedimiento de bloqueo)
+13. Conexión sobrecalentada en un tablero (NFPA 70B · mantenimiento eléctrico)
+14. Primer detector: alarma (NFPA 72 · alarma)
+15. Confirmación: pre-descarga y evacuación (NFPA 12 · pre-descarga ≥ 20 s)
+16. Descarga de CO₂: nube que baja al piso (NFPA 12 · fuego profundo: 30 % en 2 min, diseño en ≤ 7 min)
+17. Retención: fuego profundo (NFPA 12 · tiempo de retención (fuego profundo))
+18. Bloqueo, ventilación y reingreso seguro (NFPA 12 · reingreso y reposición)
 
 ### Cómo funciona
 - Sofoca: baja el oxígeno del aire (21 %) a un nivel en que la combustión no se sostiene.
@@ -327,12 +330,14 @@ Línea de tiempo interactiva en la misma página:
 ### Componentes
 - Batería de cilindros o estanque refrigerado: Almacena el CO₂ líquido: cilindros de alta presión o un estanque de baja presión con equipo de frío.
 - Cilindro piloto y actuadores: El actuador (eléctrico, neumático o manual) abre el piloto, y su presión abre el resto de la batería.
-- Válvulas selectoras: Permiten que una misma batería proteja varios riesgos, dirigiendo el CO₂ solo al que tiene fuego.
+- Colector con retenciones y alivio: Cada manguera de cilindro y cada fila (principal y reserva) llevan válvula de retención hacia el colector. Como el colector queda cerrado por las selectoras, lleva un dispositivo de alivio de presión (disco de ruptura).
+- Válvulas selectoras: Una por riesgo, sobre el colector: permiten que un mismo banco central proteja varios recintos. Cada riesgo tiene su propio cilindro piloto de nitrógeno, que abre primero su selectora y luego, por líneas piloto de cobre, solo los cilindros que ese riesgo necesita.
+- Reserva conectada: Segunda fila de cilindros, igual a la principal, conectada al colector, para reponer la protección de inmediato después de una descarga.
 - Válvula de bloqueo (lock-out): Válvula supervisada que se cierra para mantención o cuando hay personas dentro e impide que el CO₂ llegue al recinto.
 - Retardo neumático: Retiene la descarga al menos 20 s después de la alarma de pre-descarga, para evacuar.
 - Sirena neumática: Suena con la propia presión del CO₂, por lo que funciona aunque falle la energía eléctrica.
 - Odorizante: Agrega un olor característico al CO₂ para detectar su presencia, ya que es incoloro e inodoro.
-- Cañería y boquillas: Boquillas de inundación o de aplicación local, con cañería de acero calculada; todo puesto a tierra.
+- Cañería y boquillas: Cañería de acero para alta presión (el espesor según diámetro y tipo de unión lo fija NFPA 12). El CO₂ fluye como mezcla de líquido y vapor, por eso la red se traza balanceada: alimentación central, tees de división con las dos salidas en el plano horizontal, tramo recto de unos 10 diámetros entre un codo y la tee siguiente, y diámetros que se reducen aguas abajo. Todo el conjunto va puesto a tierra.
 - Disparos de presión: Cierran compuertas, ventanas y puertas con la presión del CO₂ para mantener la concentración.
 - Panel de liberación (NFPA 72): Recibe la detección y los pulsadores, activa las alarmas y comanda el actuador.
 - Pesaje de cilindros: Básculas o pesaje periódico para detectar pérdida de agente.
@@ -352,6 +357,8 @@ Línea de tiempo interactiva en la misma página:
 - Fuegos profundos: 50 a 75 % según el material, con retención de al menos 20 min. (NFPA 12)
 - Tiempo de descarga: Superficiales: ≤ 1 min. Profundos: ≤ 7 min, con 30 % alcanzado a los 2 min. (NFPA 12)
 - Aplicación local: Descarga mínima de 30 s sobre el riesgo. (NFPA 12)
+- Varios riesgos, un banco: Con válvulas selectoras, el banco se dimensiona para el riesgo mayor. Si los riesgos pueden arder a la vez, se suman. Se recomienda reserva conectada. (NFPA 12)
+- Trazado de cañería: Red balanceada, tees con salidas en el plano horizontal, tramo recto antes de cada tee y diámetros validados por el cálculo hidráulico listado. Los tramos que pueden quedar cerrados llevan alivio de presión. (NFPA 12 · cálculo listado)
 - Seguridad de personas: Válvula de bloqueo supervisada, retardo ≥ 20 s, alarma de pre-descarga, odorizante y letreros. (NFPA 12)
 - Mantención: Pesar los cilindros cada 6 meses; reponer si pierden más de 10 % del contenido. (NFPA 12)
 
@@ -380,20 +387,23 @@ Funciones: pantalla completa (tecla F), caminar en primera persona por el campus
 Línea de tiempo interactiva en la misma página:
 1. Levantamiento y sellado del recinto (NFPA 2001 · integridad del recinto)
 2. Montaje de cilindros de IG-541 (NFPA 2001 · almacenamiento del agente)
-3. Colector, placa orificio, cañería y boquillas (NFPA 2001 · cálculo hidráulico listado)
-4. Placa orificio y red balanceada (NFPA 2001 · manual de diseño listado del fabricante)
-5. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
-6. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
-7. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
-8. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
-9. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
-10. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
-11. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
-12. Detección en la zona 1: alarma (NFPA 72 · alarma)
-13. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
-14. Descarga de IG-541 en 60 s (NFPA 2001 · 95 % de la concentración en 60 s)
-15. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
-16. Ventilación y reposición (NFPA 2001 · reposición del sistema)
+3. Colector, selectoras y placas orificio (NFPA 2001 · selectoras y tramos cerrados)
+4. Cilindros piloto y líneas piloto (NFPA 2001 · actuación)
+5. Colector, placa orificio, cañería y boquillas (NFPA 2001 · cálculo hidráulico listado)
+6. Placa orificio y red balanceada (NFPA 2001 · manual de diseño listado del fabricante)
+7. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
+8. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
+9. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
+10. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
+11. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
+12. Prueba de selectoras y líneas piloto (NFPA 2001 · pruebas de aceptación)
+13. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
+14. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
+15. Detección en la zona 1: alarma (NFPA 72 · alarma)
+16. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
+17. Descarga de IG-541 en 60 s (NFPA 2001 · 95 % de la concentración en 60 s)
+18. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
+19. Ventilación y reposición (NFPA 2001 · reposición del sistema)
 
 ### Cómo funciona
 - Diluye el oxígeno: el gas inerte reemplaza parte del aire y el oxígeno baja de 20,9 % a cerca de 12,5 %, por debajo del mínimo que necesita la mayoría de las llamas.
@@ -404,9 +414,10 @@ Línea de tiempo interactiva en la misma página:
 ### Componentes
 - Banco de cilindros de alta presión: Cilindros de 80 a 140 L cargados a 200 o 300 bar a 15 °C. Se agrupan en bastidores fuera del recinto protegido.
 - Válvula, actuador y manómetro: Cada cilindro tiene válvula con manómetro; el actuador del cilindro piloto abre los demás en cascada por presión.
-- Colector y mangueras con retención: Reúne la descarga de todos los cilindros; cada manguera lleva válvula de retención.
-- Placa orificio reductora: Reduce la presión de 200–300 bar a unos 60 bar o menos aguas abajo, lo que permite cañería de menor espesor y controla el caudal.
-- Cañería y boquillas: El gas viaja como gas (no como líquido), así que la red admite más libertad de trazado que un halocarbonado; los diámetros y orificios salen del cálculo listado.
+- Colector y mangueras con retención: Reúne la descarga de todos los cilindros. Cada manguera lleva válvula de retención. Si el colector queda cerrado por selectoras, lleva un dispositivo de alivio de presión.
+- Válvulas selectoras y pilotos: Con un banco central para varios recintos, cada riesgo tiene su selectora sobre el colector y su cilindro piloto. El piloto abre la selectora del riesgo y solo los cilindros que ese riesgo necesita.
+- Placa orificio reductora: Una por riesgo, entre bridas, aguas abajo de su selectora. Reduce la presión de 200–300 bar a unos 60 bar o menos, lo que controla el caudal y permite cañería de menor espesor después de la placa. Aguas arriba, la cañería debe resistir la presión plena de los cilindros.
+- Cañería y boquillas: El agente viaja como gas, no como líquido. Por eso la red admite tramos más largos que un halocarbonado, pero igual se traza balanceada, con tees de paso y diámetros que se reducen aguas abajo. Los diámetros, la placa y los orificios de las boquillas salen del cálculo listado.
 - Venteo de sobrepresión: Indispensable: el gas inerte entra en gran volumen y la sala debe aliviar presión para no dañar muros, cielos ni puertas.
 - Panel de liberación (NFPA 72): Recibe la detección, gestiona alarmas, retardo y aborto, y energiza el actuador del cilindro piloto.
 - Detección en zona cruzada: Dos zonas deben confirmar el fuego antes de descargar.
@@ -427,6 +438,7 @@ Línea de tiempo interactiva en la misma página:
 - Tiempo de descarga: 95 % de la concentración mínima de diseño en 60 s (clase B) o 120 s (clase A y C). (NFPA 2001)
 - Exposición de personas: Bajo el NOAEL (43 %) en recintos ocupados; entre NOAEL y LOAEL (52 %) solo con exposición limitada y evacuación asegurada. (NFPA 2001)
 - Venteo de sobrepresión: Área de venteo calculada según caudal de descarga y resistencia del recinto. (NFPA 2001)
+- Varios riesgos, un banco: Con válvulas selectoras, el banco se dimensiona para el riesgo mayor y cada riesgo lleva su propia placa orificio y su propio venteo. (NFPA 2001)
 - Tiempo de retención: Normalmente 10 min; se verifica con prueba de hermeticidad (door fan). (NFPA 2001 Anexo C)
 - Mantención: Verificar presión de los cilindros cada 6 meses (corrigiendo por temperatura); inspección anual completa. (NFPA 2001)
 

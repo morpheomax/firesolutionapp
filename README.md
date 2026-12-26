@@ -7,13 +7,14 @@ Webapp educativa que explica sistemas contra incendio según NFPA: cómo funcion
 | Bombeo contra incendio (NFPA 20, 22, 24, 13, 72) | `/sistemas/bombeo-contra-incendio/` | Simulador 3D + guía |
 | Agente limpio FK-5-1-12 (NFPA 2001) | `/sistemas/fk-5-1-12/` | Simulador 3D (sala de servidores, 70 bar) + guía |
 | Agente limpio HFC-227ea (NFPA 2001) | `/sistemas/hfc-227ea/` | Simulador 3D (sala de servidores, 25 bar) + guía |
-| Gases inertes IG-541 / IG-55 (NFPA 2001) | `/sistemas/gases-inertes/` | Simulador 3D (sala de servidores, banco de 300 bar y placa orificio) + guía |
-| Dióxido de carbono CO₂ (NFPA 12) | `/sistemas/co2/` | Simulador 3D (sala eléctrica) + guía |
+| Gases inertes IG-541 / IG-55 (NFPA 2001) | `/sistemas/gases-inertes/` | Simulador 3D (banco de 300 bar con selectoras: sala de servidores y sala UPS, placa orificio por riesgo) + guía |
+| Dióxido de carbono CO₂ (NFPA 12) | `/sistemas/co2/` | Simulador 3D (banco central con válvulas selectoras: sala eléctrica y dos salas de generadores) + guía |
 | Agua nebulizada (NFPA 750) | `/sistemas/agua-nebulizada/` | Simulador 3D (turbina a gas con generador) + guía |
 | Detección y alarma, espuma, cocinas comerciales, extintores | — | Próximamente (en el catálogo) |
 | Auspicia | `/auspicia/` | Niveles de auspicio y formulario de contacto |
 
 **Política de marcas (decisión del usuario, 2026-12-26):**
+- Los sistemas de **alta presión (CO₂, gases inertes)** usan banco central con **válvulas selectoras** (`src/three/hazards/highPressureBank.js`): filas principal y reserva, retenciones, colector con alivio, un cilindro piloto y una selectora por riesgo. Toda red de cañería se dibuja como en la práctica real: balanceada, con alimentación central, tees con salidas en el plano horizontal, tramo recto antes de cada tee y diámetros que se reducen aguas abajo.
 - El sitio **no menciona marcas comerciales** (ni fabricantes de referencia, ni nombres comerciales de agentes). Solo designaciones genéricas (FK-5-1-12, HFC-227ea, IG-541…), normas NFPA y normativa aplicable.
 - Los manuales de fabricantes se pueden usar internamente para diseñar, pero no se citan.
 - Las guías muestran un bloque genérico «Tipologías de equipo» (`typologies`); las fichas del bombeo describen el tipo de equipo y su listado (`products.js`).

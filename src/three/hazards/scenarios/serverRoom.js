@@ -30,6 +30,7 @@ import {
 } from '../kit.js';
 import { dataSiteColliders, roomColliders } from '../campusLayout.js';
 import { buildDataHallSite } from '../dataHallSite.js';
+import { buildHighPressureBank } from '../highPressureBank.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Sala de servidores 10 × 7 × 3,2 m con piso técnico (0,3 m) y cielo falso
@@ -42,10 +43,11 @@ import { buildDataHallSite } from '../dataHallSite.js';
 //     de la sala; la cañería entra por el muro oeste con pasada sellada.
 //   · fm → HFC-227ea a 25 bar: cilindros dentro de la sala, en la
 //     esquina noroeste, junto al riesgo.
-//   · ig → gas inerte IG-541 a 300 bar: banco de 8 cilindros en dos filas en el
-//     pasillo técnico, colector sobre el banco, placa orificio reductora entre
-//     bridas antes de la pasada sellada y venteo de sobrepresión más grande.
-//     El gas viaja como gas, pero se mantiene la misma red balanceada.
+//   · ig → gas inerte IG-541 a 300 bar: banco central de 8 cilindros en dos
+//     filas en el pasillo técnico con dos válvulas selectoras (R1 esta sala,
+//     R2 la sala UPS), pilotos, colector con alivio, placa orificio en cada
+//     salida y venteo de sobrepresión más grande. El gas viaja como gas, pero
+//     se mantiene la misma red balanceada.
 //
 // Red de cañería según las reglas de los manuales de diseño de agentes limpios
 // (el agente viaja líquido o en dos fases, no como gas):
@@ -74,6 +76,12 @@ const NX = 2.5; // boquillas de cielo en ±NX, ±NZ
 const NZ = 1.75;
 const UF = { x: -4.55, z: -2.0 }; // bajada al piso técnico
 const GAP = { x0: -4.95, x1: -3.75, z0: -2.6, z1: -1.4 }; // baldosas retiradas
+// Gas inerte: cilindros del banco (z, dos filas) y recintos de las selectoras.
+const IG_Z = [-0.7, -1.0, -1.3, -1.6];
+const IG_HAZARDS = [
+  { tag: 'R1 SALA SERVIDORES', z: -2.15, nCyl: 8 },
+  { tag: 'R2 SALA UPS', z: -2.5, nCyl: 5 },
+];
 
 export function buildServerRoom(ctx, variant) {
   const { M, env, sim, part } = ctx;
@@ -178,51 +186,77 @@ export function buildServerRoom(ctx, variant) {
   const dr = 0.02; // bajadas
   const ps = part('pressureSwitch');
   let cyls;
+  let igBank = null;
+  const upsDets = [];
   if (inert) {
-    // banco de 8 cilindros de 80 L (300 bar) en dos filas, en el pasillo técnico
-    const rows = [-W / 2 - 0.55, -W / 2 - 0.9];
-    const XM = (rows[0] + rows[1]) / 2; // colector entre filas, sobre el banco
-    const cz = [-3.25, -2.95, -2.65, -2.35];
-    const CH = 1.72;
-    cyls = [];
-    rows.forEach((x, ri) => {
-      cz.forEach((z) => {
-        const c = agentCylinder({ r: 0.13, h: CH, mat: K.cylRed, label: ri === 0 ? cylLabel : null, M, K, gaugeMax, actuator: ri === 0 && z === cz[0] });
-        c.position.set(x, 0, z);
-        c.rotation.y = ri === 0 ? -Math.PI / 2 : Math.PI / 2;
-        cyl.add(c);
-        cyls.push(c);
-        const top = new THREE.Vector3(x + (ri === 0 ? -0.08 : 0.08), CH + 0.14, z);
-        const hose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([top, new THREE.Vector3((x + XM) / 2, CH + 0.3, z + 0.04), new THREE.Vector3(XM, 2.1, z)]), 12, 0.014, 8), M.black);
-        cyl.add(hose);
-      });
-      const rk = cylinderRack(4, 0.3, CH, M);
-      rk.position.set(x, 0, -2.8);
-      rk.rotation.y = ri === 0 ? -Math.PI / 2 : Math.PI / 2;
-      cyl.add(rk);
+    // Banco central de IG-541 (8 × 80 L, 300 bar) en el pasillo técnico, contra
+    // el muro oeste de la sala, con dos válvulas selectoras: R1 sala de
+    // servidores (8 cilindros) y R2 sala UPS (5 cilindros).
+    igBank = buildHighPressureBank(ctx, {
+      K,
+      wallX: -W / 2 - 0.08,
+      rows: [{ x: -W / 2 - 0.42 }, { x: -W / 2 - 0.76 }],
+      zs: IG_Z,
+      cyl: { r: 0.13, h: 1.72, label: [agent.agent, `${agent.pressure} bar`], gaugeMax },
+      headerY: 2.1,
+      pr,
+      selectors: IG_HAZARDS.map((h) => ({ z: h.z, label: h.tag, nCyl: h.nCyl })),
+      parts: { cylinders: 'agentCylinders', manifold: 'manifold', selectors: 'selectorValves', pilots: 'pilotActuation' },
+      faceWall: -Math.PI / 2,
     });
-    cyl.add(box(0.95, 0.05, 1.5, M.concrete, XM, 0.025, -2.8)); // base
+    cyls = igBank.all;
+    const SX = igBank.selectorX;
     const cylSign = sign([`${agent.agent} · ${agent.pressure} bar`, 'GAS A ALTA PRESIÓN', 'NO MANIPULAR'], { w: 0.62, h: 0.26, bg: '#fefce8', fg: '#a16207' });
-    cylSign.position.set(-W / 2 - 0.16, 2.45, -2.0);
+    cylSign.position.set(-W / 2 - 0.085, 2.6, -1.0);
     cylSign.rotation.y = -Math.PI / 2;
     cyl.add(cylSign);
-    // colector sobre el banco → subida → tramo horizontal con placa orificio → pasada sellada
-    pipeRun(pipes, [[XM, 2.1, -2.2], [XM, 2.1, ZE], [XM, PY, ZE], [XE, PY, ZE]], pr, M.redPipe);
-    ps.add(box(0.08, 0.12, 0.1, M.darkGray, XM, 2.22, -2.3));
-    ps.add(box(0.02, 0.04, 0.07, K.yellowBox, XM + 0.05, 2.24, -2.3));
+    // en cada salida: placa orificio entre bridas y presostato
     const orf = part('orificePlate');
-    const OX = -W / 2 - 0.32;
-    [-0.022, 0.022].forEach((dx) => orf.add(cylX(0.085, 0.03, M.redPipe, OX + dx, PY, ZE, 20)));
-    orf.add(cylX(0.075, 0.012, M.galv, OX, PY, ZE, 20)); // placa entre bridas
-    orf.add(box(0.012, 0.11, 0.05, M.galv, OX, PY + 0.12, ZE)); // lengüeta de identificación
-    for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * Math.PI * 2;
-      orf.add(cylX(0.008, 0.09, M.galv, OX, PY + Math.cos(a) * 0.065, ZE + Math.sin(a) * 0.065, 6)); // pernos
-    }
-    const orfTag = sign(['PLACA ORIFICIO'], { w: 0.34, h: 0.08, bg: '#fef2f2', fg: '#b91c1c' });
-    orfTag.position.set(OX, PY + 0.24, ZE + 0.03);
-    orf.add(orfTag);
-    pipes.add(pipeHanger(-W / 2 - 0.62, PY, ZE, H, pr, M, true));
+    const [o1, o2] = igBank.outlets;
+    [o1, o2].forEach(([x, y0, z], i) => {
+      pipeRun(pipes, [[x, y0, z], [x, y0 + 0.5, z]], pr, M.redPipe);
+      const oy = y0 + 0.22;
+      [-0.022, 0.022].forEach((dy) => orf.add(cylY(0.085, 0.03, M.redPipe, x, oy + dy, z, 20)));
+      orf.add(cylY(0.075, 0.012, M.galv, x, oy, z, 20)); // placa entre bridas
+      orf.add(box(0.11, 0.012, 0.05, M.galv, x - 0.12, oy, z)); // lengüeta de identificación
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2;
+        orf.add(cylY(0.008, 0.09, M.galv, x + Math.cos(a) * 0.065, oy, z + Math.sin(a) * 0.065, 6)); // pernos
+      }
+      const tag = sign([`ORIFICIO R${i + 1}`], { w: 0.22, h: 0.06, bg: '#fef2f2', fg: '#b91c1c' });
+      tag.position.set(x - 0.2, oy + 0.06, z);
+      tag.rotation.y = -Math.PI / 2;
+      orf.add(tag);
+      ps.add(box(0.08, 0.1, 0.06, M.darkGray, x - 0.08, y0 + 0.42, z));
+      ps.add(box(0.012, 0.035, 0.05, K.yellowBox, x - 0.121, y0 + 0.43, z));
+    });
+    // R1 · sala de servidores: sube al plano de la red y entra por el muro oeste (pasada sellada)
+    pipeRun(pipes, [[SX, o1[1] + 0.5, o1[2]], [SX, PY, o1[2]], [SX, PY, ZE], [XE, PY, ZE]], pr, M.redPipe);
+    pipes.add(pipeHanger(-W / 2 - 0.2, PY, -2.6, H, pr, M, false));
+    // R2 · sala UPS: corre al norte por el pasillo, cruza el tabique y reparte en «T» a dos boquillas
+    const UY = PY + 0.28;
+    const UZ = -7.3;
+    pipeRun(pipes, [[SX, o2[1] + 0.5, o2[2]], [SX, UY, o2[2]], [SX, UY, UZ + pr * 2.3]], pr, M.redPipe);
+    pipes.add(teeFitting([SX, UY, UZ], [[0, 0, 1], [-1, 0, 0], [1, 0, 0]], pr, M.redPipe)); // tee de paso, salidas horizontales
+    const ups = part('upsRoom');
+    [-1, 1].forEach((sx) => {
+      pipeRun(pipes, [[SX + sx * pr * 2.3, UY, UZ], [SX + sx * 2.2, UY, UZ], [SX + sx * 2.2, UY - 0.25, UZ]], dr, M.redPipe);
+      const n = nozzle360(M);
+      n.position.set(SX + sx * 2.2, UY - 0.25, UZ);
+      ups.add(n);
+      const d = detector('smoke', M, K, sx < 0 ? 0x22c55e : 0x2563eb);
+      d.position.set(SX + sx * 1.1, UY + 0.2, UZ + 0.9);
+      ups.add(d);
+      ups.add(cylY(0.006, 6 - UY - 0.2, M.galv, SX + sx * 1.1, (6 + UY + 0.2) / 2, UZ + 0.9, 6));
+      upsDets.push(d);
+    });
+    [-4.4, -6.0].forEach((z) => pipes.add(pipeHanger(SX, UY, z, 6, pr, M, false)));
+    const upsSign = sign(['PRECAUCIÓN', `SALA PROTEGIDA CON ${agent.agent}`, 'AL SONAR LA ALARMA, SALGA'], { w: 0.7, h: 0.36, bg: '#fefce8', fg: '#a16207' });
+    upsSign.position.set(SX - 1.4, 2.5, -9.97); // muro norte (altura completa)
+    ups.add(upsSign);
+    const upsHs = hornStrobe(M);
+    upsHs.position.set(SX + 1.0, 2.5, -9.97);
+    ups.add(upsHs);
   } else if (outside) {
     // banco en el pasillo técnico, sobre el piso del edificio, a lo largo del muro oeste
     const XC = -W / 2 - 0.62;
@@ -417,7 +451,7 @@ export function buildServerRoom(ctx, variant) {
 
   const labels = sim.panelLabels;
   const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
-  const cylCollider = inert ? [-W / 2 - 1.15, -W / 2 - 0.15, -3.5, -2.0] : outside ? [-W / 2 - 1.0, -W / 2 - 0.15, -3.4, -2.0] : [-4.5, -3.2, -3.5, -2.6];
+  const cylCollider = inert ? [-W / 2 - 1.05, -W / 2 - 0.05, -2.95, -0.35] : outside ? [-W / 2 - 1.0, -W / 2 - 0.15, -3.4, -2.0] : [-4.5, -3.2, -3.5, -2.6];
 
   return {
     colliders: [...dataSiteColliders(), ...roomColliders(W, D, DOOR_Z), [-0.8, 4.0, -1.6, -0.4], [-0.8, 4.0, 0.8, 2.0], cylCollider, [1.5, 5.0, -3.5, -2.5]],
@@ -441,7 +475,11 @@ export function buildServerRoom(ctx, variant) {
       blades.rotation.x = t * 30;
       lit.material.emissiveIntensity = s.sign > 0.5 ? 1.4 + Math.sin(t * 6) * 0.3 : 0.05;
       cracLeds.forEach((l) => l.material.color.setHex(s.hvac > 0.5 ? 0x22c55e : 0xef4444));
-      cyls.forEach((c) => c.userData.gauge?.userData.setValue(s.cylP));
+      if (igBank) {
+        igBank.setCylinders(s.cylP, s.nUsed ?? cyls.length, s.fullP ?? s.cylP, s.cylP);
+        IG_HAZARDS.forEach((_, i) => igBank.setSelector(i, s[`sel${i + 1}`] ?? 0));
+        upsDets.forEach((d) => setLed(d, false, t));
+      } else cyls.forEach((c) => c.userData.gauge?.userData.setValue(s.cylP));
 
       const p = s.panel;
       const label = labels[p] ?? p;
