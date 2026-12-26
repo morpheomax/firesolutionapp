@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { box } from '../../geometry/util.js';
-import { ceiling, createFire, createPerson, cracUnit, detector, door, drawPanel, kitMaterials, room, serverRack, setLed, setPanelLeds, setStrobe, sign } from '../kit.js';
+import { ceiling, createFire, createPerson, evacPace, cracUnit, detector, door, drawPanel, kitMaterials, room, serverRack, setLed, setPanelLeds, setStrobe, sign } from '../kit.js';
 import { dataSiteColliders, roomColliders } from '../campusLayout.js';
 import { buildDataHallSite } from '../dataHallSite.js';
 import {
@@ -343,7 +343,7 @@ export function buildDetection(ctx) {
   const fireUpdate = createFire(env, new THREE.Vector3(8.3, 0.7, 1.0), { spread: 0.35, height: 0.7, smokeCeil: SLAB - 0.1, smokeColor: 0x52525b });
   const ASSEMBLY = [-12, 36];
   const evac = [
-    createPerson(env, [[6.2, 9.4], [3.0, 10.8], [3.0, 13.5], [3.0, 19], [-6, 26], ASSEMBLY], { seed: 41, outfit: 'business' }),
+    createPerson(env, [[6.2, 9.75], [3.0, 10.8], [3.0, 13.5], [3.0, 19], [-6, 26], ASSEMBLY], { seed: 41, outfit: 'business' }),
     createPerson(env, [[8.2, -8.2], [5.6, -6.1], [1.75, -6.1], [1.75, -4.55], [-7.5, -4.55], [-7.5, 1.2], [-11, 1.2], [-14, 1.2], [-14, 26], ASSEMBLY], { seed: 42, outfit: 'woman' }),
     createPerson(env, [[9.2, 3.6], [0.75, 4.4], [0.75, 7.5], [3.0, 10.8], [3.0, 13.5], [2.0, 20], [-8, 30], ASSEMBLY], { seed: 43, vest: 'orange', helmet: 'white' }),
   ];
@@ -362,6 +362,7 @@ export function buildDetection(ctx) {
   const faultBase = faultSeg.material;
   const faultMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
 
+  const pace = evacPace(evac);
   return {
     colliders: [
       ...dataSiteColliders(),
@@ -376,7 +377,7 @@ export function buildDetection(ctx) {
     update(s, t) {
       site.update(t);
       fireUpdate(s.fire, s.smoke, t);
-      evac.forEach((p) => p(s.evac, t, s.occupied > 0.5));
+      evac.forEach((p) => p(pace(p, s.evac), t, s.occupied > 0.5));
       tech(0, t, s.techVisible > 0.5);
 
       // detectores: LED de la dirección en prueba o en alarma

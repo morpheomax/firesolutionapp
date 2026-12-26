@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { tagReal } from '../realTextures.js';
+import { placeProp } from '../props.js';
 import { makeWorker } from '../builders/actors.js';
 import { instanced } from '../geometry/fittings.js';
 import { box, cylY } from '../geometry/util.js';
@@ -30,12 +32,12 @@ export function buildDataHallSite(ctx, { cut: cutH = 1.2 } = {}) {
   g.name = 'dataHallSite';
   g.position.set(-slot.x, 0, -slot.z);
   ctx.env.add(g);
-  const facade = std(0xd9dee3, 0.75, 0.05);
+  const facade = tagReal(std(0xd9dee3, 0.75, 0.05), 'plaster');
   const facadeDark = std(0x5b6670, 0.6, 0.3);
   const gravel = std(0x9a9a92, 1, 0);
   const paint = std(0xffffff, 0.6, 0);
   const yellowLine = std(0xf2c200, 0.6, 0);
-  const lawn = std(0x5f7d4a, 0.95, 0);
+  const lawn = tagReal(std(0x5f7d4a, 0.95, 0), 'grass');
 
   const add = (o, { cast = true, roof = false } = {}) => {
     o.traverse((c) => {
@@ -115,8 +117,10 @@ export function buildDataHallSite(ctx, { cut: cutH = 1.2 } = {}) {
   const noc = textCanvasTexture(['NOC · MONITOREO 24/7', 'SALA DE SERVIDORES 01 · NORMAL', 'SISTEMA DE EXTINCIÓN · SUPERVISADO'], { w: 1024, h: 256, bg: '#0b1220', fg: '#7dd3fc', font: 'bold 52px Inter, Arial' });
   B(0.08, 1.4, 4.4, new THREE.MeshBasicMaterial({ map: noc }), b.x0 + 0.06, 2.1, 4.6);
   [3.4, 6.3].forEach((z) => {
-    B(1.0, 0.06, 2.4, std(0xe7e5e4, 0.5, 0), -17.6, 0.75, z);
-    B(0.9, 0.7, 0.05, M.darkGray, -17.6, 0.37, z - 1.15);
+    // escritorio metálico real (CC0); los bloques quedan de respaldo hasta que carga
+    const top = B(1.0, 0.06, 2.4, std(0xe7e5e4, 0.5, 0), -17.6, 0.75, z);
+    const panel = B(0.9, 0.7, 0.05, M.darkGray, -17.6, 0.37, z - 1.15);
+    placeProp(g, 'metal-office-desk', { x: -17.6, z, ry: Math.PI / 2, onLoad: () => (top.visible = panel.visible = false) });
     for (let i = 0; i < 2; i++) B(0.05, 0.38, 0.6, M.glassDark, -18.0, 1.05, z - 0.5 + i * 1.0);
   });
   [[-16.7, 3.4], [-16.7, 6.3]].forEach(([x, z], i) => {
@@ -134,8 +138,34 @@ export function buildDataHallSite(ctx, { cut: cutH = 1.2 } = {}) {
   B(1.4, 0.36, 0.03, new THREE.MeshBasicMaterial({ map: plan }), -8.9, 1.6, 1.3);
 
   // bodega de repuestos al este de la sala
-  for (let i = 0; i < 6; i++) B(1.1, 1.0 + rand(i, 3) * 0.6, 1.1, M.cardboard, -4.6 + (i % 3) * 1.2, 0.6, -5.6 + Math.floor(i / 3) * 1.4 + 1.0);
-  B(0.5, 2.0, 3.8, M.structure, -1.6, 1.0, -4.2); // estantería
+  for (let i = 0; i < 6; i++) {
+    const h = 1.0 + rand(i, 3) * 0.6;
+    const x = -4.6 + (i % 3) * 1.2;
+    const z = -5.6 + Math.floor(i / 3) * 1.4 + 1.0;
+    B(1.1, h, 1.1, M.cardboard, x, 0.6, z);
+    // cajas sueltas reales sobre algunas rumas
+    if (i % 2 === 0) placeProp(g, 'cardboard-box', { x: x + 0.15, y: 0.6 + h / 2, z: z - 0.1, ry: rand(i, 7) * 1.2 });
+  }
+  // estanterías metálicas reales (CC0) de 1,1 × 0,5 × 2,1 m; el bloque es el respaldo
+  const rack = B(0.5, 2.0, 3.8, M.structure, -1.6, 1.0, -4.2);
+  let racks = 0;
+  [-5.4, -4.2, -3.0].forEach((z) =>
+    placeProp(g, 'steel-frame-shelves', { x: -1.6, z, ry: Math.PI / 2, onLoad: () => (rack.visible = ++racks < 3) }),
+  );
+  [-5.4, -3.0].forEach((z, i) => placeProp(g, 'cardboard-box', { x: -1.6, y: 0.07, z: z + 0.12, ry: Math.PI / 2 + i * 0.2 }));
+
+  // exterior: unidades condensadoras en ménsula (muro norte), gabinete eléctrico,
+  // cámaras de seguridad en las esquinas e hidrante de la red privada (NFPA 24)
+  [-19.5, -17.5].forEach((x) => placeProp(g, 'exterior-aircon-unit', { x, y: 2.3, z: b.z0 - 0.25 - 0.19, ry: Math.PI }));
+  placeProp(g, 'utility-box', { x: b.x0 - 0.25 - 0.22, z: 2.4, ry: -Math.PI / 2 });
+  [
+    // solo en los muros completos (norte y oeste); sur y este se muestran en corte
+    [b.x0 - 0.2, b.z0 - 0.2, -Math.PI * 0.75],
+    [b.x1 - 0.8, b.z0 - 0.4, Math.PI],
+    [b.x0 - 0.4, b.z1 - 0.8, -Math.PI / 2],
+  ].forEach(([x, z, ry]) => placeProp(g, 'security-camera', { x, y: 4.6, z, ry, shadow: false }));
+  // hidrante a más de 12 m del edificio, al otro lado del camino oeste (NFPA 24)
+  placeProp(g, 'fire-hydrant', { x: R.x0 - R.w / 2 - 1.4, z: 0, ry: Math.PI / 2 });
 
   // techo del edificio (botón «Techo») y equipos de techo
   B(bw + 0.6, 0.25, bd + 0.6, M.roof, bx, b.h + 0.12, bz, { roof: true });

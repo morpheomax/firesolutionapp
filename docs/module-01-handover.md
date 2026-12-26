@@ -269,6 +269,43 @@
 - `standards.js` gains NFPA 90A and NFPA 101.
 - **Orbit limit:** cameras must stay slightly above their target, because `maxPolarAngle` is π/2.05.
 
+## Revision 15 (2026-12-26) — careful animations and clean sound
+
+- **People walk; they only run with `pace: 'run'`.** `createPerson` (kit.js) was always playing the run clip while moving. Now:
+  - The gait phase comes from distance walked: 1.45 m per walk cycle, so feet don't slide at any timeline speed.
+  - When `p` stops changing (a pause), the person idles.
+  - `opts.floor(x, z)` sets the floor height, for example the raised floor inside the room and grade outside.
+  - Evacuations use `evacPace(persons)`: everyone walks at the same speed, so shorter routes arrive first. People stop at the assembly point (`p ≤ 0.995`) instead of vanishing.
+  - Evacuation steps were lengthened so the pace stays near 1.4–1.7 m/s (kitchen 20 + 7 s, detection 20 + 8 s).
+  - The pump simulator (`logistics.js`) evacuates walking at 1.5 m/s with distance-based gait.
+- **Doors open when a person reaches them.** `doorByProximity(person, x, z)` gives a deterministic leaf angle from the person's distance, in serverRoom, co2 and waterMist. Before, the door keyframes opened after the person had crossed it closed. The technician's routes now continue out of the building, or 2+ m past the door, so the door closes behind them.
+- **Visibility flags.** `personVisible`, `techVisible` and `occupied` were interpolated between keyframes, so the technician vanished mid-route. Hold keys were added just before each switch. Check script: `scratchpad/flags.mjs` (in the session notes).
+- **Path check.** With `?debug`, the engine exposes `window.__hz` with the scenario colliders and every person path in the same frame. A checker (playwright) reports segments that cross walls or furniture. All hazard simulators report 0 crossings.
+  - Kitchen dining tables and the bar were added to `kitchenSiteColliders`, and the diners now use the aisles.
+  - The campus chiller technician was moved out of the chiller yard.
+- **Sound.** New `src/three/core/sfx.js`: pink noise instead of white, a crackle buffer of isolated pops for fire, and a master chain (35 Hz high-pass, compressor, limiter). Both engines (`hazards/audio.js` and the pump's `core/audio.js`) were rewritten:
+  - near-silent ambience;
+  - soft hum and motors (no sawtooth);
+  - temporal-3 horn with click-free edges;
+  - gas and mist without harsh hiss.
+
+## Revision 16 (2026-12-26) — real CC0 textures and 3D props, optimized
+
+- **Textures** (`src/three/realTextures.js`, `public/textures/`, ≈1 MB WebP, CC0 Poly Haven). Materials are tagged with `tagReal(mat, key)`; the engine calls `applyRealTextures()` after building the scenario. UVs are recomputed in world space (real metres per tile).
+  - Mode `color` (the photo sets the colour): asphalt, concrete pavement, kitchen floor (30 × 30 cm anti-slip quarry tile).
+  - Mode `detail` (near-white greyscale map plus normal map, keeps the material colour): plaster walls, epoxy floors, grass. `color` restores the tint of a replaced canvas map.
+  - Colour 1024 px q72, normal 512 px q80.
+- **3D props** (`src/three/props.js`, `public/models/props/`, 8 models, ≈540 KB, CC0 Poly Haven): electrical cabinet, condensing unit, fire hydrant, dining chair, metal office desk, steel shelving, security camera and cardboard box.
+  - Optimized with gltf-transform: meshopt geometry, WebP 256 px textures, simplification at error 0.002. The duplicate "aged/rusted" variants were stripped from the hydrant and AC unit files.
+  - `placeProp(parent, name, {x,y,z,ry,onLoad})` loads each file once, normalises it (base at y 0, centred, scaled to the height in `PROPS`), clones it and marks it `noPick`. The procedural block stays visible until the model loads.
+  - Placement:
+    - restaurant: chairs, hydrant on the sidewalk, cabinet, wall AC units, camera;
+    - data building: NOC desks, storeroom shelving and boxes, AC units on the north wall, cabinet, cameras only on full-height walls, private hydrant more than 12 m away (NFPA 24);
+    - campus: three hydrants, cabinet and camera on the energy building.
+- **Rejected candidates:** the street lamp (an antique wall lantern), the shrubs (tiny weeds), the bins (rusty), the wet-floor sign (English text) and the road barrier (no clear use).
+- **Not covered:** no realistic and light CC0 vehicles or trees were found, so those stay procedural.
+- `?debug` now also exposes `camera` and `controls` in `window.__hz`, for close-up checks.
+
 ## Revision 14 (2026-12-26) — commercial kitchen wet chemical system; realistic detection devices
 
 - **Realistic devices** (user request: look like recognized commercial products, without brands). New `src/three/hazards/devices.js`:

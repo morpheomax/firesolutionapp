@@ -268,9 +268,9 @@ const steps = [
     nfpa: ['NFPA 72 · detección de llama'],
     sim: [
       { at: 0, det1: 1, panel: 'alarm', strobe: 1, person: 0.02 },
-      { at: 0.55, door: 1, person: 0.75 },
-      { at: 0.7, person: 1, det2: 1, panel: 'release' },
-      { at: 0.85, door: 0, personVisible: 0 },
+      { at: 0.7, person: 0.998, det2: 1, panel: 'release' },
+      { at: 0.74, personVisible: 1 },
+      { at: 0.75, personVisible: 0 },
       { at: 1, fire: 0.85, smoke: 0.5, temp: 520 },
     ],
   },

@@ -400,6 +400,7 @@ const steps = [
       { at: 0.65, strobe: 1 },
       { at: 0.85, batt: 23.9, strobe: 1 },
       { at: 0.9, panel: 'normal', ac: 1, strobe: 0, techVisible: 1 },
+      { at: 0.99, techVisible: 1 },
       { at: 1, batt: 26.2, techVisible: 0 },
     ],
   },
@@ -438,7 +439,7 @@ const steps = [
   {
     id: 'f-evac',
     chapter: 'fire',
-    duration: 12,
+    duration: 20,
     camera: CAM.assembly,
     focus: 'hornStrobes',
     also: ['pullStations'],
@@ -447,8 +448,8 @@ const steps = [
     nfpa: ['NFPA 101 · medios de egreso', 'NFPA 72 cap. 18'],
     sim: [
       { at: 0, evac: 0 },
-      { at: 0.95, evac: 0.995 },
-      { at: 1, evac: 0.995, smoke: 0.7, fire: 0.4 },
+      { at: 0.06, evac: 0.01 },
+      { at: 1, evac: 0.8, smoke: 0.7, fire: 0.4 },
     ],
   },
   {
@@ -461,8 +462,9 @@ const steps = [
     text: { es: 'Bomberos lee el repetidor del acceso, va directo a la bodega y apaga el fuego. Con la situación controlada se silencian las sirenas desde la central. La alarma sigue indicada y no se puede restablecer mientras haya humo en la cámara del detector.' },
     nfpa: ['NFPA 72 · silenciamiento'],
     sim: [
-      { at: 0, panel: 'alarm' },
+      { at: 0, panel: 'alarm', evac: 0.8 },
       { at: 0.4, fire: 0, smoke: 0.5 },
+      { at: 1, evac: 1 },
       { at: 0.6, panel: 'silenced', strobe: 0 },
       { at: 1, smoke: 0.3, obsc: 4 },
     ],
@@ -481,6 +483,7 @@ const steps = [
       { at: 0, smoke: 0.3, obsc: 4 },
       { at: 0.55, smoke: 0, obsc: 0.2 },
       { at: 0.7, panel: 'normal', fireDet: 0, rtu: 1, maglock: 1, comm: 0 },
+      { at: 0.99, occupied: 1 },
       { at: 1, occupied: 0, evac: 0 },
     ],
   },

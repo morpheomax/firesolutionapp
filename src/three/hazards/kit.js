@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { tagReal } from '../realTextures.js';
 import { makeWorker } from '../builders/actors.js';
 import { box, cylBetween, cylX, cylY, cylZ, mesh } from '../geometry/util.js';
 import { dynamicScreen, pressureGauge } from '../geometry/instruments.js';
@@ -57,10 +58,10 @@ export function kitMaterials() {
   });
   epoxy.repeat.set(6, 6);
   _K = {
-    wall: s(0xeef0f2, 0.88, 0.0),
-    wallCut: s(0xd6dade, 0.8, 0.0),
+    wall: tagReal(s(0xeef0f2, 0.88, 0.0), 'plaster'),
+    wallCut: tagReal(s(0xd6dade, 0.8, 0.0), 'plaster'),
     floorTile: s(0xffffff, 0.7, 0.1, { map: tile }),
-    epoxy: s(0xffffff, 0.55, 0.05, { map: epoxy }),
+    epoxy: tagReal(s(0xffffff, 0.55, 0.05, { map: epoxy }), 'epoxy'),
     pedestal: s(0x7c858d, 0.5, 0.7),
     ceiling: s(0xf6f7f8, 0.9, 0.0, { transparent: true, opacity: 0.92, side: THREE.DoubleSide }),
     server: s(0xffffff, 0.45, 0.4, { map: server }),
@@ -570,21 +571,44 @@ export function createMist(env, nozzles, { perNozzle = 160, reach = 1.6, spread 
 }
 
 /**
- * Persona que recorre una polilínea (evacuación). update(p 0..1, t):
- * p = 0 → trabajando en el inicio; 0 < p < 1 → caminando; p ≥ 1 → oculta (salió).
+ * Apertura de una puerta batiente por cercanía de una persona (0 cerrada … 1
+ * abierta): se abre cuando la persona llega y se cierra sola cuando se aleja.
+ * Determinista (depende solo de la posición), así funciona al adelantar o
+ * retroceder la línea de tiempo.
+ */
+export function doorByProximity(person, x, z, reach = 1.9) {
+  if (!person.obj.visible) return 0;
+  const p = person.obj.position;
+  return clamp01((reach - Math.hypot(p.x - x, p.z - z)) / 0.8);
+}
+
+/** Recorridos de todas las personas creadas (para verificar que no crucen muros: ?debug). */
+export const PERSON_PATHS = [];
+
+const WALK_STRIDE = 1.45; // m por ciclo de marcha (dos pasos)
+const RUN_STRIDE = 2.6;
+
+/**
+ * Persona que recorre una polilínea. update(p 0..1, t):
+ * p = 0 → en su puesto (reposo, mirando a `face`); 0 < p < 1 → camina;
+ * p ≥ 1 → oculta (salió). Si p no cambia (pausa ante una puerta), queda en
+ * reposo. La fase de la marcha sale de la distancia recorrida (sin patinar)
+ * y siempre camina: solo corre si opts.pace === 'run'. En una evacuación
+ * real se camina con paso rápido, no se corre.
  */
 export function createPerson(env, path, opts = {}) {
   const obj = makeWorker(opts);
   env.add(obj);
   obj.traverse((c) => (c.userData.noPick = true));
+  PERSON_PATHS.push({ path, seed: opts.seed, parent: env });
   const pts = path.map((p) => new THREE.Vector3(p[0], 0, p[1]));
   const segs = pts.slice(1).map((p, i) => p.distanceTo(pts[i]));
-  const total = segs.reduce((a, b) => a + b, 0);
+  const total = segs.reduce((a, b) => a + b, 0) || 1;
   const at = (sv) => {
     let d = sv * total;
     for (let i = 0; i < segs.length; i++) {
       if (d <= segs[i] || i === segs.length - 1) {
-        const k = Math.min(1, d / segs[i]);
+        const k = segs[i] > 0 ? Math.min(1, d / segs[i]) : 1;
         const a = pts[i];
         const b = pts[i + 1];
         return { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k, dx: b.x - a.x, dz: b.z - a.z };
@@ -594,19 +618,47 @@ export function createPerson(env, path, opts = {}) {
     return { x: pts[0].x, z: pts[0].z, dx: 0, dz: 1 };
   };
   const face = opts.face ?? 0;
+  const run = opts.pace === 'run';
+  const stride = run ? RUN_STRIDE : WALK_STRIDE;
+  let lastD = null;
+  let lastT = -1;
+  let moving = false;
   const update = (p, t, visible = true) => {
     obj.visible = visible && p < 0.999;
-    if (!obj.visible) return;
-    const q = at(clamp01(p));
-    obj.position.set(q.x, opts.y ?? 0, q.z);
-    if (p <= 0.001) {
+    if (!obj.visible) {
+      lastD = null;
+      return;
+    }
+    const pc = clamp01(p);
+    const d = pc * total;
+    if (t !== lastT) {
+      moving = lastD !== null && Math.abs(d - lastD) > 1e-4;
+      lastT = t;
+    }
+    lastD = d;
+    const q = at(pc);
+    obj.position.set(q.x, opts.floor ? opts.floor(q.x, q.z) : (opts.y ?? 0), q.z);
+    if (pc <= 0.001) {
       obj.rotation.y = face;
       obj.userData.idle(t);
     } else {
       obj.rotation.y = Math.atan2(q.dx, q.dz);
-      obj.userData.pose(t * 9, 1.1);
+      if (moving) obj.userData.pose(((d / stride) % 1) * Math.PI * 2, run ? 1.2 : 1);
+      else obj.userData.idle(t);
     }
   };
   update.obj = obj;
+  update.pathLength = total;
   return update;
+}
+
+/**
+ * Evacuación a paso común: todas las personas caminan a la misma velocidad,
+ * así quien tiene el recorrido más corto llega antes (y nadie «vuela»).
+ * e = 0…1 avance de la evacuación (1 = llega quien recorre más). Se detienen
+ * al final del recorrido (punto de encuentro) sin desaparecer.
+ */
+export function evacPace(persons) {
+  const Lmax = Math.max(...persons.map((p) => p.pathLength));
+  return (person, e) => (e <= 0 ? 0 : Math.min(0.995, Math.max(0.0015, (e * Lmax) / person.pathLength)));
 }

@@ -293,6 +293,7 @@ const steps = [
       { at: 0, panel: 'off', cocked: 0, cart: 0 },
       { at: 0.4, cocked: 1 },
       { at: 0.7, cart: 1, panel: 'armed' },
+      { at: 0.99, techVisible: 1 },
       { at: 1, techVisible: 0 },
     ],
   },
@@ -307,7 +308,7 @@ const steps = [
     text: { es: 'En plena hora de almuerzo, el termostato de la freidora 2 falla y el aceite sigue calentándose: pasa los 180 °C de trabajo, empieza a humear y se acerca a su temperatura de autoignición, cerca de 360 °C.' },
     nfpa: ['NFPA 96', 'NFPA 17A'],
     sim: [
-      { at: 0, panel: 'armed', oilT: 180, linkT: 45, occupied: 1, evac: 0, dinersEvac: 0 },
+      { at: 0, panel: 'armed', oilT: 180, linkT: 45, occupied: 1, evac: 0 },
       { at: 0.6, oilT: 300, smoke: 0.2 },
       { at: 1, oilT: 355, smoke: 0.35 },
     ],
@@ -351,7 +352,7 @@ const steps = [
   {
     id: 'f-evac',
     chapter: 'fire',
-    duration: 11,
+    duration: 20,
     camera: CAM.assembly,
     focus: 'interlocks',
     also: ['remotePull'],
@@ -359,9 +360,9 @@ const steps = [
     text: { es: 'Con la alarma, los cocineros salen por la puerta de servicio y los clientes por el acceso principal, hasta el punto de encuentro en la vereda. Si el sistema no hubiera disparado solo, el pulsador remoto junto a la salida permitía activarlo al pasar.' },
     nfpa: ['NFPA 101 · medios de egreso', 'NFPA 96'],
     sim: [
-      { at: 0, evac: 0, dinersEvac: 0 },
-      { at: 0.95, evac: 0.995, dinersEvac: 0.995 },
-      { at: 1, smoke: 0.12, oilT: 160 },
+      { at: 0, evac: 0 },
+      { at: 0.08, evac: 0.01 },
+      { at: 1, evac: 0.76, smoke: 0.12, oilT: 160 },
     ],
   },
   {
@@ -373,7 +374,7 @@ const steps = [
     title: { es: 'El extintor clase K, como respaldo' },
     text: { es: 'El extintor clase K queda listo por si hay un rebrote. Se usa siempre después de disparar el sistema fijo, con la lanza y de forma suave para no salpicar aceite. Nunca se usa agua sobre aceite caliente: se vaporiza de golpe y proyecta aceite en llamas.' },
     nfpa: ['NFPA 10', 'NFPA 96'],
-    sim: [{ at: 0, smoke: 0.1 }, { at: 1, smoke: 0 }],
+    sim: [{ at: 0, smoke: 0.1, evac: 0.76 }, { at: 1, smoke: 0, evac: 1 }],
   },
   {
     id: 'f-restore',
@@ -391,6 +392,7 @@ const steps = [
       { at: 0.55, tank: 100, caps: 1, linkMelt: 0, cart: 0, fired: 0, cocked: 0, panel: 'off' },
       { at: 0.75, cocked: 1, cart: 1, panel: 'armed', strobe: 0 },
       { at: 0.9, gas: 1, mua: 1 },
+      { at: 0.99, techVisible: 1 },
       { at: 1, techVisible: 0 },
     ],
   },
@@ -409,7 +411,7 @@ export const kitchenSim = {
     fire: { title: { es: 'C · Incendio' } },
   },
   steps,
-  initial: { panel: 'off', cocked: 0, cart: 0, fired: 0, gas: 1, caps: 1, pull: 0, linkMelt: 0, discharge: 0, mist: 0, foam: 0, fire: 0, smoke: 0, oilT: 180, linkT: 45, tank: 0, strobe: 0, fan: 1, mua: 1, evac: 0, dinersEvac: 0, occupied: 1, techVisible: 0 },
+  initial: { panel: 'off', cocked: 0, cart: 0, fired: 0, gas: 1, caps: 1, pull: 0, linkMelt: 0, discharge: 0, mist: 0, foam: 0, fire: 0, smoke: 0, oilT: 180, linkT: 45, tank: 0, strobe: 0, fan: 1, mua: 1, evac: 0, occupied: 1, techVisible: 0 },
   tours: [
     {
       id: 'system',

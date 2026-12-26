@@ -6,6 +6,7 @@ import {
   createAgentCloud,
   createFire,
   createPerson,
+  doorByProximity,
   cracUnit,
   cylinderRack,
   damper,
@@ -428,8 +429,9 @@ export function buildServerRoom(ctx, variant) {
       [-2.6, 0.2],
       [-4.3, DOOR_Z],
       [-6.2, DOOR_Z],
+      [-11.6, DOOR_Z], // sale del edificio por el acceso de servicio (muro oeste)
     ],
-    { seed: 4, vest: 'orange', helmet: 'white', face: 0.3, y: RF },
+    { seed: 4, vest: 'orange', helmet: 'white', face: 0.3, floor: (x) => (x > -W / 2 ? RF : 0) },
   );
 
   const labels = sim.panelLabels;
@@ -453,7 +455,7 @@ export function buildServerRoom(ctx, variant) {
       setStrobe(h2, strobeOn, t + 0.5);
       setDamper(dm, s.damper);
       setDamper(vd, 1 - s.vent);
-      dg.userData.leaf.rotation.y = s.door * 1.45;
+      dg.userData.leaf.rotation.y = Math.max(s.door, doorByProximity(person, -W / 2, DOOR_Z)) * 1.45;
       fan.visible = s.doorfan > 0.5;
       blades.rotation.x = t * 30;
       lit.material.emissiveIntensity = s.sign > 0.5 ? 1.4 + Math.sin(t * 6) * 0.3 : 0.05;

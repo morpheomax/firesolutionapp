@@ -46,6 +46,9 @@ export function kitchenSiteColliders() {
     [1.3, 5.6, -6, -5.1], // línea de cocción
     [2.0, 5.6, -2.5, -1.5], // mesón central
     [5.4, 8, 3.6, 6], // cámara de frío
+    [-3.3, -0.7, -5.7, -5.1], // barra
+    // mesas del comedor con sus sillas (3 × 3)
+    ...[0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => [-8.2 + i * 2.6 - 1.06, -8.2 + i * 2.6 + 1.06, -3.6 + j * 3.2 - 0.45, -3.6 + j * 3.2 + 0.45])),
   ];
 }
 

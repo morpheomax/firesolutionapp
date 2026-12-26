@@ -1,9 +1,11 @@
 import * as THREE from 'three';
+import { tagReal } from '../realTextures.js';
 import { instanced } from '../geometry/fittings.js';
 import { box, cylY } from '../geometry/util.js';
 import { textCanvasTexture } from '../materials.js';
 import { KITCHEN_SITE } from './campusLayout.js';
 import { createPerson, kitMaterials } from './kit.js';
+import { placeProp } from '../props.js';
 import { addParkedCars, addTrees, std } from './siteParts.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -35,11 +37,11 @@ export function buildKitchenSite(ctx) {
     return o;
   };
   const B = (w, h, d, mat, x, y, z, opt) => add(box(w, h, d, mat, x, y, z), opt);
-  const facade = std(0xe7e2d8, 0.8, 0.02);
+  const facade = tagReal(std(0xe7e2d8, 0.8, 0.02), 'plaster');
   const facadeDark = std(0x3f4a52, 0.6, 0.3);
-  const lawn = std(0x5f7d4a, 0.95, 0);
+  const lawn = tagReal(std(0x5f7d4a, 0.95, 0), 'grass');
   const paint = std(0xffffff, 0.6, 0);
-  const tileK = std(0xdfe3e6, 0.45, 0.05); // piso de cocina (porcelanato antideslizante)
+  const tileK = tagReal(std(0xdfe3e6, 0.45, 0.05), 'tiles'); // piso de cocina (baldosa cerámica antideslizante 30 × 30 cm)
   const wood = std(0x8b5a2b, 0.6, 0.05);
 
   // ── Terreno, calle, vereda y estacionamiento ───────────────────────────────
@@ -67,6 +69,13 @@ export function buildKitchenSite(ctx) {
     [P.x1 - 2.4, 1.4, 1],
   ].map(([x, z, n]) => [x, z, n]));
   addTrees(add, { x0: -30, x1: 24, z0: -14, z1: 16 }, [[-28, -10], [-28, 2], [12, -10], [14, 2], [20, -6], [-6, -11], [4, -12]]);
+  // objetos reales (CC0): hidrante público en la vereda, gabinete eléctrico y
+  // condensadoras del aire acondicionado del comedor en ménsula (muro norte),
+  // cámara de seguridad en la esquina noroeste (muros completos)
+  placeProp(g, 'fire-hydrant', { x: 16, z: S.sidewalk.z1 - 0.18 });
+  placeProp(g, 'utility-box', { x: b.x1 + 0.15 + 0.22, z: -4.2, ry: Math.PI / 2 });
+  [-4.5, -2.5].forEach((x) => placeProp(g, 'exterior-aircon-unit', { x, y: 2.2, z: b.z0 - 0.15 - 0.19, ry: Math.PI }));
+  placeProp(g, 'security-camera', { x: b.x0 - 0.2, y: 3.1, z: b.z0 - 0.2, ry: -Math.PI * 0.75, shadow: false });
 
   // punto de encuentro en la vereda, lejos de los accesos
   add(cylY(0.05, 2.4, M.galv, S.assembly.x, 1.2, S.assembly.z, 8));
@@ -119,7 +128,11 @@ export function buildKitchenSite(ctx) {
       const z = -3.6 + j * 3.2;
       add(cylY(0.45, 0.04, wood, x, 0.75, z, 24));
       add(cylY(0.05, 0.73, M.darkGray, x, 0.37, z, 8));
-      [-0.75, 0.75].forEach((dx) => B(0.42, 0.45, 0.42, std(0x334155, 0.7, 0.1), x + dx, 0.23, z));
+      [-0.75, 0.75].forEach((dx) => {
+        // silla real (CC0); el bloque queda de respaldo hasta que el modelo carga
+        const stool = B(0.42, 0.45, 0.42, std(0x334155, 0.7, 0.1), x + dx, 0.23, z);
+        placeProp(g, 'dining-chair', { x: x + dx, z, ry: dx < 0 ? Math.PI / 2 : -Math.PI / 2, onLoad: () => (stool.visible = false) });
+      });
     }
   B(2.6, 1.05, 0.6, wood, -2.0, 0.53, -5.4); // barra / caja
   const menu = textCanvasTexture(['MENÚ DEL DÍA'], { w: 512, h: 128, bg: '#111827', fg: '#fef3c7', font: 'bold 48px Inter, Arial' });
@@ -127,9 +140,9 @@ export function buildKitchenSite(ctx) {
 
   // ── Personas del comedor (evacúan por el acceso principal en el incendio) ──
   const diners = [
-    createPerson(env, [[-8.2, -2.85], [-8.2, 1.0], [-5.2, 4.6], [-5.2, 7.4], [-12, 7.4], [S.assembly.x + 1.2, S.assembly.z]], { seed: 51, outfit: 'casual', face: Math.PI }),
-    createPerson(env, [[-5.6, 0.35], [-5.4, 3.2], [-5.2, 5.0], [-5.2, 7.4], [-12, 7.6], [S.assembly.x + 0.4, S.assembly.z + 0.6]], { seed: 52, outfit: 'woman-dress', face: 0 }),
-    createPerson(env, [[-3.0, 3.55], [-4.6, 4.8], [-5.0, 7.4], [-12, 7.2], [S.assembly.x + 1.6, S.assembly.z - 0.6]], { seed: 53, outfit: 'business', face: -Math.PI / 2 }),
+    createPerson(env, [[-8.2, -2.8], [-6.9, -2.4], [-6.9, 4.3], [-5.2, 4.7], [-5.2, 7.4], [-12, 7.4], [S.assembly.x + 1.2, S.assembly.z]], { seed: 51, outfit: 'casual', face: Math.PI }),
+    createPerson(env, [[-5.6, 0.4], [-6.9, 1.2], [-6.9, 4.3], [-5.4, 4.8], [-5.4, 7.4], [-12, 7.6], [S.assembly.x + 0.4, S.assembly.z + 0.6]], { seed: 52, outfit: 'woman-dress', face: Math.PI }),
+    createPerson(env, [[-3.0, 3.55], [-4.6, 4.8], [-5.0, 7.4], [-12, 7.2], [S.assembly.x + 1.6, S.assembly.z - 0.6]], { seed: 53, outfit: 'business', face: Math.PI }),
   ];
   const passers = [createPerson(env, [[-30, 7.4], [22, 7.4], [-30, 7.4]], { seed: 54, outfit: 'woman' })];
 
@@ -137,9 +150,10 @@ export function buildKitchenSite(ctx) {
     snapshot() {
       return [...diners, ...passers].filter((u) => u.obj.visible).map((u) => ({ k: 'person', x: +u.obj.position.x.toFixed(1), z: +u.obj.position.z.toFixed(1) }));
     },
-    /** evac: 0…1 avance de la evacuación del comedor; occupied: hay clientes. */
-    update(t, evac = 0, occupied = 1) {
-      diners.forEach((d) => d(evac, t, occupied > 0.5));
+    diners,
+    /** progress(person): avance 0…1 de cada cliente en la evacuación; occupied: hay clientes. */
+    update(t, progress = () => 0, occupied = 1) {
+      diners.forEach((d) => d(progress(d), t, occupied > 0.5));
       passers.forEach((p, i) => p(((t * 0.008 + i * 0.4) % 1) * 0.998 + 0.001, t));
     },
   };

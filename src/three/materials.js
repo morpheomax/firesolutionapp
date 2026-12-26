@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { tagReal } from './realTextures.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Paleta PBR. Equipos de incendio en rojo tipo RAL 3000 (como las referencias
@@ -236,6 +237,10 @@ export function getMaterials() {
     wire: s(0xc81e1e, 0.6, 0.1),
     conduit: s(0x9aa3ab, 0.4, 0.8),
   };
+  // texturas reales (CC0) que reemplazan a las de canvas al cargar: ver realTextures.js
+  tagReal(_M.concrete, 'concrete');
+  tagReal(_M.ground, 'grass');
+  tagReal(_M.asphalt, 'asphalt');
   return _M;
 }
 

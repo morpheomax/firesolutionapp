@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { box, cylBetween, cylY, mesh } from '../../geometry/util.js';
-import { createFire, createMist, createPerson, hornStrobe, kitMaterials, setStrobe, sign } from '../kit.js';
+import { createFire, createMist, createPerson, evacPace, hornStrobe, kitMaterials, setStrobe, sign } from '../kit.js';
 import { KITCHEN_SITE, kitchenSiteColliders } from '../campusLayout.js';
 import { buildKitchenSite } from '../kitchenSite.js';
 import {
@@ -300,6 +300,7 @@ export function buildKitchen(ctx) {
     createPerson(env, [[4.6, -4.55], [6.5, -3.4], [7.0, -0.6], [7.6, 1.9], [9.6, 2.1], [9.6, 7.6], [AS.x + 2.6, AS.z - 0.4]], { seed: 62, outfit: 'woman', face: Math.PI }),
   ];
   const tech = createPerson(env, [[6.9, -4.4], [6.9, -4.3]], { seed: 63, vest: 'orange', helmet: 'white', face: Math.PI });
+  const pace = evacPace([...cooks, ...site.diners]);
 
   // ── Efectos: fuego en la freidora, descarga y espuma ───────────────────────
   const fireUpdate = createFire(env, FIRE_POS, { spread: 0.3, height: 1.1, smokeCeil: HOOD.y0 + 0.1, smokeColor: 0x3b3b3b });
@@ -319,8 +320,9 @@ export function buildKitchen(ctx) {
     floorAt: () => 0,
     snapshot: () => site.snapshot(),
     update(s, t) {
-      site.update(t, s.dinersEvac ?? 0, s.occupied ?? 1);
-      cooks.forEach((c) => c(s.evac ?? 0, t, (s.occupied ?? 1) > 0.5));
+      const e = s.evac ?? 0;
+      site.update(t, (d) => pace(d, e), s.occupied ?? 1);
+      cooks.forEach((c) => c(pace(c, e), t, (s.occupied ?? 1) > 0.5));
       tech(0, t, (s.techVisible ?? 0) > 0.5);
 
       const fired = (s.fired ?? 0) > 0.5;

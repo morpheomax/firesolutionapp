@@ -1,9 +1,11 @@
 import * as THREE from 'three';
+import { tagReal } from '../realTextures.js';
 import { instanced } from '../geometry/fittings.js';
 import { box, cylX, cylY, cylZ } from '../geometry/util.js';
 import { textCanvasTexture } from '../materials.js';
 import { DH, FENCE, GB, ROAD, SLOTS } from './campusLayout.js';
 import { createPerson, genset, kitMaterials, rand } from './kit.js';
+import { placeProp } from '../props.js';
 import { addFence, addParkedCars, addRoadLoop, addTrees, std, vanLoop } from './siteParts.js';
 
 export { SLOTS };
@@ -29,7 +31,7 @@ export function buildCampus(ctx, slotId) {
   g.name = 'campus';
   g.position.set(-slot.x, 0, -slot.z);
   ctx.env.add(g);
-  const facade = std(0xd9dee3, 0.75, 0.05);
+  const facade = tagReal(std(0xd9dee3, 0.75, 0.05), 'plaster');
   const facadeDark = std(0x5b6670, 0.6, 0.3);
   const gravel = std(0x9a9a92, 1, 0);
   const paint = std(0xffffff, 0.6, 0);
@@ -196,6 +198,16 @@ export function buildCampus(ctx, slotId) {
   for (let x = ROAD.x0 + 6; x < ROAD.x1; x += 16) lights.push(new THREE.Matrix4().makeTranslation(x, 4, ROAD.z1 - 4.2), new THREE.Matrix4().makeTranslation(x, 4, ROAD.z0 + 4.2));
   add(instanced(new THREE.CylinderGeometry(0.07, 0.1, 8, 8), M.darkGray, lights));
 
+  // ── Objetos reales (CC0): red privada de hidrantes (NFPA 24, a más de 12 m
+  // de los edificios), gabinete eléctrico y cámaras en el edificio de energía
+  [
+    [20, ROAD.z1 + rw / 2 + 0.9, Math.PI],
+    [50, 14, -Math.PI / 2],
+    [30, -22, Math.PI / 2],
+  ].forEach(([x, z, ry]) => placeProp(g, 'fire-hydrant', { x, z, ry }));
+  placeProp(g, 'utility-box', { x: 36.2, z: GB.z0 - 0.22, ry: Math.PI });
+  placeProp(g, 'security-camera', { x: GB.x0 + 0.8, y: 3.7, z: GB.z0 - 0.2, ry: Math.PI, shadow: false });
+
   // ── Árboles y vehículos ──────────────────────────────────────────────────
   const extraTrees = [];
   for (let i = 0; i < 12; i++) extraTrees.push([-30 + rand(i, 4) * 22, 42 - rand(i, 5) * 3]);
@@ -221,7 +233,7 @@ export function buildCampus(ctx, slotId) {
   ];
   const idle = [
     createPerson(g, [[-1, z1 - 5.2], [-1, z1 - 5.1]], { seed: 34, vest: 'orange', helmet: 'white', face: 0 }),
-    createPerson(g, [[12.6, -20.2], [12.6, -20.1]], { seed: 35, vest: 'yellow', helmet: 'blue', face: Math.PI / 2 }),
+    createPerson(g, [[23.0, -21.0], [23.0, -20.9]], { seed: 35, vest: 'yellow', helmet: 'blue', face: -Math.PI / 2 }),
     createPerson(g, [[59.6, -7.2], [59.6, -7.1]], { seed: 36, vest: 'orange', helmet: 'red', face: -Math.PI / 2 }),
   ];
 

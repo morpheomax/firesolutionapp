@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { applyRealTextures } from '../realTextures.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
@@ -13,6 +14,7 @@ import { buildTimeline, stateAt, stepIndexAt } from '../animation/timeline.js';
 import { createWalker } from '../core/navigation.js';
 import { createTourPlayer } from '../core/tours.js';
 import { createHazardAudio } from './audio.js';
+import { PERSON_PATHS } from './kit.js';
 import { getMaterials } from '../materials.js';
 import { CLEAN_AGENT_SCENARIOS, SCENARIOS } from './scenarios/index.js';
 
@@ -114,7 +116,22 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
       return components[id];
     },
   };
+  const pathStart = PERSON_PATHS.length;
   const scenario = SCENARIOS[sim.scenario](ctx);
+  applyRealTextures([env, root], { anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
+  // Verificación de recorridos (?debug): muros/muebles del escenario y caminos de las personas
+  if (typeof window !== 'undefined' && /[?&]debug\b/.test(window.location.search)) {
+    scene.updateMatrixWorld(true);
+    const v = new THREE.Vector3();
+    const paths = PERSON_PATHS.slice(pathStart).map(({ path, seed, parent }) => ({
+      seed,
+      path: path.map(([x, z]) => {
+        v.set(x, 0, z).applyMatrix4(parent.matrixWorld);
+        return [+v.x.toFixed(2), +v.z.toFixed(2)];
+      }),
+    }));
+    /** @type {any} */ (window).__hz = { colliders: scenario.colliders ?? [], paths, camera, controls };
+  }
 
   // Pivote en la base de cada componente y posición "home" (para el montaje animado)
   Object.values(components).forEach((g) => {

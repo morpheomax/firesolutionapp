@@ -8,6 +8,7 @@ import {
   createFire,
   createMist,
   createPerson,
+  doorByProximity,
   cylinderRack,
   damper,
   detector,
@@ -261,6 +262,7 @@ export function buildWaterMist(ctx) {
       [-1.0, 1.15],
       [-3.0, DOOR_Z],
       [-5.6, DOOR_Z],
+      [-7.6, DOOR_Z],
     ],
     { seed: 11, vest: 'orange', helmet: 'white', face: Math.PI },
   );
@@ -289,7 +291,7 @@ export function buildWaterMist(ctx) {
       setStrobe(hsIn, strobeOn, t + 0.5, strobeLight);
       dampers.forEach((d) => setDamper(d, s.vents));
       fuelLed.material.color.setHex(s.fuel > 0.5 ? 0x22c55e : 0xef4444);
-      dg.userData.leaf.rotation.y = s.door * 1.45;
+      dg.userData.leaf.rotation.y = Math.max(s.door, doorByProximity(person, -W / 2, DOOR_Z)) * 1.45;
 
       const lv = Math.max(0.02, s.water / 100);
       level.scale.y = lv * 1.4;

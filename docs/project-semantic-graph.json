@@ -48,7 +48,9 @@
         "selector valves on high-pressure systems (CO2: 3 hazards, IG-541: 2 hazards) via highPressureBank.js; piping faithful to fluid mechanics (balanced, horizontal tees, step-down sizes)",
         "FK-5-1-12 with selector valves (2+2 bank, server room + UPS room)",
         "detection & alarm system NFPA 72: guide + 3D simulator (addressable FACP, SLC class A, ASD, duct detector, supervised sprinkler riser, modules) in data building",
-        "commercial kitchen wet chemical system (NFPA 17A/96): guide + simulator; realistic generic detection devices (devices.js)"
+        "commercial kitchen wet chemical system (NFPA 17A/96): guide + simulator; realistic generic detection devices (devices.js)",
+        "careful animations (walk by distance, evacPace, doors by proximity, path check) and clean synthesized sound (sfx.js)",
+        "real CC0 PBR textures (realTextures.js, world-space UV, color/detail modes) and 8 optimized CC0 3D props (props.js, meshopt + WebP 256, ~540 KB)"
       ],
       "pending": [
         "verify Organization url innext.cl and isAccessibleForFree/'gratuito'",
@@ -400,6 +402,41 @@
       "source": "src/data/guides/cocinas-comerciales.js",
       "target": "src/data/systems.js",
       "relation": "guide for system cocinas-comerciales (status simulator)"
+    },
+    {
+      "source": "src/three/hazards/engine.js",
+      "target": "src/three/realTextures.js",
+      "relation": "applyRealTextures() on env + scenario root after build (materials tagged with tagReal)"
+    },
+    {
+      "source": "src/three/hazards/kitchenSite.js",
+      "target": "src/three/props.js",
+      "relation": "placeProp: dining chairs, hydrant, cabinet, AC units, camera"
+    },
+    {
+      "source": "src/three/hazards/dataHallSite.js",
+      "target": "src/three/props.js",
+      "relation": "placeProp: NOC desks, storeroom shelving/boxes, AC units, cabinet, cameras, NFPA 24 hydrant"
+    },
+    {
+      "source": "src/three/hazards/campus.js",
+      "target": "src/three/props.js",
+      "relation": "placeProp: private hydrant network, cabinet, camera"
+    },
+    {
+      "source": "src/three/hazards/audio.js",
+      "target": "src/three/core/sfx.js",
+      "relation": "pink noise, crackle buffer and master compressor/limiter chain"
+    },
+    {
+      "source": "src/three/core/audio.js",
+      "target": "src/three/core/sfx.js",
+      "relation": "pink noise and master compressor/limiter chain"
+    },
+    {
+      "source": "src/three/hazards/engine.js",
+      "target": "src/three/hazards/kit.js",
+      "relation": "PERSON_PATHS + colliders exposed as window.__hz with ?debug for the path check"
     }
   ],
   "modules": [

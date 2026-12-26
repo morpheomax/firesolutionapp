@@ -580,7 +580,7 @@ export function createLogistics(world) {
       a.moving = r.moving && a.gate > 0.05;
       if (a.kind === 'person') {
         if (a.moving) {
-          a.walkPhase = (a.walkPhase ?? a.phase) + dt * 7.2 * (r.speed / 1.25) * a.gate;
+          a.walkPhase = (a.walkPhase ?? a.phase) + dt * 4.33 * r.speed * a.gate; // 1,45 m por ciclo de marcha
           o.userData.pose(a.walkPhase, 1);
         } else o.userData.idle(time + a.phase);
       } else if (a.kind === 'forklift') {
@@ -599,17 +599,17 @@ export function createLogistics(world) {
       }
     });
 
-    // Evacuación: recorrido al punto de encuentro (trotando)
+    // Evacuación: recorrido al punto de encuentro, caminando con paso rápido (no se corre)
     if (evac) {
       evac.list.forEach((e, i) => {
-        const s1 = Math.max(0, evac.t - e.delay) * 1.9;
+        const s1 = Math.max(0, evac.t - e.delay) * 1.5;
         const done = s1 >= e.len;
         const p = polyAt(e.path, Math.min(s1, e.len));
         e.obj.visible = true;
         e.obj.position.set(p.x, floorAt(p.x, p.z), p.z);
         if (!done) {
           e.obj.rotation.y = yawOf(p.dx, p.dz);
-          e.obj.userData.pose(evac.t * 9.5 + i, 1.2);
+          e.obj.userData.pose(s1 * 4.33 + i, 1);
         } else {
           e.obj.rotation.y = yawOf(1, 0);
           e.obj.userData.idle(time + i);

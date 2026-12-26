@@ -6,6 +6,7 @@ import {
   createAgentCloud,
   createFire,
   createPerson,
+  doorByProximity,
   cylinderRack,
   damper,
   detector,
@@ -382,6 +383,7 @@ export function buildCo2(ctx) {
       [-0.6, 0.9],
       [-3.6, DOOR_Z],
       [-6.6, DOOR_Z],
+      [-8.8, DOOR_Z],
     ],
     { seed: 7, vest: 'yellow', helmet: 'white', face: Math.PI },
   );
@@ -403,7 +405,7 @@ export function buildCo2(ctx) {
       setStrobe(hsOut, strobeOn, t);
       setStrobe(hsIn, strobeOn, t + 0.5, strobeLight);
       louvers.forEach((l) => setDamper(l, s.louvers));
-      dg.userData.leaf.rotation.y = s.door * 1.45;
+      dg.userData.leaf.rotation.y = Math.max(s.door, doorByProximity(person, -W / 2, DOOR_Z)) * 1.45;
       lit.material.emissiveIntensity = s.sign > 0.5 ? 1.4 + Math.sin(t * 6) * 0.3 : 0.05;
       // banco: los cilindros del recinto descargado bajan; el resto y la reserva quedan llenos
       bank.setCylinders(s.cylP, s.nUsed ?? 7, s.fullP ?? s.cylP, s.resP ?? 0);

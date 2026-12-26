@@ -411,9 +411,10 @@ const steps = [
     nfpa: ['NFPA 12 · pre-descarga ≥ 20 s'],
     sim: [
       { at: 0, det2: 1, panel: 'predischarge', countdown: 30, vent: 0, door: 0 },
-      { at: 0.08, louvers: 0, person: 0.72, door: 1 },
-      { at: 0.2, louvers: 1, person: 1, siren: 1, energized: 0 },
-      { at: 0.3, door: 0, personVisible: 0 },
+      { at: 0.08, louvers: 0 },
+      { at: 0.2, louvers: 1, person: 0.998, siren: 1, energized: 0 },
+      { at: 0.23, personVisible: 1 },
+      { at: 0.24, personVisible: 0 },
       { at: 1, countdown: 0 },
     ],
   },

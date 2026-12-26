@@ -28,6 +28,8 @@ Webapp educativa que explica sistemas contra incendio según NFPA: cómo funcion
 
 **Personas 3D:** modelos humanos animados CC0 (Quaternius) en `public/models/people/` (ver `LICENSE.txt`), cargados por `src/three/people/realHumans.js`. Reemplazan a la figura procedural de `makeWorker()` cuando terminan de cargar; opción `outfit`: worker, casual, business, woman, woman-dress.
 
+**Texturas y objetos reales:** texturas PBR CC0 (Poly Haven) en `public/textures/` aplicadas por `src/three/realTextures.js` (`tagReal`), y 8 objetos 3D CC0 optimizados (meshopt + WebP) en `public/models/props/`, cargados con `placeProp()` de `src/three/props.js`. Ver los `LICENSE.txt` de cada carpeta.
+
 Producción: **<https://fireapp.innext.cl>**
 
 > Los valores y setpoints son referenciales y tienen fin educativo: deben verificarse contra la edición NFPA vigente y el manual listado de cada sistema.
@@ -116,6 +118,8 @@ src/
     animation/   timeline, installer, stateApplier, logistics (tráfico y andenes)
     hydraulics/  simulation (curva de bomba y setpoints)
     people/      realHumans.js: personas realistas (glTF CC0 animados) sobre makeWorker()
+    props.js     objetos 3D reales CC0 (hidrante, gabinete, sillas, escritorios…)
+    realTextures.js texturas PBR CC0 con UV a escala real
     layout.js    Posiciones y rutas: fuente única (DOCK_STATIC / DYNAMIC / OUTBOUND)
     world.js     Registro de objetos dinámicos (incluye dyn.doors)
     hazards/     engine.js (visor común: selección, línea de tiempo, efectos), kit.js (piezas
