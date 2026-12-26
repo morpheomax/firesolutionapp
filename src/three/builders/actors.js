@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { attachRealHuman } from '../people/realHumans.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Actores de la operación logística: personas, grúa horquilla, camión y auto.
@@ -112,7 +113,7 @@ function humanGeo() {
  * userData.idle(t) la deja trabajando (tablet / radio) y userData.sit() la
  * deja sentada (operador de grúa horquilla).
  */
-export function makeWorker({ seed = 0, vest = 'yellow', helmet = 'white', prop = null } = {}) {
+export function makeWorker({ seed = 0, vest = 'yellow', helmet = 'white', prop = null, outfit = 'worker', realistic = true } = {}) {
   const M = mats();
   const G = humanGeo();
   const part = (geo, mat, x = 0, y = 0, z = 0, parent) => {
@@ -294,6 +295,8 @@ export function makeWorker({ seed = 0, vest = 'yellow', helmet = 'white', prop =
     spine.position.y = 0.55;
   };
   g.userData.pose(0, 0.0001);
+  // Modelo humano realista (CC0) en cuanto cargue; la figura procedural queda de respaldo.
+  if (realistic) attachRealHuman(g, { body }, { seed, vest, helmet, outfit });
   return g;
 }
 
@@ -339,7 +342,7 @@ export function makeForklift({ seed = 0 } = {}) {
   load.add(box(0.97, 0.97, 1.12, M.wrap, 0, 0.73, 1.65));
   lift.add(load);
   g.add(lift);
-  const operator = makeWorker({ seed: seed + 3, vest: 'orange', helmet: 'yellow' });
+  const operator = makeWorker({ seed: seed + 3, vest: 'orange', helmet: 'yellow', realistic: false });
   operator.userData.sit();
   operator.position.set(0, 0.36, -0.25);
   g.add(operator);

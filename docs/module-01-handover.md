@@ -8,7 +8,7 @@
 
 ## Implemented 3D Context
 
-- Cylindrical Supertank-style fire water tank with ladder and visible intake.
+- Cylindrical bolted steel fire water tank with ladder and visible intake.
 - Enclosed pump house with electric pump, diesel pump, jockey pump, discharge manifold and controllers.
 - Diesel package context with fuel tank, exhaust stack and pump-house louvers.
 - Private yard loop with hydrants and fire department connection.
@@ -106,15 +106,15 @@
   - manifest shortcuts
 - Home preview image: `public/images/simulador-bombeo.webp`.
 
-## Revision 6 (Dec 2026) — ANSUL reference and guide stage closed
+## Revision 6 (Dec 2026) — reference manufacturer and guide stage closed (superseded by Revision 10: no brands)
 
-- The reference manufacturer for clean agents, CO₂ and water mist is ANSUL (Johnson Controls), shown as text only:
+- A reference manufacturer was shown as text for clean agents, CO₂ and water mist (removed in Revision 10):
   - each guide has a `reference` block (`brand`, `url`, `lines`, `alternatives`, `note`), rendered as "Sistema de referencia"
   - `systems.js` has a `refLine` field, shown on the catalog cards
 - New published guides:
-  - HFC-227ea / FM-200 (`hfc-227ea.js`): NOAEL 9 %, typical class A concentration ≈ 7 %, plus an environmental note on the HFC phase-down (Kigali)
-  - water mist (`agua-nebulizada.js`): NFPA 750 pressure classes, single and twin fluid, AQUASONIC reference (its current availability must be verified)
-- FK-5-1-12 now references SAPPHIRE 25 bar, PLUS 70 bar and Compact. CO₂ references ANSUL High Pressure CO₂.
+  - HFC-227ea (`hfc-227ea.js`): NOAEL 9 %, typical class A concentration ≈ 7 %, plus an environmental note on the HFC phase-down (Kigali)
+  - water mist (`agua-nebulizada.js`): NFPA 750 pressure classes, single and twin fluid, twin-fluid typology
+- FK-5-1-12 shows 25 bar, 70 bar and compact typologies; CO₂ shows high-pressure banks.
 - `llms.txt` includes the reference and the environmental note. The sitemap has 6 URLs.
 - This closes the "static guides" stage: 1 simulator + 4 guides.
 
@@ -192,9 +192,9 @@
 
 ## Revision 11 (Dec 2026) — clean agent piping rules, compact data building, CO₂ electrical room
 
-- **Two clean agent scenarios** (`src/three/hazards/scenarios/serverRoom.js`, registered as `fk5112` and `fm200`). They share the same protected server room, with no selector valves (the user's choice):
-  - FK-5-1-12 at 70 bar (ANSUL SAPPHIRE PLUS): the cylinders sit in the technical corridor outside the room, and the pipe enters through a sealed wall penetration.
-  - HFC-227ea (FM-200) at 25 bar: the cylinders sit inside the room.
+- **Two clean agent scenarios** (`src/three/hazards/scenarios/serverRoom.js`, registered as `fk5112` and `hfc227ea`, plus `ig541` since Revision 10). They share the same protected server room, with no selector valves (the user's choice):
+  - FK-5-1-12 at 70 bar: the cylinders sit in the technical corridor outside the room, and the pipe enters through a sealed wall penetration.
+  - HFC-227ea at 25 bar: the cylinders sit inside the room.
   - Data: `src/data/simulators/cleanAgent.js` (`cleanAgents[slug].scenario`).
   - The old `scenarios/cleanAgent.js` was removed.
 - **Piping follows the manufacturer design rules.** In the pipe the agent travels as a liquid or a two-phase flow, not as a gas. So:
@@ -225,6 +225,16 @@
 - Google Analytics 4 (`G-SCP3PP9VKL`) is installed directly with gtag.js on every page through `src/layouts/BaseLayout.astro` (an `is:inline` script in `<head>`).
 - No Google Tag Manager is used. An earlier GTM snippet (`GTM-5PRTLZN9`) was replaced because the user only works in GA4.
 
+## Revision 10 (2026-12-26) — no brands, sponsors, realistic people, inert gases
+
+- **No brands on the site (user decision).** Every manufacturer, product line and trade name was removed from guides, simulators, catalog, product sheets, `llms.txt`, manifest and docs. Only generic designations (FK-5-1-12, HFC-227ea, IG-541…), NFPA standards and applicable law are cited. UL / FM are kept as listing/approval bodies required by NFPA.
+  - Guides: the `reference` block became a generic `typologies` block ("Tipologías de equipo") in `[slug].astro`.
+  - `products.js`: generic equipment type + listing per pump-room component; `featuredBrands` and `designBasis.brands` removed.
+  - The `fm200` scenario id is now `hfc227ea`.
+- **Sponsors.** `src/data/sponsors.js` (tiers: principal ×1, patrocinadores ×4, colaboradores ×6; contact e-mail; logo list with optional `until` date). `SponsorStrip.astro` sits above the footer on every page, with "Tu logo aquí" slots linking to `/auspicia/` (audience, tiers, transparency rules, mailto form). Sponsor links use `rel="sponsored"`. Header and footer link to `/auspicia/`; added to the sitemap.
+- **Realistic people.** CC0 animated humans (Quaternius, `public/models/people/`, optimized with glTF-Transform + meshopt). `src/three/people/realHumans.js` swaps them into `makeWorker()` once loaded (procedural figure stays as fallback), keeps the deterministic `pose(phase)` / `idle(t)` API, recolors vest, helmet and skin, and smooths normals. Seated figures stay procedural. `outfit` option: worker, casual, business, woman, woman-dress.
+- **Inert gas system.** `gases-inertes` is now a simulator + guide: `src/data/guides/gases-inertes.js`, `cleanAgentSim('gases-inertes')` (IG-541, 300 bar, 40 %, O₂ 12,5 %, 60 s discharge, O₂ HUD) and variant `ig` in `serverRoom.js` (8-cylinder bank in two rows in the technical corridor, manifold, orifice plate between flanges, larger relief vent). OG image `public/images/og-gases-inertes.jpg`.
+
 ## Pending (next session)
 - After deploying, check in GA4 → Reports → Realtime that visits arrive (`G-SCP3PP9VKL`).
 
@@ -232,24 +242,24 @@
 - Test native fullscreen, walk pad, sound and the PWA install on iOS and Android once deployed (hazard simulators included).
 - Deploy `dist/` (or `release/fireapp-dist-*.zip`) to fireapp.innext.cl, including `.htaccess`, and submit the sitemap in Search Console.
 - Dock floor height (warehouse floor at grade).
-- Specialist review of the guide values (FK-5-1-12, HFC-227ea, CO₂, water mist).
-- Confirm with the ANSUL distributor in Chile: whether AQUASONIC is still current, and whether FM-200 25 bar and SAPPHIRE are available.
+- Specialist review of the guide values (FK-5-1-12, HFC-227ea, inert gases, CO₂, water mist).
+- Confirm the sponsor contact e-mail in `src/data/sponsors.js` (placeholder `contacto@innext.cl`) and add the first sponsor logos.
 - Specialist review of the hazard simulator sequences and example values; performance check on real phones.
 - Visual check on a real device of the new clean agent piping and the CO₂ electrical room. Regenerate `public/images/og-co2.jpg`, which still shows the genset room.
-- Specialist review of the CO₂ electrical room values and the clean agent piping rules against the ANSUL SAPPHIRE PLUS / FM-200 design manuals (10 or 15 diameters, split limits).
-- Next stage: inert gases (INERGEN) guide + simulator, NFPA 72 detection and kitchens (R-102).
+- Specialist review of the CO₂ electrical room values and the clean agent piping rules against the listed design manuals (10 or 15 diameters, split limits). Manuals may be used internally; they are never cited on the site.
+- Next stage: NFPA 72 detection and alarm, and commercial kitchens (wet chemical, NFPA 17A / 96), each with guide + simulator. Realistic floor and wall textures. Check the realistic people on real phones (5 skinned models, ~2 MB, lazy-loaded).
 
 ## Known Remaining Gaps
 
 - Geometry is strong L2 / partial L3, but not yet manufacturer-accurate enough to be considered final digital twin quality.
-- SPP, Clarke and Tornatech assets are still stylized references, not exact modeled products.
+- Pump, controller and engine assets are generic stylized models, not exact products (by policy: no brands).
 - The three.js chunk (~770 kB) is lazy-loaded; warning limit raised to 800 kB.
 - Building floor is at grade (0,15 m) instead of dock height, so forklifts reach into trailers with raised forks rather than driving onto a leveler.
 - Chilean code references are prepared at framework level, but still need deeper per-component localization in future passes.
 
 ## Recommended Next Module
 
-- Clean agent system: FK-5-1-12 / Novec 1230 low pressure.
+- NFPA 72 detection and alarm suite (the clean agent and inert gas systems are done).
 
 ## Resume Notes
 

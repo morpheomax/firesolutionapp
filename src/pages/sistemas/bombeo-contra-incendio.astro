@@ -8,6 +8,7 @@ import StatusBadge from '../../components/site/StatusBadge.astro';
 import FaqList from '../../components/site/FaqList.astro';
 import SystemCard from '../../components/site/SystemCard.astro';
 import FirePumpLearningExperience from '../../components/FirePumpLearningExperience.jsx';
+import SponsorCredit from '../../components/site/SponsorCredit.astro';
 import { componentOrder, firePumpComponents, packagedPumpSystem, standardsReference } from '../../data/firePumpSystem.js';
 import { chapterDefs as chapterDefsRaw, sequenceSteps } from '../../data/sequences.js';
 import { systems, systemsBySlug, hasPage, systemUrl } from '../../data/systems.js';
@@ -171,8 +172,9 @@ const pageNav = [
 					<div slot="fallback" class="grid h-[72svh] min-h-[440px] place-items-center rounded-2xl border border-slate-200 bg-white text-sm text-slate-500">Cargando simulador 3D…</div>
 				</FirePumpLearningExperience>
 			</div>
+			<SponsorCredit />
 			<p class="mt-3 text-xs leading-5 text-slate-500">
-				Valores y modelos referenciales con fines educativos. Verifica la edición NFPA adoptada por la autoridad competente y los catálogos vigentes de cada fabricante; las marcas se citan solo como referencia de familias de producto.
+				Valores y modelos referenciales con fines educativos. Verifica la edición NFPA adoptada por la autoridad competente y el catálogo listado vigente de los equipos que se instalen.
 			</p>
 		</Container>
 	</section>

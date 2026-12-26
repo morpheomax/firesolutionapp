@@ -3,7 +3,7 @@
 // (campus.js, dataHallSite.js), el modo caminar (colisiones) y el plano 2D del
 // visor (CampusMap.jsx).
 //  · serverHall → sitio compacto: solo el edificio de datos con su entorno
-//    inmediato (FK-5-1-12, FM-200).
+//    inmediato (FK-5-1-12, HFC-227ea).
 //  · elecRoom, turbine → campus de energía y servicios (CO₂, agua nebulizada).
 
 export const SLOTS = {

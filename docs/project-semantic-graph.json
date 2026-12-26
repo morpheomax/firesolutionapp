@@ -14,7 +14,7 @@
     "productionUrl": "https://fireapp.innext.cl",
     "deployment": "static dist/ (pnpm build) uploaded to hosting; HTTPS required for service worker",
     "status": {
-      "updated": "2026-12-13",
+      "updated": "2026-12-26",
       "done": [
         "module 01 3D + timeline",
         "logistics with outbound dock 0",
@@ -25,8 +25,7 @@
         "guides FK-5-1-12 (NFPA 2001) and CO2 (NFPA 12)",
         "site UI kit src/components/site",
         ".htaccess + 404 + sitemap auto-generated",
-        "guides HFC-227ea (FM-200) and water mist (NFPA 750)",
-        "ANSUL (Johnson Controls) as the reference manufacturer: reference block per guide + refLine on cards",
+        "guides HFC-227ea and water mist (NFPA 750)",
         "stage closed: 1 simulator + 4 guides",
         "3D simulators for special hazards: FK-5-1-12 and HFC-227ea (data center), CO2 (generator room, lock-out valve), water mist (gas turbine-generator enclosure, twin fluid)",
         "shared hazards engine src/three/hazards (engine.js + kit.js + scenarios/*) with timeline install → commissioning → fire",
@@ -35,13 +34,17 @@
         "one viewer standard: FireSystemViewer shared by pump and hazard simulators (fullscreen F, sound, walk, tours, campus map, HQ, hint, hover)",
         "SEO/GEO for simulators: per-system OG images, WebApplication JSON-LD, sitemap images, manifest shortcuts per simulator, sw fireapp-v3",
         "pump simulator step 9 (a-diesel): fuel tank per NFPA 20-2022 11.4.1.3.1 (12 h of engine consumption + 5 % expansion + 5 % sump); replaced legacy 1 gal/HP in sequences.js, firePumpSystem.js, dieselAux.js tank label ('12 h') and llms.txt",
-        "clean agents split into two scenarios (src/three/hazards/scenarios/serverRoom.js): fk5112 = FK-5-1-12 70 bar (ANSUL SAPPHIRE PLUS), cylinders in the technical corridor outside the room, sealed wall penetration; fm200 = HFC-227ea 25 bar, cylinders inside the room. Single protected room, no selector valves (user choice 2026-12-13)",
+        "clean agents split into two scenarios (src/three/hazards/scenarios/serverRoom.js): fk5112 = FK-5-1-12 70 bar, cylinders in the technical corridor outside the room, sealed wall penetration; hfc227ea (was fm200) = HFC-227ea 25 bar, cylinders inside the room. Single protected room, no selector valves (user choice 2026-12-13)",
         "clean agent piping per manufacturer design rules: no crosses, every flow-splitting tee with both outlets in the horizontal plane (bull tee / side tee), >=10 pipe diameters straight between an elbow and the next tee, balanced 'H' network above the false ceiling hung from the slab, drops with elbows to nozzles; new kit pieces teeFitting, pipeHanger, elbow collars; new step i-tees",
         "compact data hall site for the clean agent simulators (src/three/hazards/dataHallSite.js + DATA_SITE/dataSiteColliders in campusLayout.js): only the data building (protected room, technical corridor, UPS room, NOC with operators, office, spare parts) with road loop, parking, gate, assembly point, people and van; second data hall, chillers, generator building, turbine and substation removed from that scene (~13 % fewer triangles); CampusMap.jsx draws the compact plan",
         "CO2 simulator now protects an electrical room (switchgear lineup, cable trench, cable trays; deep-seated electrical fire, 50 % design, 30 % in 2 min, design in <= 7 min, smoke detection) instead of a diesel genset; slot genRoom renamed elecRoom; same 'H' piping without crosses",
         "shared outdoor parts extracted to src/three/hazards/siteParts.js (fence, trees, parked cars, van loop, road loop)",
         "viewer map standard (FireSystemViewer.jsx, all simulators incl. pump): compact bottom-right panel with max height (svg fitted, aspect kept), minimize / enlarge buttons, toolbar layer z-20 above the map z-10 so it never covers Fullscreen/HQ/Plano",
-        "Google Analytics 4 (G-SCP3PP9VKL) via gtag.js on every page (src/layouts/BaseLayout.astro); replaces the earlier GTM container snippet (the user only uses GA4)"
+        "Google Analytics 4 (G-SCP3PP9VKL) via gtag.js on every page (src/layouts/BaseLayout.astro); replaces the earlier GTM container snippet (the user only uses GA4)",
+        "no brands on the site (user decision 2026-12-26): manufacturers, product lines and trade names removed from guides, simulators, catalog, products.js, llms.txt, manifest and docs; guides use a generic 'typologies' block; only NFPA, applicable law and generic agent designations are cited (UL/FM kept as listing bodies)",
+        "sponsors: src/data/sponsors.js + SponsorStrip.astro above the footer on every page + /auspicia/ page (tiers, transparency rules, mailto form, rel=sponsored)",
+        "realistic people: CC0 animated humans (public/models/people, meshopt) via src/three/people/realHumans.js, swapped into makeWorker() with procedural fallback; outfits worker/casual/business/woman/woman-dress",
+        "inert gases IG-541 guide + 3D simulator (/sistemas/gases-inertes/): serverRoom variant 'ig' (8-cylinder 300 bar bank, orifice plate, larger relief vent), 60 s discharge, O2 HUD"
       ],
       "pending": [
         "verify Organization url innext.cl and isAccessibleForFree/'gratuito'",
@@ -49,15 +52,15 @@
         "deploy + Search Console sitemap",
         "dock floor height",
         "specialist review of guide values (FK-5-1-12, HFC-227ea, CO2, water mist)",
-        "confirm with ANSUL Chile: AQUASONIC is current; FM-200 25 bar and SAPPHIRE are available",
-        "guides: inert gases (INERGEN), NFPA 72 detection, kitchens (R-102)",
         "specialist review of simulator sequences and example values (concentrations, delays, pressures)",
         "mobile performance check of hazard simulators on real devices",
-        "next stage: inert gases (INERGEN) guide + simulator, NFPA 72 detection, kitchens (R-102)",
         "possible future module: mining site environment (user option, not chosen for now)",
         "visual check on a real device of the new clean agent piping (tees, drops, wall penetration) and the electrical room; regenerate og-co2.jpg (still shows the genset room) and og images of FK/FM if they show the old campus",
-        "specialist review: CO2 electrical room values (50 %, 30 % in 2 min, 7 min, ~20 min hold) and clean agent piping rules vs the ANSUL SAPPHIRE PLUS / FM-200 design manuals (10 vs 15 diameters, split limits)",
-        "after deploy: verify GA4 Realtime receives visits (G-SCP3PP9VKL)"
+        "after deploy: verify GA4 Realtime receives visits (G-SCP3PP9VKL)",
+        "confirm sponsor contact e-mail in src/data/sponsors.js (placeholder contacto@innext.cl) and add first sponsor logos",
+        "specialist review of the inert gas values (40 %, O2 12.5 %, 60 s, orifice ~60 bar) and of the clean agent piping rules vs listed design manuals (manuals used internally, never cited)",
+        "next stage: NFPA 72 detection and alarm, commercial kitchens (wet chemical, NFPA 17A/96), each with guide + simulator; realistic floor/wall textures",
+        "check realistic people performance on real phones (5 skinned models, ~2 MB lazy-loaded)"
       ]
     },
     "siteMap": {
@@ -66,19 +69,15 @@
       "/sistemas/fk-5-1-12/": "guide + 3D simulator (#simulador)",
       "/sistemas/co2/": "guide + 3D simulator (#simulador)",
       "/sistemas/hfc-227ea/": "guide + 3D simulator (#simulador)",
-      "/sistemas/agua-nebulizada/": "guide + 3D simulator (#simulador)"
+      "/sistemas/agua-nebulizada/": "guide + 3D simulator (#simulador)",
+      "/sistemas/gases-inertes/": "guide + 3D simulator (#simulador)",
+      "/auspicia/": "sponsor tiers + contact form"
     },
-    "referenceManufacturer": {
-      "specialHazards": "ANSUL (Johnson Controls), text only with verify note",
-      "lines": {
-        "fk-5-1-12": "SAPPHIRE 25 bar / PLUS 70 bar / Compact",
-        "hfc-227ea": "ANSUL FM-200 25 bar + AUTOPULSE",
-        "co2": "High Pressure Carbon Dioxide System",
-        "agua-nebulizada": "AQUASONIC (verify)",
-        "gases-inertes": "INERGEN",
-        "cocinas-comerciales": "R-102"
-      },
-      "alternatives": "Fike, Kidde, Chemetron; water mist: Marioff HI-FOG, FOGTEC"
+    "brandPolicy": {
+      "site": "no brands; generic designations, NFPA standards and applicable law only",
+      "internal": "manufacturer manuals may be used for design but are never cited",
+      "sponsors": "sponsor logos only in SponsorStrip and /auspicia/",
+      "decidedBy": "user, 2026-12-26"
     }
   },
   "knowledgeDomains": [
@@ -86,34 +85,20 @@
       "id": "nfpa-standards",
       "label": "Normativa NFPA",
       "concepts": [
+        "NFPA 12",
         "NFPA 13",
+        "NFPA 17A",
         "NFPA 20",
+        "NFPA 2001",
         "NFPA 22",
         "NFPA 24",
         "NFPA 25",
         "NFPA 70",
-        "NFPA 72"
+        "NFPA 72",
+        "NFPA 750",
+        "NFPA 96"
       ],
       "role": "Base normativa del contenido tecnico actual"
-    },
-    {
-      "id": "brands",
-      "label": "Fabricantes y marcas",
-      "concepts": [
-        "SPP",
-        "Clarke",
-        "Tornatech",
-        "Tyco",
-        "Victaulic",
-        "Potter",
-        "Notifier",
-        "Simplex",
-        "Viking",
-        "Reliable",
-        "Chemetron",
-        "ANSUL"
-      ],
-      "role": "Referencias activas del modulo 1 y roadmap de futuros modulos"
     }
   ],
   "runtimeArchitecture": [
@@ -265,7 +250,7 @@
     {
       "source": "src/data/guides/*.js",
       "target": "src/pages/sistemas/[slug].astro",
-      "relation": "reference block (ANSUL) + optional environment note rendered per guide"
+      "relation": "generic typologies block + optional environment note rendered per guide"
     },
     {
       "source": "src/pages/sistemas/[slug].astro",
@@ -350,7 +335,7 @@
     {
       "source": "src/three/hazards/scenarios/index.js",
       "target": "src/three/hazards/scenarios/serverRoom.js",
-      "relation": "registers fk5112 and fm200 (buildServerRoom variants fk / fm)"
+      "relation": "registers fk5112, hfc227ea and ig541 (buildServerRoom variants fk / fm / ig)"
     },
     {
       "source": "src/three/hazards/scenarios/serverRoom.js",
@@ -382,14 +367,9 @@
       "viewer": "src/components/FirePumpSystem3D.jsx",
       "data": "src/data/firePumpSystem.js",
       "learningGoal": "Explicar el circuito completo desde el estanque apernado hasta la red perimetral y los rociadores, con foco tecnico y comercial.",
-      "brands": [
-        "SPP",
-        "Clarke",
-        "Tornatech"
-      ],
       "expandedScope": [
-        "Estanque cilindrico tipo Supertank-style en reemplazo de la lectura rectangular inicial.",
-        "Tanque diesel visible y sistema de escape del driver Clarke.",
+        "Estanque cilindrico tipo apernado en reemplazo de la lectura rectangular inicial.",
+        "Tanque diesel visible y sistema de escape del motor diésel.",
         "Conexiones ranuradas como detalle constructivo del piping.",
         "Continuidad visual hacia red perimetral, hidrantes, FDC y riser de rociadores.",
         "Bodega semiabierta con red de rociadores visible para explicar el tramo final del circuito.",
@@ -420,9 +400,9 @@
   ],
   "futureExpansion": [
     "Agregar un tramo visible de red de rociadores y distribucion de bodega sobre la misma base de datos.",
-    "Incorporar modulo de FK-5-1-12 / Novec 1230 de baja presion para datacenter.",
+    "Incorporar modulo de FK-5-1-12 de baja presion para datacenter.",
     "Incorporar modulo de CO2 de alta presion para datacenter.",
-    "Añadir deteccion convencional e inteligente con referencias Simplex y Notifier."
+    "Añadir deteccion convencional e inteligente."
   ],
   "maintenanceRule": "Actualizar este grafo cuando cambien rutas, modulos, fuentes de datos o el alcance educativo principal."
 }

@@ -5,16 +5,23 @@ Webapp educativa que explica sistemas contra incendio según NFPA: cómo funcion
 | Sistema | Ruta | Estado |
 | --- | --- | --- |
 | Bombeo contra incendio (NFPA 20, 22, 24, 13, 72) | `/sistemas/bombeo-contra-incendio/` | Simulador 3D + guía |
-| Agente limpio FK-5-1-12 (NFPA 2001) · ref. ANSUL SAPPHIRE | `/sistemas/fk-5-1-12/` | Simulador 3D (sala de servidores) + guía |
-| HFC-227ea / FM-200 (NFPA 2001) · ref. ANSUL FM-200 | `/sistemas/hfc-227ea/` | Simulador 3D (sala de servidores) + guía |
-| Dióxido de carbono CO₂ (NFPA 12) · ref. ANSUL High Pressure CO₂ | `/sistemas/co2/` | Simulador 3D (sala de generador) + guía |
-| Agua nebulizada (NFPA 750) · ref. ANSUL AQUASONIC (verificar vigencia) | `/sistemas/agua-nebulizada/` | Simulador 3D (turbina a gas con generador) + guía |
-| Gases inertes (ref. ANSUL INERGEN), detección, espuma, cocinas (ref. ANSUL R-102), extintores | — | Próximamente (en el catálogo) |
+| Agente limpio FK-5-1-12 (NFPA 2001) | `/sistemas/fk-5-1-12/` | Simulador 3D (sala de servidores, 70 bar) + guía |
+| Agente limpio HFC-227ea (NFPA 2001) | `/sistemas/hfc-227ea/` | Simulador 3D (sala de servidores, 25 bar) + guía |
+| Gases inertes IG-541 / IG-55 (NFPA 2001) | `/sistemas/gases-inertes/` | Simulador 3D (sala de servidores, banco de 300 bar y placa orificio) + guía |
+| Dióxido de carbono CO₂ (NFPA 12) | `/sistemas/co2/` | Simulador 3D (sala eléctrica) + guía |
+| Agua nebulizada (NFPA 750) | `/sistemas/agua-nebulizada/` | Simulador 3D (turbina a gas con generador) + guía |
+| Detección y alarma, espuma, cocinas comerciales, extintores | — | Próximamente (en el catálogo) |
+| Auspicia | `/auspicia/` | Niveles de auspicio y formulario de contacto |
 
-**Fabricante de referencia:**
-- Para agentes limpios, CO₂ y agua nebulizada la referencia es **ANSUL (Johnson Controls)**. Cada guía muestra un bloque «Sistema de referencia» con la línea de producto, las alternativas y una nota de verificación.
-- Los criterios siguen la norma NFPA, no los manuales del fabricante.
-- Las marcas aparecen solo como texto.
+**Política de marcas (decisión del usuario, 2026-12-26):**
+- El sitio **no menciona marcas comerciales** (ni fabricantes de referencia, ni nombres comerciales de agentes). Solo designaciones genéricas (FK-5-1-12, HFC-227ea, IG-541…), normas NFPA y normativa aplicable.
+- Los manuales de fabricantes se pueden usar internamente para diseñar, pero no se citan.
+- Las guías muestran un bloque genérico «Tipologías de equipo» (`typologies`); las fichas del bombeo describen el tipo de equipo y su listado (`products.js`).
+- Las únicas marcas visibles son los logos de **auspiciadores**, solo en la franja de auspicio y en `/auspicia/`.
+
+**Auspiciadores:** edita `src/data/sponsors.js` (niveles, correo de contacto y lista de logos en `public/sponsors/`). La franja `SponsorStrip.astro` aparece sobre el pie de página en todo el sitio; los espacios libres invitan a auspiciar.
+
+**Personas 3D:** modelos humanos animados CC0 (Quaternius) en `public/models/people/` (ver `LICENSE.txt`), cargados por `src/three/people/realHumans.js`. Reemplazan a la figura procedural de `makeWorker()` cuando terminan de cargar; opción `outfit`: worker, casual, business, woman, woman-dress.
 
 Producción: **<https://fireapp.innext.cl>**
 
@@ -85,13 +92,14 @@ src/
   data/
     systems.js                 Catálogo: categorías, sistemas, estado (simulator / guide / planned)
     standards.js               Normas NFPA del sitio (la tabla del inicio)
-    guides/                    Contenido de cada guía (fk-5-1-12, hfc-227ea, co2, agua-nebulizada) + index.js
+    guides/                    Contenido de cada guía (fk-5-1-12, hfc-227ea, gases-inertes, co2, agua-nebulizada) + index.js
                                Campos: principle, types, applications, components, sequence, criteria,
-                               install, safety, environment (opcional), reference (ANSUL), faqs
+                               install, safety, environment (opcional), typologies (genéricas, sin marcas), faqs
     firePumpSystem.js          Componentes del bombeo (ES/EN), subsistemas, normas
     sequences.js               28 pasos: instalación, comisionamiento, incendio
-    products.js                Marcas de referencia (texto, verify: true)
-    simulators/                Datos de los simuladores de riesgos especiales (cleanAgent(slug) → FK-5-1-12 70 bar / FM-200 25 bar, co2 → sala eléctrica, waterMist)
+    products.js                Especificación genérica por equipo del bombeo (tipo + listado, sin marcas)
+    sponsors.js                Auspiciadores: niveles, correo y logos
+    simulators/                Datos de los simuladores de riesgos especiales (cleanAgent(slug) → FK-5-1-12 70 bar / HFC-227ea 25 bar / IG-541 300 bar, co2 → sala eléctrica, waterMist)
                                componentes, pasos (instalación → pruebas → incendio), vistas, estado inicial, HUD
   three/
     core/        createViewer (render loop y API), navigation (orbitar/caminar),
@@ -102,12 +110,13 @@ src/
     geometry/    pipes, fittings, valves, instruments
     animation/   timeline, installer, stateApplier, logistics (tráfico y andenes)
     hydraulics/  simulation (curva de bomba y setpoints)
+    people/      realHumans.js: personas realistas (glTF CC0 animados) sobre makeWorker()
     layout.js    Posiciones y rutas: fuente única (DOCK_STATIC / DYNAMIC / OUTBOUND)
     world.js     Registro de objetos dinámicos (incluye dyn.doors)
     hazards/     engine.js (visor común: selección, línea de tiempo, efectos), kit.js (piezas
                  genéricas: recinto, cilindros, boquillas, detectores, panel, pulsadores, fuego,
                  nube de agente, niebla, personas, tees y colgadores de cañería),
-                 scenarios/ (serverRoom → fk5112 y fm200, co2, waterMist)
+                 scenarios/ (serverRoom → fk5112, hfc227ea e ig541, co2, waterMist)
                  campus.js: campus de energía y servicios (edificio de datos cerrado, edificio de
                  energía con sala eléctrica, turbina, chillers, subestación) para CO₂ y agua nebulizada
                  dataHallSite.js: sitio compacto del edificio de datos para los agentes limpios
@@ -203,22 +212,22 @@ Además:
    - [Rich Results Test](https://search.google.com/test/rich-results)
    - registra el sitio en Google Search Console y envía el sitemap
 
-Al publicar una versión con cambios en `sw.js`, sube `VERSION` (hoy `fireapp-v2`) para invalidar la caché de los clientes.
+Al publicar una versión con cambios en `sw.js`, sube `VERSION` (hoy `fireapp-v4`) para invalidar la caché de los clientes.
 
 ## Pendientes
 
 - **Por verificar:**
   - URL de la organización (`https://innext.cl`) en el JSON-LD
   - `isAccessibleForFree` y la mención "gratuito" en `llms.txt`
-  - marcas y modelos en `products.js`
+  - correo de auspicios en `src/data/sponsors.js` (hoy `contacto@innext.cl`, confirmar)
 - **Probar en el sitio publicado:**
   - pantalla completa nativa en iOS y Android (la versión CSS sí está probada)
   - instalación como PWA
-- **Revisión técnica de las guías** (FK-5-1-12, HFC-227ea, CO₂ y agua nebulizada): valores referenciales que debe validar un especialista con la edición NFPA vigente.
-- **ANSUL:** confirmar con el distribuidor en Chile la vigencia de AQUASONIC y la disponibilidad de FM-200 25 bar y SAPPHIRE.
+- **Revisión técnica de las guías** (FK-5-1-12, HFC-227ea, gases inertes, CO₂ y agua nebulizada): valores referenciales que debe validar un especialista con la edición NFPA vigente.
+- **Proveedores:** confirmar con proveedores locales la disponibilidad de las tipologías mostradas (sin citarlos en el sitio).
 - **3D:** altura del piso de andén frente al semirremolque (ajuste fino).
 - **Simuladores de riesgos especiales:** revisión de especialista de secuencias y valores de ejemplo; prueba de rendimiento en celulares reales.
-- **Próxima etapa:** gases inertes (INERGEN) con guía y simulador, detección NFPA 72 y cocinas (R-102); evaluaciones.
+- **Próxima etapa:** detección y alarma NFPA 72 y cocinas comerciales (químico húmedo, NFPA 17A / 96) con guía y simulador; texturas realistas de pisos y muros; evaluaciones.
 
 ## Memoria del proyecto
 

@@ -41,18 +41,16 @@ export const systems = [
     summary:
       'Agente halocarbonado que se almacena líquido y se descarga como gas en 10 segundos, sin residuos ni daño a equipos electrónicos.',
     standards: ['nfpa-2001', 'nfpa-72'],
-    refLine: 'ANSUL SAPPHIRE',
   },
   {
     slug: 'hfc-227ea',
     status: 'simulator',
     category: 'gas',
-    name: 'HFC-227ea (FM-200)',
+    name: 'Agente limpio HFC-227ea',
     tagline: 'El agente limpio más instalado de las últimas décadas.',
     summary:
       'Agente halocarbonado que se descarga en 10 segundos y extingue por absorción de calor. Apto para recintos ocupados, pero con alto potencial de calentamiento global.',
     standards: ['nfpa-2001', 'nfpa-72'],
-    refLine: 'ANSUL FM-200',
   },
   {
     slug: 'co2',
@@ -63,17 +61,15 @@ export const systems = [
     summary:
       'Extingue desplazando el oxígeno. Muy eficaz en salas de máquinas, generadores y procesos industriales, pero letal a la concentración de diseño.',
     standards: ['nfpa-12', 'nfpa-72'],
-    refLine: 'ANSUL High Pressure CO₂',
   },
   {
     slug: 'gases-inertes',
-    status: 'planned',
+    status: 'simulator',
     category: 'gas',
     name: 'Gases inertes IG-541 / IG-55',
     tagline: 'Mezclas de nitrógeno y argón para recintos ocupados.',
-    summary: 'Reducen el oxígeno a un nivel que apaga el fuego pero permite respirar durante la evacuación.',
-    standards: ['nfpa-2001'],
-    refLine: 'ANSUL INERGEN (IG-541)',
+    summary: 'Gas comprimido a 200–300 bar que baja el oxígeno a ≈ 12,5 %: apaga el fuego pero permite respirar durante la evacuación. Sin residuos ni impacto climático.',
+    standards: ['nfpa-2001', 'nfpa-72'],
   },
   {
     slug: 'deteccion-alarma',
@@ -93,7 +89,6 @@ export const systems = [
     summary:
       'Agua a presión que sale en gotas muy finas: enfría, desplaza oxígeno junto a la llama y bloquea el calor radiante usando una fracción del agua de un rociador.',
     standards: ['nfpa-750'],
-    refLine: 'ANSUL AQUASONIC (verificar vigencia)',
   },
   {
     slug: 'espuma',
@@ -112,7 +107,6 @@ export const systems = [
     tagline: 'Químico húmedo sobre campanas y freidoras.',
     summary: 'Protección de campanas, ductos y equipos de cocción con agente químico húmedo.',
     standards: ['nfpa-17a', 'nfpa-96'],
-    refLine: 'ANSUL R-102',
   },
   {
     slug: 'extintores',

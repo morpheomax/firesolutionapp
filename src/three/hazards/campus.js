@@ -17,7 +17,7 @@ export { SLOTS };
 // El escenario construye su recinto en el origen; el campus se desplaza para
 // que ese origen coincida con el slot. El edificio del slot activo se dibuja
 // en corte (interior visible); los demás, cerrados.
-// Las salas de servidores (FK-5-1-12, FM-200) usan un sitio propio, más
+// Las salas de servidores (FK-5-1-12, HFC-227ea) usan un sitio propio, más
 // liviano: dataHallSite.js.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -212,7 +212,7 @@ export function buildCampus(ctx, slotId) {
     },
     {
       speed: 0.016,
-      up: createPerson(g, [[30, 3], [30, 18], [44, 18], [44, 3], [30, 3]], { seed: 32, vest: 'orange', helmet: 'yellow' }),
+      up: createPerson(g, [[30, 3], [30, 18], [44, 18], [44, 3], [30, 3]], { seed: 32, outfit: 'casual' }),
     },
     {
       speed: 0.01,

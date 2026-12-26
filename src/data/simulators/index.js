@@ -6,6 +6,7 @@ import { waterMistSim } from './waterMist.js';
 const factories = {
   'fk-5-1-12': () => cleanAgentSim('fk-5-1-12'),
   'hfc-227ea': () => cleanAgentSim('hfc-227ea'),
+  'gases-inertes': () => cleanAgentSim('gases-inertes'),
   co2: () => co2Sim,
   'agua-nebulizada': () => waterMistSim,
 };

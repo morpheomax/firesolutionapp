@@ -1,16 +1,16 @@
-// Guía técnica: agente limpio HFC-227ea (FM-200), NFPA 2001.
+// Guía técnica: agente limpio HFC-227ea, NFPA 2001.
 // Valores referenciales con fin educativo: verificar la edición NFPA adoptada y el listado/manual del fabricante.
-// FM-200 es marca registrada de Chemours; el nombre genérico del agente es HFC-227ea (heptafluoropropano).
+// Se usa solo el nombre genérico del agente (HFC-227ea, heptafluoropropano), sin marcas comerciales.
 export default {
   slug: 'hfc-227ea',
   seo: {
-    title: 'Agente limpio HFC-227ea (FM-200) NFPA 2001: guía y simulador 3D | FireSolutions Academy',
+    title: 'Agente limpio HFC-227ea NFPA 2001: guía y simulador 3D | FireSolutions Academy',
     description:
-      'Guía y simulador 3D del agente limpio HFC-227ea (FM-200) según NFPA 2001: cómo extingue, descarga en 10 s, concentración de diseño, NOAEL, impacto ambiental, instalación y pruebas.',
+      'Guía y simulador 3D del agente limpio HFC-227ea según NFPA 2001: cómo extingue, descarga en 10 s, concentración de diseño, NOAEL, impacto ambiental, instalación y pruebas.',
   },
-  h1: 'Sistema de agente limpio HFC-227ea (FM-200): cómo funciona y cuándo usarlo',
+  h1: 'Sistema de agente limpio HFC-227ea: cómo funciona y cuándo usarlo',
   lead:
-    'El HFC-227ea, conocido por la marca FM-200, es un agente halocarbonado que se almacena como gas licuado presurizado con nitrógeno. Se descarga en 10 segundos, apaga el fuego absorbiendo calor y no deja residuos. Fue el reemplazo más usado del halón 1301 en salas de servidores y salas eléctricas.',
+    'El HFC-227ea (heptafluoropropano) es un agente halocarbonado que se almacena como gas licuado presurizado con nitrógeno. Se descarga en 10 segundos, apaga el fuego absorbiendo calor y no deja residuos. Fue el reemplazo más usado del halón 1301 en salas de servidores y salas eléctricas.',
   quickFacts: [
     { label: 'Norma', value: 'NFPA 2001' },
     { label: 'Descarga', value: '≤ 10 s' },
@@ -90,18 +90,15 @@ export default {
   ],
   environment:
     'El HFC-227ea es un hidrofluorocarbono (HFC). La Enmienda de Kigali al Protocolo de Montreal establece la reducción gradual de las HFC, lo que puede afectar la disponibilidad y el costo de las recargas. Muchos proyectos nuevos eligen FK-5-1-12 o gases inertes; los sistemas existentes siguen siendo válidos con mantención adecuada.',
-  reference: {
-    brand: 'ANSUL (Johnson Controls)',
-    url: 'https://www.ansul.com/gaseous-suppression-agent-releasing/halocarbon-fire-suppression-systems/fm200_25_bar_system_fsp/',
+  typologies: {
     lines: [
-      { name: 'ANSUL FM-200 25 bar', text: 'Sistema de HFC-227ea listado UL y aprobado FM para fuegos clase A, B y C, con almacenamiento hasta 25 bar.' },
-      { name: 'AUTOPULSE', text: 'Paneles de detección y liberación del mismo fabricante, usados para comandar la descarga.' },
+      { name: 'Sistema de 25 bar', text: 'Cilindros de HFC-227ea presurizados con nitrógeno hasta 25 bar, para fuegos clase A, B y C.' },
+      { name: 'Panel de detección y liberación', text: 'Panel listado para liberar agentes, con lógica de zona cruzada, pre-descarga y aborto, que comanda la descarga.' },
     ],
-    alternatives: 'Fike, Kidde Fire Systems, Chemetron',
-    note: 'FM-200 es marca registrada de Chemours. Según el fabricante, la versión de 25 bar no se comercializa en Norteamérica: verificar la disponibilidad en Chile.',
+    note: 'Verificar con el proveedor la disponibilidad local de cada presión de almacenamiento. Cada fabricante define en su manual listado las presiones, los caudales de boquilla y los largos máximos de cañería: el cálculo final se hace con ese manual.',
   },
   faqs: [
-    { q: '¿FM-200 y HFC-227ea son lo mismo?', a: 'Sí. HFC-227ea (heptafluoropropano) es el nombre genérico del agente en NFPA 2001; FM-200 es una marca comercial. Distintos fabricantes ofrecen sistemas con el mismo agente.' },
+    { q: '¿Qué significa HFC-227ea?', a: 'Es la designación genérica del heptafluoropropano en NFPA 2001. Distintos fabricantes ofrecen sistemas listados con el mismo agente; el diseño se hace con el manual del sistema elegido.' },
     { q: '¿Es seguro para las personas?', a: 'A la concentración de diseño habitual (cerca de 7 %) está bajo su NOAEL de 9 %, por lo que se usa en recintos ocupados. Aun así, el procedimiento es evacuar durante la pre-descarga.' },
     { q: '¿HFC-227ea o FK-5-1-12?', a: 'Ambos descargan en 10 s y protegen el mismo tipo de riesgos. El FK-5-1-12 tiene un potencial de calentamiento global cercano a 1 y un margen de seguridad mayor (NOAEL 10 % para cerca de 5 % de diseño). El HFC-227ea tiene un potencial de calentamiento global alto y está sujeto a la reducción de HFC.' },
     { q: '¿Se puede seguir manteniendo un sistema existente?', a: 'Sí. Los sistemas instalados siguen siendo válidos y se mantienen según NFPA 2001. Conviene revisar con el proveedor la disponibilidad de recarga a largo plazo.' },

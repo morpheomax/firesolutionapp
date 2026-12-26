@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Simulador: envolvente acústica de turbina a gas con generador eléctrico, protegida
 // con agua nebulizada de doble fluido (agua + nitrógeno), NFPA 750.
-// Referencia de tipología: ANSUL AQUASONIC (verificar vigencia y datos en el
-// manual listado). Valores didácticos de ejemplo.
+// Tipología genérica de doble fluido; verificar datos en el manual del sistema
+// listado. Valores didácticos de ejemplo.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CAM = {
@@ -40,7 +40,7 @@ const components = {
     shortLabel: 'Estanque',
     name: { es: 'Estanque de agua del skid' },
     nfpa: ['NFPA 750 · suministro de agua'],
-    ref: 'ANSUL AQUASONIC (verificar)',
+    ref: 'Sistema de doble fluido agua-nitrógeno',
     function: { es: 'Guarda el agua limpia necesaria para el tiempo de descarga exigido por el listado.' },
     description: { es: 'Acero inoxidable, con indicador de nivel y filtro. La calidad del agua es clave: los orificios de los emisores son pequeños.' },
   },
@@ -343,7 +343,7 @@ const steps = [
 
 export const waterMistSim = {
   scenario: 'waterMist',
-  agent: { agent: 'Agua nebulizada', ref: 'ANSUL AQUASONIC (verificar)' },
+  agent: { agent: 'Agua nebulizada', ref: 'Sistema de doble fluido agua-nitrógeno' },
   title: 'Turbina-generador protegida con agua nebulizada',
   components,
   order: ['waterTank', 'n2Cylinders', 'skidValves', 'distribution', 'nozzles', 'detectors', 'releasingPanel', 'manualStations', 'notification', 'shutdowns', 'roomDoor', 'engine', 'enclosure'],

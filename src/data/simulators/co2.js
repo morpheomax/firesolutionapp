@@ -3,7 +3,7 @@
 // total de CO₂ alta presión (NFPA 12). Sala no ocupada normalmente. Riesgo
 // eléctrico de fuego profundo (deep-seated): concentración de diseño 50 %.
 // Valores didácticos de ejemplo: verificar con el manual listado del
-// fabricante (referencia: ANSUL High Pressure CO₂) y la edición NFPA vigente.
+// fabricante del sistema listado y la edición NFPA vigente.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CAM = {
@@ -53,7 +53,7 @@ const components = {
     shortLabel: 'Cilindros',
     name: { es: 'Banco de cilindros de CO₂ alta presión' },
     nfpa: ['NFPA 12'],
-    ref: 'ANSUL High Pressure CO₂',
+    ref: 'Batería de CO₂ de alta presión',
     function: { es: `Almacenan CO₂ líquido a ≈${P} bar (21 °C), fuera del recinto protegido, para no quedar expuestos al incendio.` },
     description: { es: 'Cilindros de 45 kg en bastidor, con válvula de descarga, manguera flexible y válvula de retención hacia el colector. Se verifican pesándolos (pérdida > 10 % → recargar).' },
   },
@@ -389,7 +389,7 @@ const steps = [
 
 export const co2Sim = {
   scenario: 'co2',
-  agent: { agent: 'CO₂', design: DESIGN, pressure: P, ref: 'ANSUL High Pressure CO₂' },
+  agent: { agent: 'CO₂', design: DESIGN, pressure: P, ref: 'Batería de CO₂ de alta presión' },
   title: 'Sala eléctrica protegida con CO₂',
   components,
   order: ['co2Cylinders', 'pilotActuation', 'lockoutValve', 'timeDelay', 'odorizer', 'dischargePiping', 'nozzles', 'detectors', 'releasingPanel', 'manualStations', 'notification', 'ventClosures', 'roomDoor', 'switchgear', 'cableSpaces', 'enclosure'],

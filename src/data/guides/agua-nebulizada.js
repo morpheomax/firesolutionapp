@@ -84,14 +84,12 @@ export default {
     'Coordinar la parada del equipo y del combustible antes o durante la descarga para evitar la reignición.',
     'No modificar boquillas, alturas ni separaciones sin revisar el listado del fabricante.',
   ],
-  reference: {
-    brand: 'ANSUL (Johnson Controls)',
-    url: 'https://www.ansul.com/gaseous-suppression-agent-releasing/watermist-systems',
+  typologies: {
     lines: [
-      { name: 'AQUASONIC', text: 'Sistema de doble fluido (agua y nitrógeno) con boquilla atomizadora, orientado a fuegos clase B en recintos cerrados. Opera a menor presión que los sistemas de alta presión.' },
+      { name: 'Doble fluido (agua y nitrógeno)', text: 'Boquilla atomizadora alimentada con agua y nitrógeno, orientada a fuegos clase B en recintos cerrados. Opera a menor presión que los sistemas de alta presión.' },
+      { name: 'Alta presión de un fluido', text: 'Bomba o cilindros que impulsan agua a más de 34,5 bar por boquillas de microgota; se usa en maquinarias, turbinas y patrimonio.' },
     ],
-    alternatives: 'Marioff HI-FOG, FOGTEC',
-    note: 'La información pública de AQUASONIC es de su lanzamiento: confirmar con el distribuidor ANSUL su vigencia, su listado y la edición NFPA 750 que cumple.',
+    note: 'NFPA 750 exige que el sistema esté listado para el riesgo concreto mediante ensayos de fuego. Cada fabricante define en su manual listado las presiones, los caudales de boquilla y los largos máximos de cañería: el cálculo final se hace con ese manual.',
   },
   faqs: [
     { q: '¿En qué se diferencia de un rociador?', a: 'El rociador moja superficies con gotas grandes para controlar el fuego. El agua nebulizada produce gotas mucho más finas que enfrían y desplazan oxígeno en el aire, usando bastante menos agua.' },

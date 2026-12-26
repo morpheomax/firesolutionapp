@@ -316,7 +316,7 @@ export function createLogistics(world) {
     { vest: 'orange', helmet: 'white', route: makeRoute([{ pts: [[26.2, -2]], dur: 22, hidden: true }, walker([[26.2, -2], [WAREHOUSE_DOOR.x - 0.4, WAREHOUSE_DOOR.z], [22.6, -2], [22.6, 15], [33, 18.2]]), { pts: [[33, 18.2]], dur: 6, hidden: true }]) },
   ];
   people.forEach((p, i) => {
-    const obj = makeWorker({ seed: i, vest: p.vest, helmet: p.helmet, prop: p.prop });
+    const obj = makeWorker({ seed: i, vest: p.vest, helmet: p.helmet, prop: p.prop, outfit: p.outfit });
     root.add(obj);
     agents.push({ kind: 'person', obj, route: p.route, clock: i * 6.1, smoothYaw: 8, inside: !!p.inside, role: p.role ?? 'staff', phase: i });
   });

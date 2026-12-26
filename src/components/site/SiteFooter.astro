@@ -7,7 +7,7 @@ interface Props {
 const { wide = false } = Astro.props;
 ---
 
-<footer class="mt-20 border-t border-slate-200 bg-white">
+<footer class="border-t border-slate-200 bg-white">
 	<Container wide={wide} class="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_0.8fr]">
 		<div class="sm:col-span-2 lg:col-span-1">
 			<a href="/" class="flex items-center gap-2">
@@ -34,13 +34,14 @@ const { wide = false } = Astro.props;
 				<li><a href="/#como-aprender" class="text-slate-700 hover:text-slate-950">Cómo aprender</a></li>
 				<li><a href="/#normas" class="text-slate-700 hover:text-slate-950">Normas NFPA</a></li>
 				<li><a href="/#preguntas" class="text-slate-700 hover:text-slate-950">Preguntas frecuentes</a></li>
+				<li><a href="/auspicia/" class="text-slate-700 hover:text-slate-950">Auspicia este proyecto</a></li>
 			</ul>
 		</div>
 	</Container>
 	<div class="border-t border-slate-100">
 		<Container wide={wide} class="flex flex-col gap-1 py-5 text-xs leading-5 text-slate-500 sm:flex-row sm:justify-between">
 			<p>© {new Date().getFullYear()} FireSolutions Academy · Innext Solutions</p>
-			<p>Recurso educativo: no reemplaza un proyecto de ingeniería. Marcas citadas solo como referencia.</p>
+			<p>Recurso educativo: no reemplaza un proyecto de ingeniería. Contenido genérico, sin marcas comerciales.</p>
 		</Container>
 	</div>
 </footer>

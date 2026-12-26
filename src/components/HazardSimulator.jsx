@@ -11,7 +11,7 @@ const MODES = [
 ];
 
 /** Edificio del campus que protege cada escenario (ver src/three/hazards/campusLayout.js). */
-const SLOT_BY_SCENARIO = { fk5112: 'serverHall', fm200: 'serverHall', co2: 'elecRoom', waterMist: 'turbine' };
+const SLOT_BY_SCENARIO = { fk5112: 'serverHall', hfc227ea: 'serverHall', ig541: 'serverHall', co2: 'elecRoom', waterMist: 'turbine' };
 
 const CAMPUS_LEGEND = [
   { label: 'Personal', color: 'bg-lime-400' },
@@ -228,7 +228,7 @@ export default function HazardSimulator({ simId }) {
                 </div>
                 {selected.ref && (
                   <p className="rounded-md bg-amber-50 px-3 py-2 text-[11px] leading-4 text-amber-800">
-                    Referencia: {selected.ref}. Verificar modelo, listado y manual vigente del fabricante.
+                    Tipología: {selected.ref}. Valores de ejemplo: el diseño real se hace con el manual del sistema listado que se instale.
                   </p>
                 )}
               </div>

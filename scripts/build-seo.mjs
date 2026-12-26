@@ -74,11 +74,10 @@ for (const s of systems.filter((x) => hasPage(x) && x.slug !== 'bombeo-contra-in
   push('', '### Seguridad');
   g.safety.forEach((x) => push(`- ${x}`));
   if (g.environment) push('', '### Impacto ambiental', g.environment);
-  if (g.reference) {
-    push('', `### Sistema de referencia: ${g.reference.brand} (marca citada como referencia; verificar listado vigente)`);
-    g.reference.lines.forEach((l) => push(`- ${l.name}: ${l.text}`));
-    push(`- Alternativas: ${g.reference.alternatives}`);
-    if (g.reference.note) push(`- Nota: ${g.reference.note}`);
+  if (g.typologies) {
+    push('', '### Tipologías de equipo (genéricas, sin marcas comerciales)');
+    g.typologies.lines.forEach((l) => push(`- ${l.name}: ${l.text}`));
+    if (g.typologies.note) push(`- Nota: ${g.typologies.note}`);
   }
 }
 
@@ -95,7 +94,7 @@ const imagesFor = (slug) => {
   return list.filter(pub).map((loc) => ({ loc, title: `Simulador 3D: ${s.name}` }));
 };
 const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const urls = [{ loc: `${SITE}/`, priority: '1.0', images: imagesFor(null) }, ...published.map((s) => ({ loc: `${SITE}${systemUrl(s.slug)}`, priority: s.status === 'simulator' ? '0.9' : '0.8', images: imagesFor(s.slug) }))];
+const urls = [{ loc: `${SITE}/`, priority: '1.0', images: imagesFor(null) }, ...published.map((s) => ({ loc: `${SITE}${systemUrl(s.slug)}`, priority: s.status === 'simulator' ? '0.9' : '0.8', images: imagesFor(s.slug) })), { loc: `${SITE}/auspicia/`, priority: '0.4', images: [] }];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls

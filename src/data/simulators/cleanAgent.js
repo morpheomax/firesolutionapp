@@ -3,7 +3,10 @@
 // el edificio de datos compacto. Un escenario por agente:
 //   · FK-5-1-12 alta presión (70 bar): cilindros en el pasillo técnico, fuera
 //     de la sala (escenario fk5112).
-//   · HFC-227ea / FM-200 (25 bar): cilindros dentro de la sala (escenario fm200).
+//   · HFC-227ea (25 bar): cilindros dentro de la sala (escenario hfc227ea).
+//   · Gas inerte IG-541 (300 bar): banco de 8 cilindros en el pasillo técnico,
+//     placa orificio reductora y venteo de sobrepresión; descarga en 60 s y el
+//     oxígeno baja a ≈ 12,5 % (escenario ig541).
 // La red de cañería sigue las reglas de los manuales de diseño (tees con
 // salidas en el plano horizontal, sin crucetas, tramo recto antes de cada tee,
 // bajadas con codo a las boquillas). Valores didácticos de ejemplo: verificar
@@ -28,7 +31,7 @@ export const cleanAgents = {
     design: 4.7,
     noael: 10,
     pressure: 70,
-    ref: 'ANSUL SAPPHIRE PLUS 70 bar',
+    ref: 'Sistema de FK-5-1-12 a 70 bar',
     cylinders: 'outside',
     camCylinders: [[-8.6, 2.4, -0.4], [-5.5, 1.2, -2.7]],
     camManifold: [[-7.6, 3.0, -1.2], [-5.4, 2.6, -3.0]],
@@ -36,15 +39,32 @@ export const cleanAgents = {
   },
   'hfc-227ea': {
     agent: 'HFC-227ea',
-    scenario: 'fm200',
+    scenario: 'hfc227ea',
     design: 7.0,
     noael: 9,
     pressure: 25,
-    ref: 'ANSUL FM-200 25 bar',
+    ref: 'Sistema de HFC-227ea a 25 bar',
     cylinders: 'inside',
     camCylinders: [[-1.4, 2.5, -0.4], [-3.9, 1.6, -3.0]],
     camManifold: [[-2.2, 2.8, -1.6], [-3.4, 2.4, -3.08]],
     note: 'Concentración de diseño de ejemplo para riesgo clase C (sala de servidores).',
+  },
+  'gases-inertes': {
+    agent: 'IG-541',
+    kind: 'inert',
+    scenario: 'ig541',
+    design: 40,
+    noael: 43,
+    loael: 52,
+    o2: 12.5,
+    pressure: 300,
+    discharge: 60,
+    nCyl: 8,
+    ref: 'Banco de IG-541 a 300 bar con placa orificio',
+    cylinders: 'outside',
+    camCylinders: [[-8.9, 2.6, 0.2], [-5.6, 1.1, -2.6]],
+    camManifold: [[-7.4, 3.2, -0.8], [-5.6, 2.6, -2.9]],
+    note: 'Concentración de diseño de ejemplo para riesgo clase C (sala de servidores), con O₂ residual ≈ 12,5 %.',
   },
 };
 
@@ -62,6 +82,9 @@ export function cleanAgentSim(slug) {
   const P = a.pressure;
   const out = a.cylinders === 'outside';
   const camCyl = a.camCylinders;
+  const IG = a.kind === 'inert';
+  const T = a.discharge ?? 10; // tiempo de descarga, s
+  const fmt1 = (v) => v.toFixed(1).replace('.', ',');
 
   const components = {
     enclosure: {
@@ -104,9 +127,11 @@ export function cleanAgentSim(slug) {
       name: { es: `Cilindros de ${a.agent} con válvula y actuador` },
       nfpa: ['NFPA 2001'],
       ref: a.ref,
-      function: { es: `Almacenan el ${a.agent} líquido presurizado con nitrógeno a ${P} bar y lo liberan al recibir la señal del panel.` },
+      function: { es: IG ? `Almacenan el ${a.agent} como gas comprimido a ${P} bar y lo liberan al recibir la señal del panel: el actuador abre el cilindro piloto y la presión abre los demás.` : `Almacenan el ${a.agent} líquido presurizado con nitrógeno a ${P} bar y lo liberan al recibir la señal del panel.` },
       description: {
-        es: out
+        es: IG
+          ? `Banco de ${a.nCyl} cilindros de 80 L en dos filas, anclados a un bastidor en el pasillo técnico, fuera de la sala. Un gas inerte necesita mucho más volumen de agente que un halocarbonado, por eso el banco es grande. Cada cilindro tiene manómetro, válvula y manguera con retención hacia el colector.`
+          : out
           ? 'Dos cilindros de alta presión anclados a un bastidor en el pasillo técnico, fuera de la sala: se inspeccionan sin entrar al recinto protegido. Con 70 bar el agente puede recorrer tramos más largos y los cilindros pueden quedar lejos del riesgo. Llevan manómetro, actuador eléctrico, actuador manual, manguera de descarga y válvula de retención hacia el colector.'
           : 'Dos cilindros anclados a un bastidor dentro de la sala, junto al riesgo, con manómetro, actuador eléctrico (solenoide), actuador manual, manguera de descarga y válvula de retención hacia el colector.',
       },
@@ -122,9 +147,9 @@ export function cleanAgentSim(slug) {
       shortLabel: 'Cañería',
       name: { es: 'Red de cañería calculada' },
       nfpa: ['NFPA 2001'],
-      function: { es: 'Lleva el agente a las boquillas para descargar en 10 segundos. En la cañería el agente viaja líquido, empujado por el nitrógeno, y se vaporiza en la boquilla; por eso la red no se arma como una de agua.' },
+      function: { es: IG ? `Lleva el gas a las boquillas para alcanzar la concentración en ${T} s. Aguas abajo de la placa orificio la presión es mucho menor que en los cilindros.` : 'Lleva el agente a las boquillas para descargar en 10 segundos. En la cañería el agente viaja líquido, empujado por el nitrógeno, y se vaporiza en la boquilla; por eso la red no se arma como una de agua.' },
       description: {
-        es: 'Red en «H» sobre el cielo falso, colgada de la losa: una tee de paso central reparte a dos tees de paso, y de ellas salen las bajadas con codo a cada boquilla. Reglas del manual de diseño: sin crucetas; las dos salidas de cada tee en el plano horizontal (si una sale hacia arriba o abajo, el líquido y el gas se separan y una boquilla recibe menos agente); tramo recto de al menos 10 diámetros entre un codo y la tee siguiente; y reparto de caudal dentro de los límites del software de cálculo listado. El ramal al piso técnico sale de una tee lateral horizontal y baja a su boquilla.' + (out ? ' La red entra a la sala por el muro oeste con una pasada sellada.' : ''),
+        es: IG ? 'Red balanceada sobre el cielo falso, colgada de la losa, con una boquilla en cada cuadrante y una en el piso técnico. El gas inerte viaja como gas, así que el trazado tiene más libertad que con un halocarbonado; aun así se usa una red balanceada para repartir el caudal de forma pareja. Diámetros y orificios de boquilla salen del cálculo listado. La red entra a la sala por el muro oeste con una pasada sellada.' : 'Red en «H» sobre el cielo falso, colgada de la losa: una tee de paso central reparte a dos tees de paso, y de ellas salen las bajadas con codo a cada boquilla. Reglas del manual de diseño: sin crucetas; las dos salidas de cada tee en el plano horizontal (si una sale hacia arriba o abajo, el líquido y el gas se separan y una boquilla recibe menos agente); tramo recto de al menos 10 diámetros entre un codo y la tee siguiente; y reparto de caudal dentro de los límites del software de cálculo listado. El ramal al piso técnico sale de una tee lateral horizontal y baja a su boquilla.' + (out ? ' La red entra a la sala por el muro oeste con una pasada sellada.' : ''),
       },
     },
     nozzles: {
@@ -181,8 +206,19 @@ export function cleanAgentSim(slug) {
       name: { es: 'Venteo de alivio de presión' },
       nfpa: ['NFPA 2001'],
       function: { es: 'Alivia la variación de presión durante la descarga para proteger muros, cielos y vidrios.' },
-      description: { es: 'Compuerta de alivio calculada según el agente, el volumen y la resistencia de la sala; abre solo durante la descarga.' },
+      description: { es: IG ? 'Con gas inerte el venteo es indispensable y de mayor tamaño: entra cerca de un 40 % del volumen de la sala en gas. Su área se calcula con el caudal de descarga y la resistencia de muros y cielos; abre solo durante la descarga.' : 'Compuerta de alivio calculada según el agente, el volumen y la resistencia de la sala; abre solo durante la descarga.' },
     },
+    ...(IG
+      ? {
+          orificePlate: {
+            shortLabel: 'Orificio',
+            name: { es: 'Placa orificio reductora de presión' },
+            nfpa: ['NFPA 2001'],
+            function: { es: `Reduce la presión de ${P} bar del colector a unos 60 bar en la red y fija el caudal de descarga.` },
+            description: { es: 'Placa calibrada montada entre bridas, justo después del colector. Su diámetro sale del cálculo listado; una placa equivocada cambia el tiempo de descarga.' },
+          },
+        }
+      : {}),
   };
 
   const steps = [
@@ -206,7 +242,9 @@ export function cleanAgentSim(slug) {
       focus: 'agentCylinders',
       title: { es: `Montaje de cilindros de ${a.agent}` },
       text: {
-        es: out
+        es: IG
+          ? `Los ${a.nCyl} cilindros llegan cargados a ${P} bar. Se anclan en dos filas a su bastidor en el pasillo técnico, fuera de la sala, con los manómetros visibles. El actuador del cilindro piloto se instala al final, en el comisionamiento.`
+          : out
           ? `Los cilindros llegan cargados y presurizados a ${P} bar. Se anclan a su bastidor en el pasillo técnico, fuera de la sala, con el manómetro visible. El actuador se instala al final, en el comisionamiento.`
           : `Los cilindros llegan cargados y presurizados a ${P} bar. Se anclan a su bastidor dentro de la sala, junto al riesgo, con el manómetro visible. El actuador se instala al final, en el comisionamiento.`,
       },
@@ -220,10 +258,11 @@ export function cleanAgentSim(slug) {
       camera: CAM.ceiling,
       focus: 'dischargePiping',
       also: ['nozzles', 'pressureSwitch'],
-      title: { es: 'Cañería, boquillas y presostato' },
-      text: { es: `La cañería sigue exactamente el cálculo listado: diámetros, largos, codos y tees definen el tiempo de descarga. ${out ? 'Desde el colector del pasillo sube y entra a la sala por una pasada sellada, sobre el cielo falso. ' : ''}Se cuelga de la losa y termina en bajadas con codo a las boquillas del cielo y del piso técnico. El presostato va en el colector.` },
+      title: { es: IG ? 'Colector, placa orificio, cañería y boquillas' : 'Cañería, boquillas y presostato' },
+      text: { es: IG ? 'Del colector sale la cañería con la placa orificio entre bridas, que baja la presión antes de entrar a la sala. La red se cuelga de la losa sobre el cielo falso y termina en boquillas en el cielo y en el piso técnico. El presostato va en el colector.' : `La cañería sigue exactamente el cálculo listado: diámetros, largos, codos y tees definen el tiempo de descarga. ${out ? 'Desde el colector del pasillo sube y entra a la sala por una pasada sellada, sobre el cielo falso. ' : ''}Se cuelga de la losa y termina en bajadas con codo a las boquillas del cielo y del piso técnico. El presostato va en el colector.` },
       nfpa: ['NFPA 2001 · cálculo hidráulico listado'],
       install: [
+        ...(IG ? [{ id: 'orificePlate', style: 'drop', from: 0.1, to: 0.35 }] : []),
         { id: 'dischargePiping', style: 'build', to: 0.75 },
         { id: 'nozzles', style: 'drop', from: 0.55, to: 0.9 },
         { id: 'pressureSwitch', style: 'drop', from: 0.8, to: 1 },
@@ -235,9 +274,9 @@ export function cleanAgentSim(slug) {
       duration: 8,
       camera: CAM.tees,
       focus: 'dischargePiping',
-      also: ['nozzles'],
-      title: { es: 'Reglas de la red: tees y bajadas' },
-      text: { es: 'El agente viaja líquido, no como gas, así que la red no se arma como una de agua. No se usan crucetas. Cada tee que divide el flujo tiene sus dos salidas en el plano horizontal; si una apuntara hacia arriba o abajo, el líquido y el gas se separarían y una boquilla recibiría menos agente. Antes de cada tee hay un tramo recto de al menos 10 diámetros después del último codo. La red queda balanceada en «H» y cada boquilla cuelga de una bajada con codo.' },
+      also: IG ? ['orificePlate', 'nozzles'] : ['nozzles'],
+      title: { es: IG ? 'Placa orificio y red balanceada' : 'Reglas de la red: tees y bajadas' },
+      text: { es: IG ? `A diferencia de un halocarbonado, el gas inerte viaja como gas: no hay separación de fases y la red admite tramos más largos. La placa orificio reduce los ${P} bar del banco a cerca de 60 bar, lo que permite cañería de menor espesor y fija el caudal para descargar en ${T} s. Aun así la red se balancea para repartir el gas de forma pareja entre las boquillas.` : 'El agente viaja líquido, no como gas, así que la red no se arma como una de agua. No se usan crucetas. Cada tee que divide el flujo tiene sus dos salidas en el plano horizontal; si una apuntara hacia arriba o abajo, el líquido y el gas se separarían y una boquilla recibiría menos agente. Antes de cada tee hay un tramo recto de al menos 10 diámetros después del último codo. La red queda balanceada en «H» y cada boquilla cuelga de una bajada con codo.' },
       nfpa: ['NFPA 2001 · manual de diseño listado del fabricante'],
     },
     {
@@ -279,7 +318,7 @@ export function cleanAgentSim(slug) {
       focus: 'hvacDamper',
       also: ['reliefVent', 'roomDoor'],
       title: { es: 'Enclavamientos: compuerta, venteo y puerta' },
-      text: { es: 'La compuerta del ducto y el corte de climatización se cablean al panel. El venteo de alivio se instala según cálculo y la puerta recibe cierrapuertas y burletes.' },
+      text: { es: IG ? 'La compuerta del ducto y el corte de climatización se cablean al panel. El venteo de sobrepresión, de gran tamaño con gas inerte, se instala según cálculo; la puerta recibe cierrapuertas y burletes.' : 'La compuerta del ducto y el corte de climatización se cablean al panel. El venteo de alivio se instala según cálculo y la puerta recibe cierrapuertas y burletes.' },
       nfpa: ['NFPA 2001 · enclavamientos y venteo'],
       install: [
         { id: 'hvacDamper', style: 'drop', to: 0.4 },
@@ -389,19 +428,27 @@ export function cleanAgentSim(slug) {
     {
       id: 'f-discharge',
       chapter: 'fire',
-      duration: 9,
+      duration: IG ? 12 : 9,
       camera: CAM.overview,
       focus: 'nozzles',
       also: ['agentCylinders', 'reliefVent'],
-      title: { es: `Descarga de ${a.agent} en 10 s` },
-      text: { es: `El panel energiza el actuador y los cilindros descargan. El agente se vaporiza en las boquillas y en 10 s alcanza la concentración de diseño (${D.toFixed(1).replace('.', ',')} % en este ejemplo). El venteo alivia la presión, el presostato enciende el letrero y el fuego se apaga.` },
-      nfpa: ['NFPA 2001 · tiempo de descarga ≤ 10 s'],
-      sim: [
-        { at: 0, panel: 'discharge', discharge: 0, conc: 0, cylP: P, sign: 0, vent: 0 },
-        { at: 0.12, sign: 1, vent: 1 },
-        { at: 0.75, discharge: 1, conc: D, cylP: 3, vent: 1, fire: 0, smoke: 0.5 },
-        { at: 1, vent: 0, panel: 'discharged' },
-      ],
+      title: { es: `Descarga de ${a.agent} en ${T} s` },
+      text: { es: IG ? `El panel energiza el actuador del cilindro piloto y la presión abre los demás. El gas pasa por la placa orificio y sale por las boquillas: en ${T} s llega a ${fmt1(D)} % de ${a.agent} y el oxígeno baja de 20,9 % a ${fmt1(a.o2)} %, bajo el mínimo que necesita la llama pero respirable para evacuar. El venteo de sobrepresión abre, el presostato enciende el letrero y el fuego se apaga.` : `El panel energiza el actuador y los cilindros descargan. El agente se vaporiza en las boquillas y en 10 s alcanza la concentración de diseño (${D.toFixed(1).replace('.', ',')} % en este ejemplo). El venteo alivia la presión, el presostato enciende el letrero y el fuego se apaga.` },
+      nfpa: [IG ? `NFPA 2001 · 95 % de la concentración en ${T} s` : 'NFPA 2001 · tiempo de descarga ≤ 10 s'],
+      sim: IG
+        ? [
+            { at: 0, panel: 'discharge', discharge: 0, conc: 0, o2: 20.9, cylP: P, sign: 0, vent: 0 },
+            { at: 0.1, sign: 1, vent: 1 },
+            { at: 0.45, fire: 0.1, conc: D * 0.6, o2: 15.5 },
+            { at: 0.85, discharge: 1, conc: D, o2: a.o2, cylP: 15, vent: 1, fire: 0, smoke: 0.5 },
+            { at: 1, vent: 0, panel: 'discharged' },
+          ]
+        : [
+            { at: 0, panel: 'discharge', discharge: 0, conc: 0, cylP: P, sign: 0, vent: 0 },
+            { at: 0.12, sign: 1, vent: 1 },
+            { at: 0.75, discharge: 1, conc: D, cylP: 3, vent: 1, fire: 0, smoke: 0.5 },
+            { at: 1, vent: 0, panel: 'discharged' },
+          ],
     },
     {
       id: 'f-hold',
@@ -413,8 +460,8 @@ export function cleanAgentSim(slug) {
       text: { es: 'La sala sellada mantiene la concentración mientras todo se enfría. La línea de tiempo comprime 10 minutos en pocos segundos; la concentración baja levemente por las fugas medidas en la prueba de hermeticidad.' },
       nfpa: ['NFPA 2001 · tiempo de retención'],
       sim: [
-        { at: 0, conc: D, smoke: 0.5 },
-        { at: 1, conc: D * 0.9, smoke: 0.15 },
+        { at: 0, conc: D, smoke: 0.5, ...(IG ? { o2: a.o2 } : {}) },
+        { at: 1, conc: D * 0.9, smoke: 0.15, ...(IG ? { o2: +(20.9 * (1 - (D * 0.9) / 100)).toFixed(1) } : {}) },
       ],
     },
     {
@@ -430,8 +477,8 @@ export function cleanAgentSim(slug) {
       sim: [
         { at: 0, damper: 1, hvac: 0 },
         { at: 0.2, damper: 0, hvac: 1 },
-        { at: 0.75, conc: 0, discharge: 0, smoke: 0, sign: 0 },
-        { at: 1, panel: 'normal', det1: 0, det2: 0, strobe: 0, cylP: 3 },
+        { at: 0.75, conc: 0, discharge: 0, smoke: 0, sign: 0, ...(IG ? { o2: 20.9 } : {}) },
+        { at: 1, panel: 'normal', det1: 0, det2: 0, strobe: 0, cylP: IG ? 15 : 3 },
       ],
     },
   ];
@@ -441,11 +488,11 @@ export function cleanAgentSim(slug) {
     agent: a,
     title: `Sala de servidores protegida con ${a.agent}`,
     components,
-    order: ['agentCylinders', 'pressureSwitch', 'dischargePiping', 'nozzles', 'detectors', 'releasingPanel', 'manualStations', 'hornStrobes', 'warningSigns', 'roomDoor', 'hvacDamper', 'reliefVent', 'roomSeals', 'enclosure', 'serverRacks', 'cracUnits'],
+    order: ['agentCylinders', 'pressureSwitch', ...(IG ? ['orificePlate'] : []), 'dischargePiping', 'nozzles', 'detectors', 'releasingPanel', 'manualStations', 'hornStrobes', 'warningSigns', 'roomDoor', 'hvacDamper', 'reliefVent', 'roomSeals', 'enclosure', 'serverRacks', 'cracUnits'],
     defaultSelected: 'agentCylinders',
     chapterDefs,
     steps,
-    initial: { panel: 'off', countdown: 0, fire: 0, smoke: 0, det1: 0, det2: 0, strobe: 0, hvac: 1, damper: 0, door: 0, discharge: 0, conc: 0, cylP: 0, sign: 0, person: 0, personVisible: 0, doorfan: 0, vent: 0 },
+    initial: { o2: 20.9, panel: 'off', countdown: 0, fire: 0, smoke: 0, det1: 0, det2: 0, strobe: 0, hvac: 1, damper: 0, door: 0, discharge: 0, conc: 0, cylP: 0, sign: 0, person: 0, personVisible: 0, doorfan: 0, vent: 0 },
     tours: [
       {
         id: 'system',
@@ -454,10 +501,11 @@ export function cleanAgentSim(slug) {
         speed: 2.6,
         keys: [
           k(CAM.overview[0], CAM.overview[1], 'Sala de servidores protegida', 'Recinto de 10 × 7 m con piso técnico: el agente debe llenar ambos volúmenes.', 'enclosure', 2.8),
-          k(camCyl[0], camCyl[1], `Cilindros de ${a.agent}`, out ? `Alta presión (${P} bar), en el pasillo técnico, fuera de la sala.` : `Líquido presurizado con nitrógeno a ${P} bar, junto al riesgo.`, 'agentCylinders', 2.8),
+          k(camCyl[0], camCyl[1], `Cilindros de ${a.agent}`, IG ? `Banco de ${a.nCyl} cilindros a ${P} bar, fuera de la sala.` : out ? `Alta presión (${P} bar), en el pasillo técnico, fuera de la sala.` : `Líquido presurizado con nitrógeno a ${P} bar, junto al riesgo.`, 'agentCylinders', 2.8),
           k(a.camManifold[0], a.camManifold[1], 'Colector y presostato', 'Confirma la descarga y enciende el letrero.', 'pressureSwitch'),
-          k(CAM.ceiling[0], CAM.ceiling[1], 'Red de cañería calculada', 'Red en «H» sobre el cielo falso: descarga en 10 s.', 'dischargePiping', 2.6),
-          k(CAM.tees[0], CAM.tees[1], 'Tees de paso en el plano horizontal', 'Sin crucetas ni salidas verticales: el agente viaja líquido.', 'dischargePiping', 2.8),
+          ...(IG ? [k(a.camManifold[0], a.camManifold[1], 'Placa orificio', `Baja de ${P} bar a ≈ 60 bar antes de la red.`, 'orificePlate')] : []),
+          k(CAM.ceiling[0], CAM.ceiling[1], 'Red de cañería calculada', `Red balanceada sobre el cielo falso: descarga en ${T} s.`, 'dischargePiping', 2.6),
+          ...(IG ? [] : [k(CAM.tees[0], CAM.tees[1], 'Tees de paso en el plano horizontal', 'Sin crucetas ni salidas verticales: el agente viaja líquido.', 'dischargePiping', 2.8)]),
           k(CAM.underfloor[0], CAM.underfloor[1], 'Bajada al piso técnico', 'Tee lateral horizontal y bajada a la boquilla del pleno.', 'nozzles'),
           k([1.6, 1.9, 0.3], [0.9, 2.85, 2.6], 'Detección en zona cruzada', 'Zona 1 da alarma; zona 2 confirma e inicia la pre-descarga.', 'detectors'),
           k(CAM.door[0], CAM.door[1], 'Panel, pulsadores y salida', 'Descarga (amarillo) y aborto (azul) junto a la puerta.', 'releasingPanel', 2.8),
@@ -488,8 +536,11 @@ export function cleanAgentSim(slug) {
       { id: 'racks', label: 'Racks', camera: CAM.racks },
     ],
     hud: [
-      { key: 'conc', label: 'Concentración', unit: '%', max: Math.ceil(a.noael + 2), digits: 1, marks: [{ v: D, label: 'Diseño' }, { v: a.noael, label: 'NOAEL', tone: 'red' }] },
-      { key: 'cylP', label: 'Presión cilindros', unit: 'bar', max: P > 50 ? 80 : 30, digits: 0 },
+      IG
+        ? { key: 'conc', label: 'Concentración IG-541', unit: '%', max: 60, digits: 0, marks: [{ v: D, label: 'Diseño' }, { v: a.noael, label: 'NOAEL', tone: 'red' }, { v: a.loael, label: 'LOAEL', tone: 'red' }] }
+        : { key: 'conc', label: 'Concentración', unit: '%', max: Math.ceil(a.noael + 2), digits: 1, marks: [{ v: D, label: 'Diseño' }, { v: a.noael, label: 'NOAEL', tone: 'red' }] },
+      ...(IG ? [{ key: 'o2', label: 'Oxígeno en la sala', unit: '%', max: 21, digits: 1, marks: [{ v: 12, label: 'Mín. sin efectos', tone: 'red' }] }] : []),
+      { key: 'cylP', label: 'Presión cilindros', unit: 'bar', max: P > 150 ? 320 : P > 50 ? 80 : 30, digits: 0 },
       { key: 'countdown', label: 'Cuenta regresiva', unit: 's', max: 30, digits: 0 },
     ],
     panelLabels: { off: 'Sin energía', normal: 'Normal', alarm: 'Alarma zona 1', predischarge: 'Pre-descarga', test: 'Prueba (sin descarga)', discharge: 'Descargando', discharged: 'Agente descargado' },

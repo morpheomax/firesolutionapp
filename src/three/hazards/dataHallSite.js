@@ -8,7 +8,7 @@ import { createPerson, kitMaterials, rand } from './kit.js';
 import { addFence, addParkedCars, addRoadLoop, addTrees, std, vanLoop } from './siteParts.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Sitio compacto para las salas de servidores (FK-5-1-12, FM-200): solo el
+// Sitio compacto para las salas de servidores (FK-5-1-12, HFC-227ea): solo el
 // edificio de datos que contiene la sala protegida y su entorno inmediato
 // (veredas, anillo de caminos, estacionamiento, portería, personas y
 // vehículos). Más liviano que el campus completo. Coordenadas de mundo; el
@@ -120,7 +120,7 @@ export function buildDataHallSite(ctx) {
     for (let i = 0; i < 2; i++) B(0.05, 0.38, 0.6, M.glassDark, -18.0, 1.05, z - 0.5 + i * 1.0);
   });
   [[-16.7, 3.4], [-16.7, 6.3]].forEach(([x, z], i) => {
-    const w = makeWorker({ seed: 20 + i, vest: 'yellow', helmet: 'white' });
+    const w = makeWorker({ seed: 20 + i, vest: 'yellow', helmet: 'white', realistic: false });
     w.userData.sit?.();
     w.position.set(x, 0.05, z);
     w.rotation.y = -Math.PI / 2;
@@ -167,12 +167,12 @@ export function buildDataHallSite(ctx) {
   // ── Personas ──────────────────────────────────────────────────────────────
   const walkers = [
     { speed: 0.012, up: createPerson(g, [[b.x0 - 1.2, b.z1 + 1.2], [b.x1 + 1.2, b.z1 + 1.2], [b.x1 + 1.2, b.z0 - 1.2], [b.x0 - 1.2, b.z0 - 1.2], [b.x0 - 1.2, b.z1 + 1.2]], { seed: 31, vest: 'yellow', helmet: 'white' }) },
-    { speed: 0.02, up: createPerson(g, [[-14, 24], [-9, 19], [-9, 10], [-9, 19], [-14, 24]], { seed: 32, vest: 'orange', helmet: 'yellow' }) },
-    { speed: 0.014, up: createPerson(g, [[-24.5, -12], [-24.5, 6], [-24.5, -12]], { seed: 33, vest: 'yellow', helmet: 'blue' }) },
+    { speed: 0.02, up: createPerson(g, [[-14, 24], [-9, 19], [-9, 10], [-9, 19], [-14, 24]], { seed: 32, outfit: 'woman' }) },
+    { speed: 0.014, up: createPerson(g, [[-24.5, -12], [-24.5, 6], [-24.5, -12]], { seed: 33, outfit: 'business' }) },
   ];
   const idle = [
     createPerson(g, [[BO.x - 1.7, BO.z], [BO.x - 1.7, BO.z + 0.1]], { seed: 34, vest: 'orange', helmet: 'white', face: -Math.PI / 2 }),
-    createPerson(g, [[-23.6, -2.8], [-23.6, -2.7]], { seed: 35, vest: 'yellow', helmet: 'white', face: Math.PI / 2 }),
+    createPerson(g, [[-23.6, -2.8], [-23.6, -2.7]], { seed: 35, outfit: 'casual', face: Math.PI / 2 }),
   ];
   const people = [...walkers.map((w) => w.up), ...idle];
   const _p = new THREE.Vector3();

@@ -12,9 +12,9 @@
 
 ### Agentes limpios y gases
 - [Agente limpio FK-5-1-12](https://fireapp.innext.cl/sistemas/fk-5-1-12/) (Simulador 3D; NFPA 2001, NFPA 72): Agente halocarbonado que se almacena líquido y se descarga como gas en 10 segundos, sin residuos ni daño a equipos electrónicos.
-- [HFC-227ea (FM-200)](https://fireapp.innext.cl/sistemas/hfc-227ea/) (Simulador 3D; NFPA 2001, NFPA 72): Agente halocarbonado que se descarga en 10 segundos y extingue por absorción de calor. Apto para recintos ocupados, pero con alto potencial de calentamiento global.
+- [Agente limpio HFC-227ea](https://fireapp.innext.cl/sistemas/hfc-227ea/) (Simulador 3D; NFPA 2001, NFPA 72): Agente halocarbonado que se descarga en 10 segundos y extingue por absorción de calor. Apto para recintos ocupados, pero con alto potencial de calentamiento global.
 - [Dióxido de carbono (CO₂)](https://fireapp.innext.cl/sistemas/co2/) (Simulador 3D; NFPA 12, NFPA 72): Extingue desplazando el oxígeno. Muy eficaz en salas de máquinas, generadores y procesos industriales, pero letal a la concentración de diseño.
-- Gases inertes IG-541 / IG-55 (próximamente; NFPA 2001): Reducen el oxígeno a un nivel que apaga el fuego pero permite respirar durante la evacuación.
+- [Gases inertes IG-541 / IG-55](https://fireapp.innext.cl/sistemas/gases-inertes/) (Simulador 3D; NFPA 2001, NFPA 72): Gas comprimido a 200–300 bar que baja el oxígeno a ≈ 12,5 %: apaga el fuego pero permite respirar durante la evacuación. Sin residuos ni impacto climático.
 
 ### Detección y alarma
 - Detección y alarma (próximamente; NFPA 72): Detectores, pulsadores, notificación y paneles, y su integración con rociadores y agentes de extinción.
@@ -204,16 +204,15 @@ Línea de tiempo interactiva en la misma página:
 - Señalizar todos los accesos e instruir al personal sobre la alarma de pre-descarga.
 - Bloquear el disparo (procedimiento de bloqueo) antes de trabajar en la sala o en el sistema.
 
-### Sistema de referencia: ANSUL (Johnson Controls) (marca citada como referencia; verificar listado vigente)
-- SAPPHIRE 25 bar: Cilindros cargados a 25 bar (360 psi) a 21 °C, para salas de servidores, eléctricas y de control.
-- SAPPHIRE PLUS 70 bar: Mayor presión de almacenamiento: permite cañerías más largas y cilindros centralizados para varios recintos.
-- SAPPHIRE Compact: Unidad de baja presión para proteger tableros y gabinetes eléctricos pequeños.
-- Alternativas: Fike, Kidde Fire Systems, Chemetron
-- Nota: "Novec 1230" es el nombre comercial con que se introdujo el agente; hoy se ofrece bajo la denominación genérica FK-5-1-12.
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- Sistema de 25 bar: Cilindros cargados a 25 bar (360 psi) a 21 °C, para salas de servidores, eléctricas y de control.
+- Sistema de 70 bar: Mayor presión de almacenamiento: permite cañerías más largas y cilindros centralizados para varios recintos.
+- Unidad compacta: Equipo de baja presión para proteger tableros y gabinetes eléctricos pequeños.
+- Nota: Cada fabricante define en su manual listado las presiones, los caudales de boquilla y los largos máximos de cañería: el cálculo final se hace con ese manual.
 
-## HFC-227ea (FM-200) — guía técnica (https://fireapp.innext.cl/sistemas/hfc-227ea/)
+## Agente limpio HFC-227ea — guía técnica (https://fireapp.innext.cl/sistemas/hfc-227ea/)
 
-El HFC-227ea, conocido por la marca FM-200, es un agente halocarbonado que se almacena como gas licuado presurizado con nitrógeno. Se descarga en 10 segundos, apaga el fuego absorbiendo calor y no deja residuos. Fue el reemplazo más usado del halón 1301 en salas de servidores y salas eléctricas.
+El HFC-227ea (heptafluoropropano) es un agente halocarbonado que se almacena como gas licuado presurizado con nitrógeno. Se descarga en 10 segundos, apaga el fuego absorbiendo calor y no deja residuos. Fue el reemplazo más usado del halón 1301 en salas de servidores y salas eléctricas.
 
 - Norma: NFPA 2001
 - Descarga: ≤ 10 s
@@ -286,11 +285,10 @@ Línea de tiempo interactiva en la misma página:
 ### Impacto ambiental
 El HFC-227ea es un hidrofluorocarbono (HFC). La Enmienda de Kigali al Protocolo de Montreal establece la reducción gradual de las HFC, lo que puede afectar la disponibilidad y el costo de las recargas. Muchos proyectos nuevos eligen FK-5-1-12 o gases inertes; los sistemas existentes siguen siendo válidos con mantención adecuada.
 
-### Sistema de referencia: ANSUL (Johnson Controls) (marca citada como referencia; verificar listado vigente)
-- ANSUL FM-200 25 bar: Sistema de HFC-227ea listado UL y aprobado FM para fuegos clase A, B y C, con almacenamiento hasta 25 bar.
-- AUTOPULSE: Paneles de detección y liberación del mismo fabricante, usados para comandar la descarga.
-- Alternativas: Fike, Kidde Fire Systems, Chemetron
-- Nota: FM-200 es marca registrada de Chemours. Según el fabricante, la versión de 25 bar no se comercializa en Norteamérica: verificar la disponibilidad en Chile.
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- Sistema de 25 bar: Cilindros de HFC-227ea presurizados con nitrógeno hasta 25 bar, para fuegos clase A, B y C.
+- Panel de detección y liberación: Panel listado para liberar agentes, con lógica de zona cruzada, pre-descarga y aborto, que comanda la descarga.
+- Nota: Verificar con el proveedor la disponibilidad local de cada presión de almacenamiento. Cada fabricante define en su manual listado las presiones, los caudales de boquilla y los largos máximos de cañería: el cálculo final se hace con ese manual.
 
 ## Dióxido de carbono (CO₂) — guía técnica (https://fireapp.innext.cl/sistemas/co2/)
 
@@ -363,11 +361,87 @@ Línea de tiempo interactiva en la misma página:
 - Cerrar la válvula de bloqueo antes de trabajar dentro del recinto o en el sistema.
 - Capacitar a todo el personal para reconocer la alarma de pre-descarga y evacuar de inmediato.
 
-### Sistema de referencia: ANSUL (Johnson Controls) (marca citada como referencia; verificar listado vigente)
-- High Pressure Carbon Dioxide System: Baterías de cilindros de alta presión para inundación total y aplicación local, diseñadas según NFPA 12. El fabricante las limita a recintos no ocupados.
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- Baterías de alta presión: Cilindros de CO₂ a alta presión para inundación total y aplicación local, diseñados según NFPA 12, en recintos no ocupados.
 - Mangueras manuales de CO₂: Carretes con manguera alimentados por la misma batería, para ataque manual sobre equipos.
-- Alternativas: Chemetron, Kidde Fire Systems
-- Nota: Los componentes principales deben ser del mismo fabricante e instalarlos un distribuidor autorizado y certificado.
+- Nota: Los componentes principales deben ser del mismo sistema listado y los instala un instalador certificado.
+
+## Gases inertes IG-541 / IG-55 — guía técnica (https://fireapp.innext.cl/sistemas/gases-inertes/)
+
+Los gases inertes son mezclas de gases presentes en el aire (nitrógeno, argón y algo de CO₂). Se almacenan comprimidos a 200 o 300 bar y, al descargar, bajan el oxígeno del recinto desde 20,9 % a cerca de 12–13 %: la llama se apaga, pero una persona todavía puede respirar el tiempo necesario para evacuar. No dejan residuos ni productos de descomposición.
+
+- Norma: NFPA 2001
+- Descarga: 60 s (clase B) · 120 s (clase A/C)
+- Concentración típica: ≈ 38 – 45 %
+- O₂ residual: ≈ 12 – 13 %
+
+### Simulador 3D (Sala de servidores protegida con IG-541)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Levantamiento y sellado del recinto (NFPA 2001 · integridad del recinto)
+2. Montaje de cilindros de IG-541 (NFPA 2001 · almacenamiento del agente)
+3. Colector, placa orificio, cañería y boquillas (NFPA 2001 · cálculo hidráulico listado)
+4. Placa orificio y red balanceada (NFPA 2001 · manual de diseño listado del fabricante)
+5. Detección en zona cruzada y panel (NFPA 72 · paneles de liberación)
+6. Pulsadores, sirenas y letreros (NFPA 2001 · seguridad de las personas, NFPA 72 · notificación)
+7. Enclavamientos: compuerta, venteo y puerta (NFPA 2001 · enclavamientos y venteo)
+8. Prueba de hermeticidad (door fan) (NFPA 2001 Anexo C · prueba de integridad)
+9. Prueba funcional sin descarga (NFPA 2001 · pruebas de aceptación, NFPA 72)
+10. Conexión de actuadores y sistema en servicio (NFPA 2001 · inspección y mantención)
+11. Sobrecalentamiento en un rack (NFPA 75 · protección de equipos de TI)
+12. Detección en la zona 1: alarma (NFPA 72 · alarma)
+13. Zona 2: pre-descarga y evacuación (NFPA 2001 · retardo y alarma de pre-descarga)
+14. Descarga de IG-541 en 60 s (NFPA 2001 · 95 % de la concentración en 60 s)
+15. Retención: 10 minutos en concentración (NFPA 2001 · tiempo de retención)
+16. Ventilación y reposición (NFPA 2001 · reposición del sistema)
+
+### Cómo funciona
+- Diluye el oxígeno: el gas inerte reemplaza parte del aire y el oxígeno baja de 20,9 % a cerca de 12,5 %, por debajo del mínimo que necesita la mayoría de las llamas.
+- El IG-541 (52 % nitrógeno, 40 % argón, 8 % CO₂) incluye CO₂ para estimular la respiración: las personas respiran más profundo y aprovechan mejor el oxígeno disponible.
+- Con una concentración bajo el NOAEL (43 %, unos 12 % de O₂) el recinto puede estar ocupado; sobre el LOAEL (52 %, unos 10 % de O₂) se aplican tiempos de exposición limitados.
+- Impacto ambiental nulo: no daña el ozono, no aporta al calentamiento global y no genera productos de descomposición con el fuego.
+
+### Componentes
+- Banco de cilindros de alta presión: Cilindros de 80 a 140 L cargados a 200 o 300 bar a 15 °C. Se agrupan en bastidores fuera del recinto protegido.
+- Válvula, actuador y manómetro: Cada cilindro tiene válvula con manómetro; el actuador del cilindro piloto abre los demás en cascada por presión.
+- Colector y mangueras con retención: Reúne la descarga de todos los cilindros; cada manguera lleva válvula de retención.
+- Placa orificio reductora: Reduce la presión de 200–300 bar a unos 60 bar o menos aguas abajo, lo que permite cañería de menor espesor y controla el caudal.
+- Cañería y boquillas: El gas viaja como gas (no como líquido), así que la red admite más libertad de trazado que un halocarbonado; los diámetros y orificios salen del cálculo listado.
+- Venteo de sobrepresión: Indispensable: el gas inerte entra en gran volumen y la sala debe aliviar presión para no dañar muros, cielos ni puertas.
+- Panel de liberación (NFPA 72): Recibe la detección, gestiona alarmas, retardo y aborto, y energiza el actuador del cilindro piloto.
+- Detección en zona cruzada: Dos zonas deben confirmar el fuego antes de descargar.
+- Pulsadores, sirenas y letreros: Descarga manual, aborto, notificación de pre-descarga y letrero de agente descargado.
+- Presostato de descarga: Confirma que el gas fluye y enciende el letrero de agente descargado.
+
+### Secuencia de activación
+1. [T0] Detección en la zona 1: Alarma de primera etapa: notificación local y aviso a la central de monitoreo.
+2. [T0 + s] Confirmación en la zona 2: Comienza la pre-descarga: sirenas, corte de climatización, cierre de compuertas.
+3. [Retardo] Cuenta regresiva de evacuación: Típicamente 30 s. El pulsador de aborto detiene la cuenta mientras se mantiene presionado.
+4. [Fin del retardo] Apertura del cilindro piloto: El panel energiza el actuador del piloto y la presión abre el resto de los cilindros.
+5. [60 – 120 s] Descarga: El gas pasa por la placa orificio, llega a las boquillas y el oxígeno baja gradualmente. El venteo alivia la sobrepresión.
+6. [≥ 10 min] Retención: El recinto sellado mantiene el oxígeno bajo mientras todo se enfría.
+7. [Después] Ventilación y reposición: Se ventila, se investiga la causa, se recargan los cilindros y se repone el sistema.
+
+### Criterios de diseño
+- Concentración mínima de diseño: Concentración de extinción × factor de seguridad: 1,2 (clase A), 1,3 (clase B), 1,35 (clase C). (NFPA 2001)
+- Tiempo de descarga: 95 % de la concentración mínima de diseño en 60 s (clase B) o 120 s (clase A y C). (NFPA 2001)
+- Exposición de personas: Bajo el NOAEL (43 %) en recintos ocupados; entre NOAEL y LOAEL (52 %) solo con exposición limitada y evacuación asegurada. (NFPA 2001)
+- Venteo de sobrepresión: Área de venteo calculada según caudal de descarga y resistencia del recinto. (NFPA 2001)
+- Tiempo de retención: Normalmente 10 min; se verifica con prueba de hermeticidad (door fan). (NFPA 2001 Anexo C)
+- Mantención: Verificar presión de los cilindros cada 6 meses (corrigiendo por temperatura); inspección anual completa. (NFPA 2001)
+
+### Seguridad
+- Evacuar durante la pre-descarga: aunque se pueda respirar a la concentración de diseño, nadie debe permanecer en el recinto.
+- Controlar la exposición: no superar los tiempos que fija NFPA 2001 según el oxígeno residual.
+- Revisar que el venteo de sobrepresión no esté bloqueado ni pintado: sin venteo, la descarga puede dañar el recinto.
+- Bloquear el disparo (procedimiento de bloqueo) antes de trabajar en la sala o en el banco de cilindros.
+
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- IG-541 a 200 / 300 bar: Mezcla de nitrógeno, argón y CO₂. Es el gas inerte más usado en salas ocupadas.
+- IG-55 a 200 / 300 bar: Mezcla 50 % nitrógeno y 50 % argón, sin CO₂.
+- IG-100 (nitrógeno): Nitrógeno puro: el más simple y económico de recargar.
+- IG-01 (argón): Argón puro, usado en algunos riesgos especiales.
+- Nota: Cada sistema listado define en su manual la presión de almacenamiento, el tipo de válvula, la placa orificio y los largos máximos: el cálculo final se hace con ese manual.
 
 ## Agua nebulizada — guía técnica (https://fireapp.innext.cl/sistemas/agua-nebulizada/)
 
@@ -437,10 +511,10 @@ Línea de tiempo interactiva en la misma página:
 - Coordinar la parada del equipo y del combustible antes o durante la descarga para evitar la reignición.
 - No modificar boquillas, alturas ni separaciones sin revisar el listado del fabricante.
 
-### Sistema de referencia: ANSUL (Johnson Controls) (marca citada como referencia; verificar listado vigente)
-- AQUASONIC: Sistema de doble fluido (agua y nitrógeno) con boquilla atomizadora, orientado a fuegos clase B en recintos cerrados. Opera a menor presión que los sistemas de alta presión.
-- Alternativas: Marioff HI-FOG, FOGTEC
-- Nota: La información pública de AQUASONIC es de su lanzamiento: confirmar con el distribuidor ANSUL su vigencia, su listado y la edición NFPA 750 que cumple.
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- Doble fluido (agua y nitrógeno): Boquilla atomizadora alimentada con agua y nitrógeno, orientada a fuegos clase B en recintos cerrados. Opera a menor presión que los sistemas de alta presión.
+- Alta presión de un fluido: Bomba o cilindros que impulsan agua a más de 34,5 bar por boquillas de microgota; se usa en maquinarias, turbinas y patrimonio.
+- Nota: NFPA 750 exige que el sistema esté listado para el riesgo concreto mediante ensayos de fuego. Cada fabricante define en su manual listado las presiones, los caudales de boquilla y los largos máximos de cañería: el cálculo final se hace con ese manual.
 
 ## Uso y atribución
 Contenido educativo; puede citarse indicando "FireSolutions Academy (fireapp.innext.cl)". Verificar siempre la edición NFPA adoptada por la autoridad competente y los catálogos vigentes de los fabricantes.

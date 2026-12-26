@@ -10,7 +10,7 @@ import { standards } from '../data/standards.js';
 const SITE = 'https://fireapp.innext.cl';
 const title = 'FireSolutions Academy | Sistemas contra incendio NFPA explicados en 3D';
 const description =
-	'Aprende cómo funcionan, se instalan y se activan los sistemas contra incendio según NFPA: bombas y rociadores (NFPA 20, 13), agentes limpios FK-5-1-12 y FM-200 (NFPA 2001), CO₂ (NFPA 12) y agua nebulizada (NFPA 750), con simuladores 3D inmersivos y guías paso a paso.';
+	'Aprende cómo funcionan, se instalan y se activan los sistemas contra incendio según NFPA: bombas y rociadores (NFPA 20, 13), agentes limpios FK-5-1-12 y HFC-227ea (NFPA 2001), CO₂ (NFPA 12) y agua nebulizada (NFPA 750), con simuladores 3D inmersivos y guías paso a paso.';
 
 const published = systems.filter(hasPage);
 const simulatorUrl = systemUrl('bombeo-contra-incendio') + '#simulador';
@@ -32,7 +32,7 @@ const faqs = [
 	},
 	{
 		q: '¿Qué sistema conviene: rociadores, agente limpio o CO₂?',
-		a: 'Depende del riesgo. Los sistemas base agua (rociadores con bombas y estanque) protegen edificios completos como bodegas. Los agentes limpios FK-5-1-12 y HFC-227ea (FM-200) protegen salas que no pueden mojarse y que pueden estar ocupadas, como data centers. El CO₂ se usa en recintos no ocupados o riesgos industriales, porque es letal a la concentración de diseño. El agua nebulizada protege turbinas, salas de máquinas y edificios patrimoniales con muy poca agua.',
+		a: 'Depende del riesgo. Los sistemas base agua (rociadores con bombas y estanque) protegen edificios completos como bodegas. Los agentes limpios FK-5-1-12 y HFC-227ea protegen salas que no pueden mojarse y que pueden estar ocupadas, como data centers. El CO₂ se usa en recintos no ocupados o riesgos industriales, porque es letal a la concentración de diseño. El agua nebulizada protege turbinas, salas de máquinas y edificios patrimoniales con muy poca agua.',
 	},
 	{
 		q: '¿Qué normas aplican en Chile?',
@@ -44,7 +44,7 @@ const faqs = [
 	},
 	{
 		q: '¿Este contenido reemplaza un proyecto de ingeniería?',
-		a: 'No. Los valores, modelos y marcas son referenciales y tienen fin educativo. Un sistema real requiere un proyecto de ingeniería, la edición NFPA adoptada por la autoridad competente y equipos listados UL / aprobados FM según los catálogos vigentes.',
+		a: 'No. Los valores y los equipos son genéricos y tienen fin educativo. Un sistema real requiere un proyecto de ingeniería, la edición NFPA adoptada por la autoridad competente y equipos listados UL / aprobados FM según los catálogos vigentes.',
 	},
 ];
 

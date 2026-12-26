@@ -21,7 +21,7 @@ const categoryLabels = {
   context: 'Contexto',
 };
 
-const searchableText = (c) => [c.name.es, c.name.en, c.shortLabel, c.brandReference, ...c.products.map((p) => p.brand)].join(' ').toLowerCase();
+const searchableText = (c) => [c.name.es, c.name.en, c.shortLabel, c.brandReference, ...c.products.map((p) => p.type)].join(' ').toLowerCase();
 
 const selectCls = 'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 disabled:bg-slate-50 disabled:text-slate-400';
 
@@ -225,7 +225,7 @@ export default function FirePumpLearningExperience() {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="bomba, Tyco, riser…"
+                  placeholder="bomba, válvula, riser…"
                   disabled={isGuidedTour || isTimeline}
                   className={`${selectCls} placeholder:text-slate-400`}
                 />
@@ -371,17 +371,16 @@ export default function FirePumpLearningExperience() {
               </details>
               {selectedComponent.products.length > 0 && (
                 <details className="rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3">
-                  <summary className="cursor-pointer text-sm font-semibold text-slate-900">Productos de referencia</summary>
+                  <summary className="cursor-pointer text-sm font-semibold text-slate-900">Especificación del equipo</summary>
                   <ul className="mt-2 space-y-2 text-sm text-slate-700">
                     {selectedComponent.products.map((p) => (
-                      <li key={p.brand}>
-                        <p className="font-medium text-slate-900">{p.brand}</p>
-                        <p className="text-xs leading-4 text-slate-600">{p.family}</p>
-                        {p.source && <p className="text-[10px] text-slate-400">Fuente: {p.source}</p>}
+                      <li key={p.type}>
+                        <p className="font-medium text-slate-900">{p.type}</p>
+                        <p className="text-xs leading-4 text-slate-600">{p.spec}</p>
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-3 rounded-md bg-amber-50 px-2 py-1.5 text-[11px] leading-4 text-amber-800">Referencial: verificar modelo, listado UL/FM y catálogo vigente del fabricante.</p>
+                  <p className="mt-3 rounded-md bg-amber-50 px-2 py-1.5 text-[11px] leading-4 text-amber-800">Genérico: el modelo se elige con el catálogo listado vigente.</p>
                 </details>
               )}
             </div>

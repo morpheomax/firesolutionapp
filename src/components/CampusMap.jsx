@@ -3,7 +3,7 @@ import { BOOTH, CHILLERS, DATA_SITE, DH, FENCE, FUEL, GB, PARKING, ROAD, SLOTS, 
 // Plano del sitio (vista en planta) con la cámara, personas y vehículo en
 // tiempo real. Clic para ir a ese punto. Las posiciones del visor llegan en
 // coordenadas locales del slot y se convierten a coordenadas de mundo.
-//  · serverHall → sitio compacto del edificio de datos (FK-5-1-12, FM-200)
+//  · serverHall → sitio compacto del edificio de datos (FK-5-1-12, HFC-227ea)
 //  · elecRoom, turbine → campus de energía y servicios (CO₂, agua nebulizada)
 const CAMPUS_BOUNDS = { x0: -62, x1: 86, z0: -42, z1: 50 };
 const W = 300;

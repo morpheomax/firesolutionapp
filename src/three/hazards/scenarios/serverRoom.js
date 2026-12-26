@@ -40,8 +40,12 @@ import { buildDataHallSite } from '../dataHallSite.js';
 // Dos variantes (un escenario cada una):
 //   · fk → FK-5-1-12 a 70 bar: banco de cilindros en el pasillo técnico, fuera
 //     de la sala; la cañería entra por el muro oeste con pasada sellada.
-//   · fm → HFC-227ea (FM-200) a 25 bar: cilindros dentro de la sala, en la
+//   · fm → HFC-227ea a 25 bar: cilindros dentro de la sala, en la
 //     esquina noroeste, junto al riesgo.
+//   · ig → gas inerte IG-541 a 300 bar: banco de 8 cilindros en dos filas en el
+//     pasillo técnico, colector sobre el banco, placa orificio reductora entre
+//     bridas antes de la pasada sellada y venteo de sobrepresión más grande.
+//     El gas viaja como gas, pero se mantiene la misma red balanceada.
 //
 // Red de cañería según las reglas de los manuales de diseño de agentes limpios
 // (el agente viaja líquido o en dos fases, no como gas):
@@ -76,7 +80,11 @@ export function buildServerRoom(ctx, variant) {
   const K = kitMaterials();
   const site = buildDataHallSite(ctx);
   const agent = sim.agent;
-  const outside = variant === 'fk';
+  const inert = variant === 'ig';
+  const outside = variant === 'fk' || inert;
+  // venteo de alivio: con gas inerte entra ~40 % del volumen en gas → venteo mayor
+  const VW = inert ? 0.82 : 0.48;
+  const VH = inert ? 0.5 : 0.38;
   const westFace = (o, z, y) => {
     o.position.set(-W / 2, y, z);
     o.rotation.y = Math.PI / 2;
@@ -94,7 +102,7 @@ export function buildServerRoom(ctx, variant) {
       openings: {
         west: [{ x: -DOOR_Z, w: 1.0, y0: RF, h: 2.1 }],
         north: [
-          { x: -1.5, w: 0.5, y0: 2.3, h: 0.4 },
+          { x: -1.5, w: VW + 0.02, y0: 2.5 - (VH + 0.02) / 2, h: VH + 0.02 },
           { x: 0.6, w: 0.6, y0: 2.32, h: 0.36 },
         ],
       },
@@ -146,15 +154,15 @@ export function buildServerRoom(ctx, variant) {
 
   // ── Venteo de alivio de presión ──────────────────────────────────────────────
   const vent = part('reliefVent');
-  const vd = damper(0.48, 0.38, K, M);
+  const vd = damper(VW, VH, K, M);
   vd.position.set(-1.5, 2.5, -D / 2 - 0.02);
   vent.add(vd);
-  vent.add(box(0.6, 0.05, 0.06, M.darkGray, -1.5, 2.74, -D / 2 + 0.06));
+  vent.add(box(VW + 0.12, 0.05, 0.06, M.darkGray, -1.5, 2.5 + VH / 2 + 0.05, -D / 2 + 0.06));
 
   // ── Sellos y hermeticidad ────────────────────────────────────────────────────
   const seals = part('roomSeals');
   seals.add(box(0.8, 0.56, 0.06, K.sealant, 0.6, 2.5, -D / 2 + 0.04));
-  seals.add(box(0.62, 0.5, 0.06, K.sealant, -1.5, 2.5, -D / 2 + 0.04));
+  seals.add(box(VW + 0.14, VH + 0.12, 0.06, K.sealant, -1.5, 2.5, -D / 2 + 0.04));
   seals.add(box(0.5, 0.16, 0.06, K.sealant, 3.4, 2.55, -D / 2 + 0.04));
   seals.add(box(0.06, 0.12, 0.34, K.sealant, -W / 2 + 0.04, RF + 0.08, -1.8));
   seals.add(box(0.06, 0.05, 1.02, K.sealant, -W / 2 + 0.06, RF + 0.03, DOOR_Z));
@@ -163,14 +171,59 @@ export function buildServerRoom(ctx, variant) {
   // ── Cilindros, colector y presostato ─────────────────────────────────────────
   const cyl = part('agentCylinders');
   const cylLabel = [agent.agent, `${agent.pressure} bar`];
-  const gaugeMax = agent.pressure > 50 ? 100 : 50;
+  const gaugeMax = agent.pressure > 150 ? 400 : agent.pressure > 50 ? 100 : 50;
   const pipes = part('dischargePiping');
   const pr = 0.032; // tramo principal
   const br = 0.026; // ramales
   const dr = 0.02; // bajadas
   const ps = part('pressureSwitch');
   let cyls;
-  if (outside) {
+  if (inert) {
+    // banco de 8 cilindros de 80 L (300 bar) en dos filas, en el pasillo técnico
+    const rows = [-W / 2 - 0.55, -W / 2 - 0.9];
+    const XM = (rows[0] + rows[1]) / 2; // colector entre filas, sobre el banco
+    const cz = [-3.25, -2.95, -2.65, -2.35];
+    const CH = 1.72;
+    cyls = [];
+    rows.forEach((x, ri) => {
+      cz.forEach((z) => {
+        const c = agentCylinder({ r: 0.13, h: CH, mat: K.cylRed, label: ri === 0 ? cylLabel : null, M, K, gaugeMax, actuator: ri === 0 && z === cz[0] });
+        c.position.set(x, 0, z);
+        c.rotation.y = ri === 0 ? -Math.PI / 2 : Math.PI / 2;
+        cyl.add(c);
+        cyls.push(c);
+        const top = new THREE.Vector3(x + (ri === 0 ? -0.08 : 0.08), CH + 0.14, z);
+        const hose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([top, new THREE.Vector3((x + XM) / 2, CH + 0.3, z + 0.04), new THREE.Vector3(XM, 2.1, z)]), 12, 0.014, 8), M.black);
+        cyl.add(hose);
+      });
+      const rk = cylinderRack(4, 0.3, CH, M);
+      rk.position.set(x, 0, -2.8);
+      rk.rotation.y = ri === 0 ? -Math.PI / 2 : Math.PI / 2;
+      cyl.add(rk);
+    });
+    cyl.add(box(0.95, 0.05, 1.5, M.concrete, XM, 0.025, -2.8)); // base
+    const cylSign = sign([`${agent.agent} · ${agent.pressure} bar`, 'GAS A ALTA PRESIÓN', 'NO MANIPULAR'], { w: 0.62, h: 0.26, bg: '#fefce8', fg: '#a16207' });
+    cylSign.position.set(-W / 2 - 0.16, 2.45, -2.0);
+    cylSign.rotation.y = -Math.PI / 2;
+    cyl.add(cylSign);
+    // colector sobre el banco → subida → tramo horizontal con placa orificio → pasada sellada
+    pipeRun(pipes, [[XM, 2.1, -2.2], [XM, 2.1, ZE], [XM, PY, ZE], [XE, PY, ZE]], pr, M.redPipe);
+    ps.add(box(0.08, 0.12, 0.1, M.darkGray, XM, 2.22, -2.3));
+    ps.add(box(0.02, 0.04, 0.07, K.yellowBox, XM + 0.05, 2.24, -2.3));
+    const orf = part('orificePlate');
+    const OX = -W / 2 - 0.32;
+    [-0.022, 0.022].forEach((dx) => orf.add(cylX(0.085, 0.03, M.redPipe, OX + dx, PY, ZE, 20)));
+    orf.add(cylX(0.075, 0.012, M.galv, OX, PY, ZE, 20)); // placa entre bridas
+    orf.add(box(0.012, 0.11, 0.05, M.galv, OX, PY + 0.12, ZE)); // lengüeta de identificación
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      orf.add(cylX(0.008, 0.09, M.galv, OX, PY + Math.cos(a) * 0.065, ZE + Math.sin(a) * 0.065, 6)); // pernos
+    }
+    const orfTag = sign(['PLACA ORIFICIO'], { w: 0.34, h: 0.08, bg: '#fef2f2', fg: '#b91c1c' });
+    orfTag.position.set(OX, PY + 0.24, ZE + 0.03);
+    orf.add(orfTag);
+    pipes.add(pipeHanger(-W / 2 - 0.62, PY, ZE, H, pr, M, true));
+  } else if (outside) {
     // banco en el pasillo técnico, sobre el piso del edificio, a lo largo del muro oeste
     const XC = -W / 2 - 0.62;
     const cz = [-3.0, -2.45];
@@ -364,7 +417,7 @@ export function buildServerRoom(ctx, variant) {
 
   const labels = sim.panelLabels;
   const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
-  const cylCollider = outside ? [-W / 2 - 1.0, -W / 2 - 0.15, -3.4, -2.0] : [-4.5, -3.2, -3.5, -2.6];
+  const cylCollider = inert ? [-W / 2 - 1.15, -W / 2 - 0.15, -3.5, -2.0] : outside ? [-W / 2 - 1.0, -W / 2 - 0.15, -3.4, -2.0] : [-4.5, -3.2, -3.5, -2.6];
 
   return {
     colliders: [...dataSiteColliders(), ...roomColliders(W, D, DOOR_Z), [-0.8, 4.0, -1.6, -0.4], [-0.8, 4.0, 0.8, 2.0], cylCollider, [1.5, 5.0, -3.5, -2.5]],
@@ -398,7 +451,7 @@ export function buildServerRoom(ctx, variant) {
           : [
               label.toUpperCase(),
               `Z1 ${s.det1 > 0.5 ? 'ALARMA' : 'normal'}  Z2 ${s.det2 > 0.5 ? 'ALARMA' : 'normal'}`,
-              p === 'predischarge' || p === 'test' ? `Descarga en ${Math.ceil(s.countdown)} s` : p === 'discharge' || p === 'discharged' ? `${agent.agent} ${fmt(s.conc)} %` : 'Sistema supervisado',
+              p === 'predischarge' || p === 'test' ? `Descarga en ${Math.ceil(s.countdown)} s` : p === 'discharge' || p === 'discharged' ? (inert ? `O2 ${fmt(s.o2 ?? 20.9)} %  IG ${fmt(s.conc, 0)} %` : `${agent.agent} ${fmt(s.conc)} %`) : 'Sistema supervisado',
               s.hvac > 0.5 ? 'Clima: en marcha' : 'Clima: detenido',
             ];
       const alarmish = p === 'alarm' || p === 'predischarge' || p === 'discharge' || p === 'discharged';
@@ -410,5 +463,7 @@ export function buildServerRoom(ctx, variant) {
 
 /** FK-5-1-12 alta presión (70 bar): cilindros en el pasillo técnico. */
 export const buildFk5112 = (ctx) => buildServerRoom(ctx, 'fk');
-/** HFC-227ea (FM-200) 25 bar: cilindros dentro de la sala. */
-export const buildFm200 = (ctx) => buildServerRoom(ctx, 'fm');
+/** HFC-227ea 25 bar: cilindros dentro de la sala. */
+export const buildHfc227ea = (ctx) => buildServerRoom(ctx, 'fm');
+/** Gas inerte IG-541 300 bar: banco de cilindros en el pasillo técnico y placa orificio. */
+export const buildIg541 = (ctx) => buildServerRoom(ctx, 'ig');

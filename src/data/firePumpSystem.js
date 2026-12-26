@@ -1,6 +1,5 @@
 import { productRefs } from './products.js';
 
-export { featuredBrands } from './products.js';
 
 export const packagedPumpSystem = {
   id: 'distribution-center-packaged-pump-house',
@@ -21,11 +20,10 @@ export const packagedPumpSystem = {
     tankType: 'Estanque de acero apernado (AWWA D103)',
     pumpHouseType: 'Caseta independiente con vista en corte',
     standards: ['NFPA 13', 'NFPA 20', 'NFPA 22', 'NFPA 24', 'NFPA 25', 'NFPA 72', 'NFPA 70', 'Normativa chilena'],
-    brands: ['SPP', 'Clarke', 'Tornatech', 'Tyco', 'Victaulic', 'Potter'],
     assumptions: [
       'Caso genérico realista (no es un proyecto as-built). Dimensiones según tablas NFPA 20 para 1.500 gpm.',
       'Setpoints de presión, curva de bomba y tiempos son ejemplos didácticos coherentes con NFPA 20 Anexo A.',
-      'Las marcas se citan como referencia de familias de producto; verificar modelo, listado y catálogo vigente.',
+      'Sin marcas comerciales: los equipos se describen por tipo y listado; el modelo se elige con el catálogo listado vigente.',
       'Las referencias normativas son por tema: verificar la edición adoptada por la autoridad competente.',
     ],
   },
@@ -68,7 +66,7 @@ export const packagedPumpSystem = {
     },
   ],
   roadmap: [
-    { id: 'fk-clean-agent', title: 'Agente limpio FK-5-1-12 / Novec 1230 (NFPA 2001)', status: 'planned' },
+    { id: 'fk-clean-agent', title: 'Agente limpio FK-5-1-12 (NFPA 2001)', status: 'planned' },
     { id: 'co2-high-pressure', title: 'CO₂ alta presión (NFPA 12)', status: 'planned' },
     { id: 'fire-detection', title: 'Detección convencional y direccionable (NFPA 72)', status: 'planned' },
     { id: 'foam', title: 'Espuma para inflamables (NFPA 11)', status: 'planned' },
@@ -85,7 +83,7 @@ const c = (id, category, shortLabel, name, nfpa, fn, desc, specs) => ({
   description: desc,
   specs,
   products: productRefs[id] ?? [],
-  brandReference: productRefs[id]?.[0]?.brand ?? 'Genérico listado',
+  brandReference: productRefs[id]?.[0]?.type ?? 'Genérico listado',
 });
 
 export const firePumpComponents = {
@@ -279,14 +277,14 @@ export const semanticMemoryNotes = [
   'Visor modular en src/three (layout → builders → world → core) con línea de tiempo determinista.',
   'La secuencia incluye montaje en orden constructivo, comisionamiento NFPA y escenario de incendio con falla eléctrica.',
   'Correcciones NFPA: placa antivórtice en lugar de válvula de pie, alivio entre bomba diésel y check, 6 × 2½" en el header, ESFR.',
-  'Las marcas sólo aparecen en las fichas (products.js) con verificación de catálogo.',
+  'El sitio no menciona marcas: las fichas (products.js) describen el tipo de equipo y su listado.',
   'Operación logística simulada (camiones, grúas horquilla, personal) con evacuación al punto de encuentro ante alarma.',
 ];
 
 export const systemCatalog = [
   { id: 'distribution-center-packaged-pump-house', label: 'Bombeo + Bodega ESFR', status: 'active' },
   { id: 'fk-5-1-12-datacenter', label: 'FK-5-1-12 Datacenter', status: 'planned' },
-  { id: 'co2-datacenter', label: 'CO₂ (Chemetron)', status: 'planned' },
+  { id: 'co2-datacenter', label: 'CO₂ sala eléctrica', status: 'planned' },
   { id: 'fire-detection-suite', label: 'Detección NFPA 72', status: 'planned' },
 ];
 
