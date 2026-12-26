@@ -101,12 +101,12 @@ export const systems = [
   },
   {
     slug: 'cocinas-comerciales',
-    status: 'planned',
+    status: 'simulator',
     category: 'special',
     name: 'Cocinas comerciales',
-    tagline: 'Químico húmedo sobre campanas y freidoras.',
-    summary: 'Protección de campanas, ductos y equipos de cocción con agente químico húmedo.',
-    standards: ['nfpa-17a', 'nfpa-96'],
+    tagline: 'Agente químico húmedo sobre campana, pleno, ducto y equipos de cocción.',
+    summary: 'Mecanismo de liberación, estanques, boquillas de equipo, pleno y ducto, línea de fusibles, pulsador remoto, corte de gas y extintor clase K.',
+    standards: ['nfpa-17a', 'nfpa-96', 'nfpa-10', 'nfpa-72'],
   },
   {
     slug: 'extintores',

@@ -47,7 +47,8 @@
         "inert gases IG-541 guide + 3D simulator (/sistemas/gases-inertes/): serverRoom variant 'ig' (8-cylinder 300 bar bank, orifice plate, larger relief vent), 60 s discharge, O2 HUD",
         "selector valves on high-pressure systems (CO2: 3 hazards, IG-541: 2 hazards) via highPressureBank.js; piping faithful to fluid mechanics (balanced, horizontal tees, step-down sizes)",
         "FK-5-1-12 with selector valves (2+2 bank, server room + UPS room)",
-        "detection & alarm system NFPA 72: guide + 3D simulator (addressable FACP, SLC class A, ASD, duct detector, supervised sprinkler riser, modules) in data building"
+        "detection & alarm system NFPA 72: guide + 3D simulator (addressable FACP, SLC class A, ASD, duct detector, supervised sprinkler riser, modules) in data building",
+        "commercial kitchen wet chemical system (NFPA 17A/96): guide + simulator; realistic generic detection devices (devices.js)"
       ],
       "pending": [
         "verify Organization url innext.cl and isAccessibleForFree/'gratuito'",
@@ -359,6 +360,46 @@
       "source": "src/components/CampusMap.jsx",
       "target": "src/three/hazards/campusLayout.js",
       "relation": "DATA_SITE for the compact plan (slot serverHall), campus constants for elecRoom/turbine"
+    },
+    {
+      "source": "src/data/simulators/kitchen.js",
+      "target": "src/three/hazards/scenarios/kitchen.js",
+      "relation": "sim data (steps, HUD, views) for scenario 'kitchen', slot 'kitchen'"
+    },
+    {
+      "source": "src/three/hazards/scenarios/kitchen.js",
+      "target": "src/three/hazards/wetChemical.js",
+      "relation": "release mechanism, tanks, nozzles, fusible links, pulleys, pull station, gas valve, Class K, hood, appliances, upblast fan"
+    },
+    {
+      "source": "src/three/hazards/scenarios/kitchen.js",
+      "target": "src/three/hazards/kitchenSite.js",
+      "relation": "restaurant site: street, parking, dining room, diners and assembly point"
+    },
+    {
+      "source": "src/three/hazards/kitchenSite.js",
+      "target": "src/three/hazards/campusLayout.js",
+      "relation": "KITCHEN_SITE geometry and kitchenSiteColliders"
+    },
+    {
+      "source": "src/components/CampusMap.jsx",
+      "target": "src/three/hazards/campusLayout.js",
+      "relation": "KITCHEN_SITE for the restaurant plan (slot kitchen)"
+    },
+    {
+      "source": "src/three/hazards/kit.js",
+      "target": "src/three/hazards/devices.js",
+      "relation": "detector, hornStrobe and station delegate to the realistic generic devices"
+    },
+    {
+      "source": "src/three/hazards/detectionDevices.js",
+      "target": "src/three/hazards/devices.js",
+      "relation": "pullStation and fireHornStrobe delegate to the realistic generic devices"
+    },
+    {
+      "source": "src/data/guides/cocinas-comerciales.js",
+      "target": "src/data/systems.js",
+      "relation": "guide for system cocinas-comerciales (status simulator)"
     }
   ],
   "modules": [
@@ -405,7 +446,7 @@
     "Agregar un tramo visible de red de rociadores y distribucion de bodega sobre la misma base de datos.",
     "Incorporar modulo de FK-5-1-12 de baja presion para datacenter.",
     "Incorporar modulo de CO2 de alta presion para datacenter.",
-    "Añadir deteccion convencional e inteligente."
+    "Sistemas de espuma (NFPA 11) y extintores portátiles (NFPA 10) con guía y simulador."
   ],
   "maintenanceRule": "Actualizar este grafo cuando cambien rutas, modulos, fuentes de datos o el alcance educativo principal."
 }

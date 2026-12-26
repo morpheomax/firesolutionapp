@@ -1,6 +1,7 @@
 import { cleanAgentSim } from './cleanAgent.js';
 import { co2Sim } from './co2.js';
 import { detectionSim } from './detection.js';
+import { kitchenSim } from './kitchen.js';
 import { waterMistSim } from './waterMist.js';
 
 // Simuladores 3D de riesgos especiales, por slug del sistema (src/data/systems.js).
@@ -11,6 +12,7 @@ const factories = {
   co2: () => co2Sim,
   'agua-nebulizada': () => waterMistSim,
   'deteccion-alarma': () => detectionSim,
+  'cocinas-comerciales': () => kitchenSim,
 };
 
 export const hazardSimSlugs = Object.keys(factories);

@@ -11,7 +11,8 @@ Webapp educativa que explica sistemas contra incendio según NFPA: cómo funcion
 | Dióxido de carbono CO₂ (NFPA 12) | `/sistemas/co2/` | Simulador 3D (banco central con válvulas selectoras: sala eléctrica y dos salas de generadores) + guía |
 | Agua nebulizada (NFPA 750) | `/sistemas/agua-nebulizada/` | Simulador 3D (turbina a gas con generador) + guía |
 | Detección y alarma (NFPA 72, 90A, 101) | `/sistemas/deteccion-alarma/` | Simulador 3D (edificio de datos: central direccionable, lazo SLC clase A, aspiración, detector de ducto, rociadores supervisados) + guía |
-| Espuma, cocinas comerciales, extintores | — | Próximamente (en el catálogo) |
+| Cocinas comerciales (NFPA 17A, 96, 10) | `/sistemas/cocinas-comerciales/` | Simulador 3D (restaurante: sistema preingenierizado de agente químico húmedo con mecanismo de liberación, 2 estanques, boquillas de equipo/pleno/ducto, fusibles en serie, pulsador remoto, corte de gas y extintor clase K) + guía |
+| Espuma, extintores | — | Próximamente (en el catálogo) |
 | Auspicia | `/auspicia/` | Niveles de auspicio y formulario de contacto |
 
 **Política de marcas (decisión del usuario, 2026-12-26):**
@@ -23,11 +24,13 @@ Webapp educativa que explica sistemas contra incendio según NFPA: cómo funcion
 
 **Auspiciadores:** edita `src/data/sponsors.js` (niveles, correo de contacto y lista de logos en `public/sponsors/`). La franja `SponsorStrip.astro` aparece sobre el pie de página en todo el sitio; los espacios libres invitan a auspiciar.
 
+**Dispositivos 3D:** `src/three/hazards/devices.js` (detectores puntuales, sirenas con estrobo y estaciones manuales con forma de equipos comerciales reales, genéricos) y `src/three/hazards/wetChemical.js` (sistema de cocina y equipos de cocción).
+
 **Personas 3D:** modelos humanos animados CC0 (Quaternius) en `public/models/people/` (ver `LICENSE.txt`), cargados por `src/three/people/realHumans.js`. Reemplazan a la figura procedural de `makeWorker()` cuando terminan de cargar; opción `outfit`: worker, casual, business, woman, woman-dress.
 
 Producción: **<https://fireapp.innext.cl>**
 
-> Los valores, setpoints y marcas son referenciales y tienen fin educativo. Las marcas aparecen solo como texto, nunca como logos en el 3D, y deben verificarse contra los catálogos vigentes.
+> Los valores y setpoints son referenciales y tienen fin educativo: deben verificarse contra la edición NFPA vigente y el manual listado de cada sistema.
 
 ## Stack
 

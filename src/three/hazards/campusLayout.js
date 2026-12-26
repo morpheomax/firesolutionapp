@@ -10,7 +10,44 @@ export const SLOTS = {
   serverHall: { x: -12, z: -4, label: 'Sala de servidores' },
   elecRoom: { x: 38, z: -2, label: 'Sala eléctrica' },
   turbine: { x: 38, z: 24, label: 'Turbina-generador' },
+  kitchen: { x: 0, z: 0, label: 'Cocina comercial' },
 };
+
+// ── Sitio del restaurante (cocinas comerciales) ─────────────────────────────
+// Local de 18 × 12 m: comedor al oeste (x −10…0) y cocina al este (x 0…8),
+// con la línea de cocción bajo la campana contra el muro norte. Calle al sur,
+// estacionamiento al oeste. Coordenadas de mundo = locales (slot en 0, 0).
+export const KITCHEN_SITE = {
+  building: { x0: -10, x1: 8, z0: -6, z1: 6, h: 3.6 },
+  partitionX: 0, // tabique comedor / cocina
+  kitchenDoor: [3.0, 4.2], // puertas vaivén (z) en el tabique
+  frontDoor: [-6.0, -4.4], // acceso principal (x) en el muro sur
+  backDoor: [1.4, 2.4], // salida de servicio (z) en el muro este
+  street: { z: 11.5, w: 7, x0: -34, x1: 28 },
+  sidewalk: { z0: 6.8, z1: 8.0 },
+  parking: { x0: -26, x1: -12, z0: -9, z1: 6 },
+  assembly: { x: -19, z: 7.4 },
+  map: { x0: -30, x1: 24, z0: -14, z1: 16 },
+};
+
+/** Colisiones del sitio del restaurante (coordenadas locales = mundo). */
+export function kitchenSiteColliders() {
+  const { building: b, partitionX: px, kitchenDoor: kd, frontDoor: fd, backDoor: bd } = KITCHEN_SITE;
+  const t = 0.15;
+  return [
+    [b.x0, b.x1, b.z0 - t, b.z0 + t],
+    [b.x0 - t, b.x0 + t, b.z0, b.z1],
+    [b.x0, fd[0], b.z1 - t, b.z1 + t],
+    [fd[1], b.x1, b.z1 - t, b.z1 + t],
+    [b.x1 - t, b.x1 + t, b.z0, bd[0]],
+    [b.x1 - t, b.x1 + t, bd[1], b.z1],
+    [px - 0.08, px + 0.08, b.z0, kd[0]],
+    [px - 0.08, px + 0.08, kd[1], b.z1],
+    [1.3, 5.6, -6, -5.1], // línea de cocción
+    [2.0, 5.6, -2.5, -1.5], // mesón central
+    [5.4, 8, 3.6, 6], // cámara de frío
+  ];
+}
 
 // ── Sitio compacto del edificio de datos ─────────────────────────────────────
 // La sala protegida ocupa x −17…−7, z −7,5…−0,5 (centro en el slot serverHall).

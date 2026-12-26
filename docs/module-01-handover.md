@@ -269,6 +269,37 @@
 - `standards.js` gains NFPA 90A and NFPA 101.
 - **Orbit limit:** cameras must stay slightly above their target, because `maxPolarAngle` is π/2.05.
 
+## Revision 14 (2026-12-26) — commercial kitchen wet chemical system; realistic detection devices
+
+- **Realistic devices** (user request: look like recognized commercial products, without brands). New `src/three/hazards/devices.js`:
+  - `ceilingDetector('smoke'|'heat')`: base with a zone ring, vented chamber with fins, cap, two LEDs; the heat version has a thermistor cage.
+  - `wallHornStrobe({color})`: back plate, rounded housing, lens with prism bars, "FUEGO" plate, horn grille.
+  - `manualStation('fire'|'release'|'abort')`: dual action; the release station has a clear protective cover.
+  - `kit.js` (`detector`, `hornStrobe`, `station`) and `detectionDevices.js` (`pullStation`, `fireHornStrobe`, plus a rounded FACP door, module plates and ASD body) now use them, so every simulator gets the new look.
+  - `createMist` accepts `color` and `size`.
+- **New system `cocinas-comerciales`** (status `simulator`; standards NFPA 17A, 96, 10, 72), modeled on the classic pre-engineered restaurant system without naming any brand. Files:
+  - guide `src/data/guides/cocinas-comerciales.js`;
+  - sim `src/data/simulators/kitchen.js` (slot `kitchen`);
+  - scenario `src/three/hazards/scenarios/kitchen.js`;
+  - site `src/three/hazards/kitchenSite.js` (street, sidewalk, parking, dining room with diners, assembly point);
+  - components `src/three/hazards/wetChemical.js`.
+- **Layout:** `SLOTS.kitchen` and `KITCHEN_SITE` in `campusLayout.js`; `CampusMap.jsx` draws the restaurant plan; `HazardSimulator.jsx` maps `kitchen` to the slot and titles the map "Plano del restaurante".
+- **Real components and rules:**
+  - regulated release mechanism (tank 1 inside, expellant cartridge, cocking lever, ARMADO/DISPARADO flag, microswitches) and a second tank enclosure actuated by the gas hose;
+  - ⅜" piping with hood penetration seals. Tank 1 feeds the fryers, griddle and range; tank 2 feeds the charbroiler, two horizontal plenum nozzles and the duct collar nozzle pointing up. All nozzles have blow-off caps;
+  - detection line in EMT with corner pulleys and fusible links in series (charbroiler 260 °C, duct 232 °C, griddle 182 °C, terminal over the fryers 182 °C);
+  - remote pull station in the egress path, about 5.5 m from the hood, at 1.15 m;
+  - mechanical gas shutoff valve with manual reset, cable-operated;
+  - interlocks: building alarm and makeup-air shutdown. The exhaust fan keeps running;
+  - Class K extinguisher within 9 m, with its placard; wall canopy hood with baffle filters, plenum, duct (front cut away at the collar) and an upblast roof fan.
+- **Timeline:**
+  - Installation: design, release and tanks, piping and nozzles, detection line, pull station, gas valve, interlocks and extinguisher.
+  - Tests: test-link trip without the cartridge, manual gas reset, pull station test, piping blow test (caps pop), arming with the cartridge.
+  - Fire: fryer thermostat failure, autoignition, terminal link melts, discharge (gas closes, alarm, foam), evacuation, Class K as backup, cleanup and recharge.
+  - HUD: oil temperature (autoignition 360 °C), air at the terminal link (182 °C), agent remaining.
+  - `panelLabels`: Sin armar / Prueba / Armado / Disparado.
+- Detection simulator cameras were adjusted for the new detector and ASD views. OG image `public/images/og-cocinas-comerciales.jpg`. Service worker `fireapp-v7`.
+
 ## Revision 12 (Dec 2026) — traffic analytics
 
 - Google Analytics 4 (`G-SCP3PP9VKL`) is installed directly with gtag.js on every page through `src/layouts/BaseLayout.astro` (an `is:inline` script in `<head>`).
@@ -296,7 +327,7 @@
 - Specialist review of the hazard simulator sequences and example values; performance check on real phones.
 - Visual check on a real device of the new clean agent piping and the CO₂ electrical room. Regenerate `public/images/og-co2.jpg`, which still shows the genset room.
 - Specialist review of the CO₂ electrical room values and the clean agent piping rules against the listed design manuals (10 or 15 diameters, split limits). Manuals may be used internally; they are never cited on the site.
-- Next stage: NFPA 72 detection and alarm, and commercial kitchens (wet chemical, NFPA 17A / 96), each with guide + simulator. Realistic floor and wall textures. Check the realistic people on real phones (5 skinned models, ~2 MB, lazy-loaded).
+- Next stage: foam systems (NFPA 11) and portable extinguishers (NFPA 10), each with guide + simulator. Realistic floor and wall textures. Specialist review of the kitchen system values (nozzle heights, link ratings, flow numbers). Check the realistic people on real phones (5 skinned models, ~2 MB, lazy-loaded).
 
 ## Known Remaining Gaps
 
@@ -308,7 +339,7 @@
 
 ## Recommended Next Module
 
-- NFPA 72 detection and alarm suite (the clean agent and inert gas systems are done).
+- Foam systems (NFPA 11) or portable extinguishers (NFPA 10). Detection and kitchens are done.
 
 ## Resume Notes
 

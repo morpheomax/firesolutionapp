@@ -1,5 +1,6 @@
 import { buildCo2 } from './co2.js';
 import { buildDetection } from './detection.js';
+import { buildKitchen } from './kitchen.js';
 import { buildFk5112, buildHfc227ea, buildIg541 } from './serverRoom.js';
 import { buildWaterMist } from './waterMist.js';
 
@@ -11,6 +12,7 @@ export const SCENARIOS = {
   co2: buildCo2,
   waterMist: buildWaterMist,
   detection: buildDetection,
+  kitchen: buildKitchen,
 };
 
 /** Escenarios de sala de servidores con agente limpio (sitio compacto del edificio de datos). */

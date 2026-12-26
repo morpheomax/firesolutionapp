@@ -1,4 +1,4 @@
-import { BOOTH, CHILLERS, DATA_SITE, DH, FENCE, FUEL, GB, PARKING, ROAD, SLOTS, SUBSTATION, TRANSFORMER, TURB } from '../three/hazards/campusLayout.js';
+import { BOOTH, CHILLERS, DATA_SITE, DH, FENCE, FUEL, GB, KITCHEN_SITE, PARKING, ROAD, SLOTS, SUBSTATION, TRANSFORMER, TURB } from '../three/hazards/campusLayout.js';
 
 // Plano del sitio (vista en planta) con la cámara, personas y vehículo en
 // tiempo real. Clic para ir a ese punto. Las posiciones del visor llegan en
@@ -11,7 +11,8 @@ const W = 300;
 export default function CampusMap({ slot, cam, agents, onPick }) {
   const o = SLOTS[slot];
   const compact = slot === 'serverHall';
-  const bb = compact ? DATA_SITE.map : CAMPUS_BOUNDS;
+  const kitchen = slot === 'kitchen';
+  const bb = kitchen ? KITCHEN_SITE.map : compact ? DATA_SITE.map : CAMPUS_BOUNDS;
   const H = (W * (bb.z1 - bb.z0)) / (bb.x1 - bb.x0);
   const sx = (x) => ((x - bb.x0) / (bb.x1 - bb.x0)) * W;
   const sz = (z) => ((z - bb.z0) / (bb.z1 - bb.z0)) * H;
@@ -35,10 +36,23 @@ export default function CampusMap({ slot, cam, agents, onPick }) {
       </>
     );
   };
-  const here = { serverHall: [-17.2, -6.8, -7.7, -0.3], elecRoom: [33.35, 42.65, -5.15, 1.15], turbine: [TURB.x0, TURB.x1, TURB.z0, TURB.z1] }[slot];
+  const here = { serverHall: [-17.2, -6.8, -7.7, -0.3], elecRoom: [33.35, 42.65, -5.15, 1.15], turbine: [TURB.x0, TURB.x1, TURB.z0, TURB.z1], kitchen: [0, 8, -6, 6] }[slot];
 
   let site;
-  if (compact) {
+  if (kitchen) {
+    const S = KITCHEN_SITE;
+    site = (
+      <>
+        <rect {...rect(S.map.x0, S.map.x1, S.map.z0, S.map.z1)} fill="#334a33" />
+        <rect {...rect(S.street.x0, S.street.x1, S.street.z - S.street.w / 2, S.street.z + S.street.w / 2)} fill="#475569" />
+        <rect {...rect(S.street.x0, S.street.x1, S.sidewalk.z0, S.sidewalk.z1)} fill="#94a3b8" />
+        {box(S.parking, '#4b5563', 'none')}
+        {box(S.building, '#0f172a')}
+        <rect {...rect(S.building.x0, 0, S.building.z0, S.building.z1)} fill="#172554" />
+        <circle cx={sx(S.assembly.x)} cy={sz(S.assembly.z)} r={1.4} fill="#16a34a" stroke="#f8fafc" strokeWidth={0.4} />
+      </>
+    );
+  } else if (compact) {
     const S = DATA_SITE;
     const gx = S.fence.gate;
     site = (
@@ -74,7 +88,7 @@ export default function CampusMap({ slot, cam, agents, onPick }) {
   }
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="block cursor-crosshair select-none" onClick={handle} role="img" aria-label={compact ? 'Plano del edificio de datos' : 'Plano del campus'}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="block cursor-crosshair select-none" onClick={handle} role="img" aria-label={kitchen ? 'Plano del restaurante' : compact ? 'Plano del edificio de datos' : 'Plano del campus'}>
       <rect x={0} y={0} width={W} height={H} fill="#1e293b" />
       {site}
       <rect {...rect(...here)} fill="#7f1d1d" stroke="#fca5a5" strokeWidth={0.8} />

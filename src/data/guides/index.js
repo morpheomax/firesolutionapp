@@ -5,6 +5,7 @@ import co2 from './co2.js';
 import aguaNebulizada from './agua-nebulizada.js';
 import gasesInertes from './gases-inertes.js';
 import deteccionAlarma from './deteccion-alarma.js';
+import cocinasComerciales from './cocinas-comerciales.js';
 
-export const guides = [fk5112, hfc227ea, gasesInertes, co2, aguaNebulizada, deteccionAlarma];
+export const guides = [fk5112, hfc227ea, gasesInertes, co2, aguaNebulizada, deteccionAlarma, cocinasComerciales];
 export const guidesBySlug = Object.fromEntries(guides.map((g) => [g.slug, g]));

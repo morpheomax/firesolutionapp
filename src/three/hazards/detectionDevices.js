@@ -1,7 +1,11 @@
 import * as THREE from 'three';
 import { box, cylBetween, cylX, cylY, cylZ, mesh } from '../geometry/util.js';
 import { dynamicScreen } from '../geometry/instruments.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { textCanvasTexture } from '../materials.js';
+import { manualStation, wallHornStrobe } from './devices.js';
+
+const rbox = (w, h, d, r, mat, x = 0, y = 0, z = 0) => mesh(new RoundedBoxGeometry(w, h, d, 3, r), mat, x, y, z);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Dispositivos de un sistema de detección y alarma direccionable (NFPA 72),
@@ -48,8 +52,10 @@ export function setDeviceLed(l, on, t) {
  */
 export function facp() {
   const g = new THREE.Group();
-  g.add(box(0.56, 0.74, 0.16, MAT.red, 0, 0, 0.08));
-  g.add(box(0.5, 0.5, 0.01, MAT.redDark, 0, 0.07, 0.162)); // marco de la ventana
+  g.add(box(0.56, 0.74, 0.14, MAT.red, 0, 0, 0.07)); // caja de fondo
+  g.add(rbox(0.565, 0.745, 0.03, 0.008, MAT.red, 0, 0, 0.15)); // puerta
+  g.add(rbox(0.5, 0.5, 0.012, 0.01, std(0x111418, 0.3, 0.2), 0, 0.07, 0.164)); // ventana de policarbonato (marco oscuro)
+  [-0.24, 0.24].forEach((y) => g.add(cylY(0.008, 0.06, std(0x9ca3af, 0.3, 0.9), -0.29, y, 0.15, 10))); // bisagras
   const screen = dynamicScreen(0.32, 0.13, 320, 130);
   screen.position.set(-0.04, 0.17, 0.17);
   screen.userData.dynamicMaterial = true;
@@ -140,33 +146,14 @@ export function annunciator() {
   return g;
 }
 
-/** Pulsador manual de doble acción (rojo, «FUEGO»): tapa abatible y palanca. */
+/** Pulsador manual de doble acción (rojo, «FUEGO»). */
 export function pullStation() {
-  const g = new THREE.Group();
-  g.add(box(0.13, 0.17, 0.06, MAT.red, 0, 0, 0.03));
-  g.add(box(0.1, 0.03, 0.025, MAT.white, 0, -0.02, 0.07)); // palanca
-  const t = label(['FUEGO'], 0.1, 0.03, { bg: '#b91c1c', fg: '#ffffff' });
-  t.position.set(0, 0.05, 0.061);
-  g.add(t);
-  const t2 = label(['TIRE HACIA ABAJO'], 0.1, 0.016, { bg: '#b91c1c', fg: '#ffffff', font: 'bold 26px Inter, Arial' });
-  t2.position.set(0, -0.055, 0.061);
-  g.add(t2);
-  return g;
+  return manualStation('fire');
 }
 
 /** Sirena con luz estroboscópica marcada «FUEGO» (montaje en muro). */
 export function fireHornStrobe() {
-  const g = new THREE.Group();
-  g.add(box(0.13, 0.17, 0.06, MAT.red, 0, 0, 0.03));
-  const lens = box(0.09, 0.05, 0.035, new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0, transparent: true, opacity: 0.85 }), 0, 0.045, 0.07);
-  lens.userData.dynamicMaterial = true;
-  g.add(lens);
-  for (let i = 0; i < 3; i++) g.add(box(0.08, 0.008, 0.002, MAT.black, 0, -0.055 + i * 0.016, 0.061));
-  const t = label(['FUEGO'], 0.08, 0.022, { bg: '#b91c1c', fg: '#ffffff' });
-  t.position.set(0, 0.0, 0.0615);
-  g.add(t);
-  g.userData.lens = lens;
-  return g;
+  return wallHornStrobe({ color: 'red', text: 'FUEGO' });
 }
 
 /**
@@ -175,8 +162,9 @@ export function fireHornStrobe() {
  */
 export function addressableModule(kind) {
   const g = new THREE.Group();
-  g.add(box(0.12, 0.12, 0.05, MAT.grayCab, 0, 0, 0.025)); // caja eléctrica
-  g.add(box(0.1, 0.1, 0.008, MAT.white, 0, 0, 0.054));
+  g.add(box(0.11, 0.11, 0.045, MAT.grayCab, 0, 0, 0.0225)); // caja eléctrica
+  g.add(rbox(0.12, 0.12, 0.01, 0.006, MAT.white, 0, 0, 0.05)); // tapa
+  [-0.045, 0.045].forEach((y) => g.add(cylZ(0.004, 0.003, std(0x9ca3af, 0.3, 0.9), 0, y, 0.0555, 8))); // tornillos
   const l = led(kind === 'isolator' ? '#f59e0b' : kind === 'control' ? '#22c55e' : '#ef4444', 0.006);
   l.position.set(0.03, 0.03, 0.06);
   g.add(l);
@@ -213,7 +201,8 @@ export function ductDetector(ductW) {
 /** Equipo de detección por aspiración (ventilador + cámara láser), con barra de nivel. */
 export function asdUnit() {
   const g = new THREE.Group();
-  g.add(box(0.42, 0.3, 0.13, MAT.white, 0, 0, 0.065));
+  g.add(rbox(0.42, 0.3, 0.13, 0.015, MAT.white, 0, 0, 0.065));
+  g.add(rbox(0.36, 0.13, 0.008, 0.008, std(0x1f2328, 0.4, 0.1), 0, 0.02, 0.13)); // panel de la barra
   g.add(box(0.4, 0.06, 0.005, MAT.red, 0, 0.115, 0.131));
   const t = label(['DETECCIÓN POR ASPIRACIÓN'], 0.36, 0.035, { bg: '#b91c1c', fg: '#ffffff' });
   t.position.set(0, 0.115, 0.134);
@@ -228,13 +217,13 @@ export function asdUnit() {
     bar.push(l);
   }
   const th = label(['ALERTA  ACCIÓN  FUEGO 1'], 0.3, 0.025);
-  th.position.set(0.02, -0.01, 0.132);
+  th.position.set(0.02, -0.01, 0.137);
   g.add(th);
   const flow = led('#22c55e', 0.008);
   flow.position.set(-0.17, -0.08, 0.135);
   g.add(flow);
   const ft = label(['FLUJO OK'], 0.08, 0.02);
-  ft.position.set(-0.1, -0.08, 0.132);
+  ft.position.set(-0.1, -0.08, 0.137);
   g.add(ft);
   g.add(cylY(0.0125, 0.06, MAT.pipeRedAbs, -0.12, 0.18, 0.065, 12)); // entrada de la cañería de muestreo
   g.add(box(0.06, 0.03, 0.04, MAT.black, 0.13, -0.165, 0.065)); // escape

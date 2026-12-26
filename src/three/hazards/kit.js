@@ -3,6 +3,7 @@ import { makeWorker } from '../builders/actors.js';
 import { box, cylBetween, cylX, cylY, cylZ, mesh } from '../geometry/util.js';
 import { dynamicScreen, pressureGauge } from '../geometry/instruments.js';
 import { textCanvasTexture } from '../materials.js';
+import { ceilingDetector, manualStation, wallHornStrobe } from './devices.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Piezas comunes de los simuladores de riesgos especiales. Todo genérico (sin
@@ -275,18 +276,10 @@ export function hornNozzle(M, len = 0.14) {
 
 /** Detector de humo / calor / llama (con anillo de color por zona). */
 export function detector(kind, M, K, zoneColor = 0x22c55e) {
+  if (kind !== 'flame') return ceilingDetector(kind, zoneColor);
   const g = new THREE.Group();
-  if (kind === 'flame') {
-    g.add(box(0.12, 0.1, 0.08, K.whitePlastic, 0, 0, 0));
-    g.add(cylZ(0.03, 0.02, M.glassDark, 0, 0, 0.045, 14));
-  } else {
-    g.add(cylY(0.07, 0.02, K.whitePlastic, 0, -0.01, 0, 24));
-    g.add(cylY(0.055, kind === 'heat' ? 0.03 : 0.045, K.whitePlastic, 0, -0.04, 0, 24));
-    if (kind === 'heat') g.add(cylY(0.012, 0.02, M.black, 0, -0.065, 0, 10));
-    const ring = mesh(new THREE.TorusGeometry(0.07, 0.006, 6, 24), s(zoneColor, 0.4, 0), 0, -0.012, 0);
-    ring.rotation.x = Math.PI / 2;
-    g.add(ring);
-  }
+  g.add(box(0.12, 0.1, 0.08, K.whitePlastic, 0, 0, 0));
+  g.add(cylZ(0.03, 0.02, M.glassDark, 0, 0, 0.045, 14));
   const led = mesh(new THREE.SphereGeometry(0.008, 8, 6), new THREE.MeshBasicMaterial({ color: 0x7f1d1d }), 0.04, -0.035, 0.03);
   led.userData.dynamicMaterial = true;
   g.add(led);
@@ -299,14 +292,7 @@ export function setLed(det, on, t) {
 
 /** Sirena con luz estroboscópica (montaje en muro, mira hacia +z). */
 export function hornStrobe(M, color = 0xc81e1e) {
-  const g = new THREE.Group();
-  g.add(box(0.13, 0.17, 0.06, s(color, 0.4, 0.1), 0, 0, 0.03));
-  const lens = box(0.09, 0.05, 0.035, new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0, transparent: true, opacity: 0.85 }), 0, 0.045, 0.07);
-  lens.userData.dynamicMaterial = true;
-  g.add(lens);
-  for (let i = 0; i < 3; i++) g.add(box(0.08, 0.008, 0.002, M.black, 0, -0.04 + i * 0.02, 0.061));
-  g.userData.lens = lens;
-  return g;
+  return wallHornStrobe({ color: color === 0xc81e1e ? 'red' : 'white' });
 }
 export function setStrobe(hs, on, t, light) {
   const flash = on && t % 1 < 0.08;
@@ -316,12 +302,7 @@ export function setStrobe(hs, on, t, light) {
 
 /** Estación manual (amarilla = descarga, azul = aborto), mira hacia +z. */
 export function station(kind, K, M) {
-  const g = new THREE.Group();
-  g.add(box(0.14, 0.18, 0.06, kind === 'abort' ? K.blueBox : K.yellowBox, 0, 0, 0.03));
-  g.add(box(0.07, 0.03, 0.03, M.white, 0, -0.02, 0.07));
-  const tex = textCanvasTexture([kind === 'abort' ? 'ABORTO' : 'DESCARGA'], { w: 256, h: 64, bg: '#ffffff', fg: '#111827', font: 'bold 34px Inter, Arial' });
-  g.add(mesh(new THREE.PlaneGeometry(0.11, 0.028), new THREE.MeshBasicMaterial({ map: tex }), 0, 0.055, 0.061));
-  return g;
+  return manualStation(kind === 'abort' ? 'abort' : 'release');
 }
 
 /** Panel de liberación con pantalla dinámica y LEDs. Mira hacia +z. */
@@ -561,12 +542,12 @@ export function createAgentCloud(env, nozzles, bounds, { color = 0xf1f5f9, count
 }
 
 /** Rocío de niebla desde boquillas (conos de gotas finas). update(on 0..1, t). */
-export function createMist(env, nozzles, { perNozzle = 160, reach = 1.6, spread = 0.9 } = {}) {
+export function createMist(env, nozzles, { perNozzle = 160, reach = 1.6, spread = 0.9, color = 0x9ccbef, size = 0.11 } = {}) {
   const count = perNozzle * nozzles.length;
   const geo = new THREE.BufferGeometry();
   const pos = new Float32Array(count * 3);
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const mat = new THREE.PointsMaterial({ color: 0x9ccbef, size: 0.11, transparent: true, opacity: 0.75, depthWrite: false, map: spriteTex('rgba(255,255,255,1)', 'rgba(255,255,255,0)') });
+  const mat = new THREE.PointsMaterial({ color, size, transparent: true, opacity: 0.75, depthWrite: false, map: spriteTex('rgba(255,255,255,1)', 'rgba(255,255,255,0)') });
   const pts = new THREE.Points(geo, mat);
   pts.frustumCulled = false;
   pts.userData.noPick = true;

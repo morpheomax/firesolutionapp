@@ -1,7 +1,7 @@
 {
   "name": "FireSolutions Academy · Sistemas contra incendio NFPA",
   "short_name": "FireApp",
-  "description": "Sistemas contra incendio NFPA explicados paso a paso y con simuladores 3D: Bombeo contra incendio, Agente limpio FK-5-1-12, Agente limpio HFC-227ea, Dióxido de carbono (CO₂), Gases inertes IG-541 / IG-55, Detección y alarma, Agua nebulizada.",
+  "description": "Sistemas contra incendio NFPA explicados paso a paso y con simuladores 3D: Bombeo contra incendio, Agente limpio FK-5-1-12, Agente limpio HFC-227ea, Dióxido de carbono (CO₂), Gases inertes IG-541 / IG-55, Detección y alarma, Agua nebulizada, Cocinas comerciales.",
   "lang": "es-CL",
   "dir": "ltr",
   "start_url": "/?source=pwa",
@@ -93,6 +93,13 @@
       "type": "image/jpeg",
       "form_factor": "wide",
       "label": "Simulador 3D: Agua nebulizada"
+    },
+    {
+      "src": "/images/og-cocinas-comerciales.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Simulador 3D: Cocinas comerciales"
     }
   ],
   "shortcuts": [
@@ -166,6 +173,17 @@
       "name": "Simulador 3D: Agua nebulizada",
       "short_name": "Agua nebulizada",
       "url": "/sistemas/agua-nebulizada/#simulador",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Simulador 3D: Cocinas comerciales",
+      "short_name": "Cocinas comerciales",
+      "url": "/sistemas/cocinas-comerciales/#simulador",
       "icons": [
         {
           "src": "/icons/icon-192.png",

@@ -21,7 +21,7 @@
 
 ### Riesgos especiales
 - Espuma para inflamables (próximamente; NFPA 11): Proporcionadores, cámaras de espuma y monitores para líquidos inflamables.
-- Cocinas comerciales (próximamente; NFPA 17A, NFPA 96): Protección de campanas, ductos y equipos de cocción con agente químico húmedo.
+- [Cocinas comerciales](https://fireapp.innext.cl/sistemas/cocinas-comerciales/) (Simulador 3D; NFPA 17A, NFPA 96, NFPA 10, NFPA 72): Mecanismo de liberación, estanques, boquillas de equipo, pleno y ducto, línea de fusibles, pulsador remoto, corte de gas y extintor clase K.
 - Extintores portátiles (próximamente; NFPA 10): Clases A, B, C, D y K, distancias de recorrido e inspección mensual.
 
 ## Bombeo contra incendio — simulador 3D (https://fireapp.innext.cl/sistemas/bombeo-contra-incendio/)
@@ -615,6 +615,89 @@ Línea de tiempo interactiva en la misma página:
 - Doble fluido (agua y nitrógeno): Boquilla atomizadora alimentada con agua y nitrógeno, orientada a fuegos clase B en recintos cerrados. Opera a menor presión que los sistemas de alta presión.
 - Alta presión de un fluido: Bomba o cilindros que impulsan agua a más de 34,5 bar por boquillas de microgota; se usa en maquinarias, turbinas y patrimonio.
 - Nota: NFPA 750 exige que el sistema esté listado para el riesgo concreto mediante ensayos de fuego. Cada fabricante define en su manual listado las presiones, los caudales de boquilla y los largos máximos de cañería: el cálculo final se hace con ese manual.
+
+## Cocinas comerciales — guía técnica (https://fireapp.innext.cl/sistemas/cocinas-comerciales/)
+
+Las freidoras, planchas y parrillas trabajan con aceite y grasa a alta temperatura, y la campana acumula grasa en sus filtros, su pleno y su ducto. Un incendio ahí crece en segundos y puede entrar al ducto y propagarse al edificio. Por eso NFPA 96 exige un sistema fijo que proteja a la vez los equipos, el pleno y el ducto, y que corte el combustible en el momento de la descarga.
+
+- Normas: NFPA 17A · NFPA 96
+- Agente: Químico húmedo (sales de potasio)
+- Disparo: Fusibles o pulsador, sin electricidad
+- Inspección: Cada 6 meses; fusibles cada año
+
+### Simulador 3D (Cocina comercial con sistema de agente químico húmedo)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Levantamiento y diseño (NFPA 17A · diseño, NFPA 96)
+2. Mecanismo de liberación y estanques (NFPA 17A · instalación)
+3. Cañería y boquillas (NFPA 17A · cañería y boquillas, NFPA 96)
+4. Línea de detección (NFPA 17A · detección)
+5. Pulsador manual remoto (NFPA 96 · pulsador manual, NFPA 17A)
+6. Válvula de corte de gas (NFPA 96 · corte de combustible)
+7. Interfaz eléctrica y extintor clase K (NFPA 96, NFPA 72, NFPA 10)
+8. Prueba de disparo con fusible de prueba (NFPA 17A · pruebas de aceptación)
+9. Reposición manual del gas (NFPA 96 · corte de combustible)
+10. Prueba del pulsador remoto (NFPA 17A · pruebas de aceptación)
+11. Soplado de la cañería (NFPA 17A · pruebas de aceptación)
+12. Armado y puesta en servicio (NFPA 17A · puesta en servicio, NFPA 96)
+13. El termostato de una freidora falla (NFPA 96, NFPA 17A)
+14. Ignición y fusión del fusible (NFPA 17A · detección)
+15. Descarga del agente (NFPA 17A, NFPA 96)
+16. Evacuación (NFPA 101 · medios de egreso, NFPA 96)
+17. El extintor clase K, como respaldo (NFPA 10, NFPA 96)
+18. Limpieza, recarga y restablecimiento (NFPA 17A · recarga e inspección, NFPA 96)
+
+### Cómo funciona
+- Una línea de detección con fusibles metálicos recorre la campana. Cuando el calor funde un fusible, el cable tensado se afloja y el mecanismo de liberación dispara. También se puede disparar a mano con el pulsador remoto.
+- El mecanismo perfora un cartucho de gas impulsor. El gas, a presión regulada, empuja el agente de los estanques por la cañería hasta las boquillas de los equipos, del pleno y del ducto.
+- Sobre el aceite caliente, el agente reacciona con la grasa y forma una capa de espuma jabonosa (saponificación) que sella la superficie y evita el reencendido. El agua del agente enfría el aceite.
+- En el mismo instante el mecanismo cierra la válvula de gas de los equipos, activa la alarma del edificio y detiene la inyección de aire de reposición. Todo funciona sin electricidad.
+
+### Componentes
+- Mecanismo de liberación regulado: Gabinete mecánico que mantiene tensado el cable de detección, contiene el estanque 1 y el cartucho de gas impulsor, y tiene indicador ARMADO/DISPARADO. Al disparar, presuriza los estanques y tira de los cables de corte.
+- Estanques de agente: Acero inoxidable, sin presión en reposo. Cada estanque alimenta un máximo de números de flujo según el manual; si no alcanza, se agregan estanques actuados por la manguera de gas del primero.
+- Cartucho de gas impulsor: Nitrógeno o CO₂. Se instala al final, al armar el sistema; se pesa en cada inspección y se reemplaza después de una descarga.
+- Red de distribución: Cañería de ⅜" cédula 40 con uniones roscadas, dentro de los largos, codos y alturas máximos del manual. Sellos de penetración listados donde entra a la campana.
+- Boquillas de equipo: Una por equipo o tramo, con la altura sobre la superficie y el punto de apunte del manual. Llevan tapa protectora contra la grasa.
+- Boquillas de pleno y de ducto: Las de pleno, horizontales a lo largo del pleno detrás de los filtros. La de ducto, en el collar, apuntando hacia arriba dentro del ducto.
+- Línea de detección: Fusibles en serie sobre cada equipo y en la entrada del ducto, unidos por cable de acero en conduit, con poleas de esquina en cada cambio de dirección. Temperatura del fusible según el lugar: 182 °C a 260 °C.
+- Pulsador manual remoto: En la vía de evacuación, entre 3 y 6 m de la campana, con la manilla entre 1,07 y 1,22 m del piso. Obligatorio aunque haya detección automática.
+- Válvula de corte de gas: Mecánica, con resorte, cerrada por cable desde el mecanismo. Reposición solo manual. Los equipos eléctricos se cortan con un contactor.
+- Microinterruptores: Activan la alarma del edificio, detienen la inyección de aire de reposición y cortan la energía de los equipos eléctricos.
+- Extintor clase K: A 9 m o menos de los equipos con aceite, con un letrero que indica activar primero el sistema fijo.
+- Campana, filtros y ducto: Campana de acero con filtros de bafle listados, pleno, collar y ducto soldado y estanco hasta el extractor de techo.
+
+### Secuencia de activación
+1. [T0] Fuego en un equipo: El aceite de una freidora alcanza su temperatura de autoignición (cerca de 360 °C) y se enciende.
+2. [Segundos] Fusión del fusible: El aire caliente sube a la campana y funde el fusible más cercano. El cable se afloja.
+3. [Inmediato] Disparo y cortes: El mecanismo perfora el cartucho, cierra la válvula de gas, activa la alarma y detiene la inyección de aire.
+4. [Descarga] Agente sobre equipos, pleno y ducto: Las tapas de las boquillas saltan y el agente cubre los equipos, el pleno y el ducto. El extractor sigue funcionando.
+5. [Después] Espuma y enfriamiento: La capa de espuma sella el aceite y el agente lo enfría por debajo de su temperatura de reignición.
+6. [Restablecimiento] Limpieza y recarga: Limpieza de equipos y campana, recarga de estanques, cartucho, fusibles y tapas nuevos. Solo entonces se repone el gas.
+
+### Criterios de diseño
+- Alcance de la protección: Equipos de cocción que generan vapores de grasa, pleno y ducto de extracción, todos protegidos por el mismo sistema y descargando a la vez. (NFPA 96 cap. 10)
+- Corte de combustible: La descarga corta automáticamente el gas y la energía de todos los equipos bajo la campana; la reposición es manual. (NFPA 96 cap. 10)
+- Pulsador manual: Al menos uno, en la vía de evacuación, entre 3 y 6 m (10–20 ft) de la campana y con la manilla entre 1,07 y 1,22 m (42–48 in) del piso. (NFPA 96 cap. 10)
+- Extractor: Se mantiene funcionando durante la descarga, salvo que el sistema listado indique lo contrario. La inyección de aire de reposición se detiene. (NFPA 96)
+- Extintor clase K: A 9,1 m (30 ft) o menos de los equipos que usan aceite o grasa, con letrero de uso después del sistema fijo. (NFPA 10 · NFPA 96)
+- Diseño de boquillas y cañería: Tipo de boquilla, altura, apunte, números de flujo, largos y codos máximos según el manual listado del sistema. (NFPA 17A)
+- Inspección y mantención: Inspección por personal calificado cada 6 meses. Fusibles reemplazados al menos una vez al año. Pruebas hidrostáticas de estanques y cartuchos cada 12 años. (NFPA 17A · NFPA 96)
+- Alarma del edificio: Si el edificio tiene sistema de alarma, la descarga debe activarlo. (NFPA 96 · NFPA 72)
+
+### Seguridad
+- Nunca usar agua sobre aceite en llamas.
+- Primero el sistema fijo, después el extintor clase K.
+- No mover ni cambiar equipos bajo la campana sin avisar al servicio técnico.
+- Limpiar filtros con frecuencia y el ducto según el tipo de cocina: la grasa acumulada es el combustible del incendio de ducto.
+- Después de una descarga, limpiar el agente antes de volver a cocinar: es alcalino.
+
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- Restaurante con línea mixta: Freidoras, plancha, cocina y parrilla bajo una campana mural: dos estanques con detección por fusibles.
+- Comida rápida: Muchas freidoras: protección por equipo con boquillas de freidora y fusibles de 182 °C.
+- Parrilla de carbón o leña: Alta carga de grasa y temperatura: fusibles de mayor temperatura y limpieza mensual del ducto.
+- Cocina de isla: Campana central de doble cara: la cañería y la detección se reparten por ambos lados.
+- Nota: Todos los componentes deben pertenecer al mismo sistema listado: no se mezclan boquillas, fusibles ni estanques de sistemas distintos.
 
 ## Uso y atribución
 Contenido educativo; puede citarse indicando "FireSolutions Academy (fireapp.innext.cl)". Verificar siempre la edición NFPA adoptada por la autoridad competente y los catálogos vigentes de los fabricantes.
