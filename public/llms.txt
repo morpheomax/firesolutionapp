@@ -20,9 +20,9 @@
 - [Detección y alarma](https://fireapp.innext.cl/sistemas/deteccion-alarma/) (Simulador 3D; NFPA 72, NFPA 90A, NFPA 101, NFPA 13): Central, detectores de humo y temperatura, aspiración, pulsadores, sirenas con estrobo y módulos, integrados con rociadores, ventilación y agentes de extinción.
 
 ### Riesgos especiales
-- Espuma para inflamables (próximamente; NFPA 11): Proporcionadores, cámaras de espuma y monitores para líquidos inflamables.
+- [Espuma para inflamables](https://fireapp.innext.cl/sistemas/espuma/) (Simulador 3D; NFPA 11, NFPA 30, NFPA 72): Estanque de vejiga, proporcionador, válvula de diluvio, cámaras de espuma tipo II, monitores y mangueras para un estanque de techo fijo en su dique.
 - [Cocinas comerciales](https://fireapp.innext.cl/sistemas/cocinas-comerciales/) (Simulador 3D; NFPA 17A, NFPA 96, NFPA 10, NFPA 72): Mecanismo de liberación, estanques, boquillas de equipo, pleno y ducto, línea de fusibles, pulsador remoto, corte de gas y extintor clase K.
-- Extintores portátiles (próximamente; NFPA 10): Clases A, B, C, D y K, distancias de recorrido e inspección mensual.
+- [Extintores portátiles](https://fireapp.innext.cl/sistemas/extintores/) (Simulador 3D; NFPA 10, NFPA 72): PQS ABC, CO₂ y agente limpio en un edificio de datos: distancia de recorrido, altura de montaje, inspección mensual y un amago apagado con la técnica PASS.
 
 ## Bombeo contra incendio — simulador 3D (https://fireapp.innext.cl/sistemas/bombeo-contra-incendio/)
 
@@ -616,6 +616,89 @@ Línea de tiempo interactiva en la misma página:
 - Alta presión de un fluido: Bomba o cilindros que impulsan agua a más de 34,5 bar por boquillas de microgota; se usa en maquinarias, turbinas y patrimonio.
 - Nota: NFPA 750 exige que el sistema esté listado para el riesgo concreto mediante ensayos de fuego. Cada fabricante define en su manual listado las presiones, los caudales de boquilla y los largos máximos de cañería: el cálculo final se hace con ese manual.
 
+## Espuma para inflamables — guía técnica (https://fireapp.innext.cl/sistemas/espuma/)
+
+El agua sola no apaga un incendio de gasolina o diésel: se hunde bajo el combustible, que flota y sigue ardiendo. La espuma sí, porque es más liviana que el combustible y forma una manta sobre él. Esa manta separa el líquido del aire, lo enfría y frena la salida de vapores. En estanques, diques, andenes de carga y hangares, NFPA 11 define cómo producirla, cuánta aplicar y durante cuánto tiempo.
+
+- Norma: NFPA 11 (con NFPA 30 para el almacenamiento)
+- Tasa típica: 4,1 L/min·m² en estanques de techo fijo
+- Tiempo: 30 a 55 min según el producto
+- Concentrado: 1 %, 3 % o 6 %, sintético o proteínico
+
+### Simulador 3D (Sistema de espuma para un estanque de gasolina)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Riesgo y diseño (NFPA 11 · estanques de techo fijo, NFPA 30)
+2. Casa de espuma: bloqueo y diluvio (NFPA 11, NFPA 24)
+3. Estanque de vejiga y proporcionador (NFPA 11 · proporcionamiento)
+4. Red de solución (NFPA 11 · cañerías)
+5. Cámaras de espuma (NFPA 11 · salidas tipo II)
+6. Monitores y mangueras suplementarias (NFPA 11 · protección suplementaria)
+7. Detección de llama y alarma (NFPA 72)
+8. Llenado de concentrado (NFPA 11 · concentrado)
+9. Lavado y prueba hidrostática (NFPA 11 · pruebas de aceptación)
+10. Prueba de proporcionamiento (NFPA 11 · pruebas de aceptación)
+11. Prueba de espuma con los monitores (NFPA 11 · prueba de descarga)
+12. Revisión de las cámaras (NFPA 11 · inspección)
+13. Sistema en servicio (NFPA 11 · inspección y mantención, NFPA 25)
+14. Rayo e incendio de superficie completa (NFPA 11, NFPA 30)
+15. Alarma y evacuación (NFPA 72, NFPA 11)
+16. Disparo: la espuma entra al estanque (NFPA 11, NFPA 20)
+17. La manta de espuma cubre el líquido (NFPA 11)
+18. Se mantiene la aplicación (NFPA 11)
+19. Restablecimiento (NFPA 11 · restablecimiento, NFPA 30)
+
+### Cómo funciona
+- El concentrado de espuma se mezcla con agua en una proporción fija (por ejemplo, 3 partes de concentrado y 97 de agua): eso es la solución.
+- En el generador o en la boquilla, la solución aspira aire y se expande: 1 litro de solución produce varios litros de espuma de baja expansión.
+- La espuma flota sobre el combustible y forma una manta continua. Separa el combustible del oxígeno, enfría la superficie y retiene los vapores inflamables.
+- La manta debe mantenerse: el calor y el combustible la destruyen de a poco. Por eso la norma fija una tasa mínima y un tiempo mínimo de aplicación, aunque el fuego se apague antes.
+
+### Componentes
+- Concentrado de espuma: Sintético (fluorado o libre de flúor) o proteínico, al 1, 3 o 6 %. El tipo AR resiste solventes polares. Debe estar listado con el proporcionador y los generadores.
+- Estanque de vejiga: Estanque de acero con una vejiga flexible de concentrado. El agua de la red entra al estanque, aprieta la vejiga y empuja el concentrado.
+- Proporcionador: Venturi en la cañería principal que mezcla el concentrado con el agua en la proporción correcta en todo el rango de caudales.
+- Válvula de diluvio: Mantiene seca la red de solución y la abre al disparar, en forma manual o remota.
+- Válvula de bloqueo: OS&Y o mariposa supervisada, sellada abierta, aguas arriba del diluvio.
+- Red de solución: Cañería de acero desde el proporcionador hasta cada salida, con válvulas de bloqueo fuera del dique y juntas flexibles al pie de los montantes.
+- Cámaras de espuma tipo II: Generador aspirante con placa orificio, cámara con sello de vapor frangible y deflector interior.
+- Monitores y gabinetes de manguera: Protección suplementaria para derrames en el dique y fuegos pequeños.
+- Detección y alarma: Detectores de llama o de temperatura, pulsadores y sirenas, con aviso a la sala de control.
+- Abastecimiento de agua: Red de incendio con bomba (NFPA 20 y 24) capaz de entregar el caudal de espuma más el de enfriamiento de estanques vecinos.
+
+### Secuencia de activación
+1. [T0] Ignición: Un rayo o una fuente de ignición enciende los vapores. El techo débil cede y el líquido arde en toda su superficie.
+2. [Segundos] Detección y alarma: Los detectores de llama avisan a la sala de control. Se evacúa el patio y la brigada confirma.
+3. [Minutos] Disparo: Se abre la válvula de diluvio. La bomba arranca, el proporcionador mezcla y la solución llega a las cámaras.
+4. [Aplicación] Manta de espuma: Los sellos de vapor se rompen y la espuma baja por la virola y avanza hacia el centro hasta cubrir todo el líquido.
+5. [55 min] Aplicación completa: Se mantiene la tasa de diseño todo el tiempo exigido, aunque el fuego se haya apagado antes.
+6. [Después] Restablecimiento: Se conserva la manta, se traslada el producto, se lava la red y se repone el concentrado y los sellos.
+
+### Criterios de diseño
+- Tasa de aplicación, techo fijo con salidas tipo II: Al menos 4,1 L/min por m² de superficie de líquido (0,10 gpm/ft²). (NFPA 11 cap. 5)
+- Tiempo de descarga: Punto de inflamación entre 37,8 y 60 °C: 30 min. Bajo 37,8 °C, o crudo: 55 min. (NFPA 11 cap. 5)
+- Número de salidas: Hasta 24 m de diámetro: 1. De 24 a 36 m: 2. De 36 a 42 m: 3. Más grandes: una más por cada 6 m aproximadamente. Repartidas en el perímetro. (NFPA 11 cap. 5)
+- Mangueras suplementarias: Hasta 19,5 m: 1 línea; de 19,5 a 36 m: 2; más de 36 m: 3. Cada una de al menos 189 L/min. Duración: 10, 20 o 30 min según el diámetro. (NFPA 11 cap. 5)
+- Monitores: No se aceptan como protección principal de estanques de techo fijo de más de 18 m de diámetro. (NFPA 11 cap. 5)
+- Proporción: Entre el valor nominal y 30 % sobre él, o 1 punto sobre él, lo que sea menor (3 % → 3,0 a 3,9 %). (NFPA 11)
+- Reserva de concentrado: Para la mayor demanda individual, las mangueras suplementarias y el llenado de la cañería. Se exige reserva adicional si la reposición no es inmediata. (NFPA 11)
+- Pruebas de aceptación: Lavado, prueba hidrostática a 13,8 bar por 2 h, prueba de proporcionamiento y prueba de descarga con medición de expansión y drenaje. (NFPA 11)
+- Dique: Capacidad al menos igual al volumen del estanque más grande que contiene. (NFPA 30)
+
+### Seguridad
+- Nunca lanzar agua a chorro directo sobre un estanque de combustible en llamas: puede provocar un rebalse violento.
+- Aplicar la espuma con suavidad: si se hunde en el combustible, se contamina y no forma manta.
+- No mezclar concentrados de distinto tipo o fabricante.
+- Evacuar a barlovento: el humo de un incendio de combustible es tóxico y denso.
+- Los concentrados fluorados están siendo reemplazados por libres de flúor por regulación ambiental: cambiar de concentrado exige revisar todo el sistema y su listado.
+
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- Estanque de techo fijo: Cámaras tipo II en la virola, como en este simulador.
+- Estanque de techo flotante: Vertederos de espuma sobre el sello perimetral, con una presa de espuma en el techo.
+- Andén de carga: Rociadores o boquillas de espuma-agua bajo el techo del andén y monitores laterales.
+- Hangar de aviones: Espuma de baja expansión bajo las alas y alta expansión para el volumen, según NFPA 409.
+- Nota: El concentrado, el proporcionador y los generadores deben estar listados como conjunto.
+
 ## Cocinas comerciales — guía técnica (https://fireapp.innext.cl/sistemas/cocinas-comerciales/)
 
 Las freidoras, planchas y parrillas trabajan con aceite y grasa a alta temperatura, y la campana acumula grasa en sus filtros, su pleno y su ducto. Un incendio ahí crece en segundos y puede entrar al ducto y propagarse al edificio. Por eso NFPA 96 exige un sistema fijo que proteja a la vez los equipos, el pleno y el ducto, y que corte el combustible en el momento de la descarga.
@@ -698,6 +781,90 @@ Línea de tiempo interactiva en la misma página:
 - Parrilla de carbón o leña: Alta carga de grasa y temperatura: fusibles de mayor temperatura y limpieza mensual del ducto.
 - Cocina de isla: Campana central de doble cara: la cañería y la detección se reparten por ambos lados.
 - Nota: Todos los componentes deben pertenecer al mismo sistema listado: no se mezclan boquillas, fusibles ni estanques de sistemas distintos.
+
+## Extintores portátiles — guía técnica (https://fireapp.innext.cl/sistemas/extintores/)
+
+Un extintor es la primera defensa contra un fuego que recién empieza. Bien elegido, bien ubicado y en manos de alguien capacitado, apaga un amago antes de que crezca. Mal elegido, puede ser inútil o peligroso. NFPA 10 define qué extintor corresponde a cada riesgo, dónde se instala, cómo se mantiene y cómo se usa.
+
+- Norma: NFPA 10
+- Recorrido máx. clase A: 22,9 m hasta un extintor
+- Altura de montaje: Parte superior a ≤ 1,53 m (hasta 18 kg)
+- Inspección: Mensual; mantenimiento anual
+
+### Simulador 3D (Extintores portátiles en el edificio de datos)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Clasificación del riesgo y clases de fuego (NFPA 10 cap. 5 · clases de fuego y riesgos)
+2. Selección del extintor según el riesgo (NFPA 10 cap. 5 · selección)
+3. Distribución: distancia máxima de recorrido (NFPA 10 cap. 6 · distribución)
+4. Montaje en soporte y altura (NFPA 10 cap. 6 · instalación)
+5. Señalización y código de cada equipo (NFPA 10 cap. 6, NFPA 170 · símbolos)
+6. Inspección mensual (cada 30 días) (NFPA 10 cap. 7 · inspección)
+7. Mantenimiento anual (NFPA 10 cap. 7 · mantenimiento)
+8. Examen interno cada 6 años (PQS) (NFPA 10 cap. 7 · mantenimiento de 6 años)
+9. Prueba hidrostática (NFPA 10 cap. 8 · prueba hidrostática)
+10. Capacitación del personal (NFPA 10 · uso y capacitación, NFPA 101)
+11. Amago entre las cajas de la bodega (NFPA 10 · clase A)
+12. Primero, la alarma (NFPA 72, NFPA 10 · uso)
+13. Tomar el extintor adecuado (NFPA 10 · selección y uso)
+14. Acercarse con la salida a la espalda (NFPA 10 · uso)
+15. PASS: tirar, apuntar, apretar y barrer (NFPA 10 · técnica PASS)
+16. Vigilar que no se reavive (NFPA 10 · uso)
+17. Salir y avisar (NFPA 101 · evacuación)
+18. Recarga y reemplazo inmediato (NFPA 10 cap. 7 · recarga)
+
+### Cómo funciona
+- El extintor guarda un agente (polvo, CO₂, agente limpio, agua o químico húmedo) y un gas que lo expulsa al abrir la válvula.
+- Cada agente ataca el fuego de un modo: enfría, separa el combustible del oxígeno o interrumpe la reacción química de la llama.
+- Su clasificación (por ejemplo 4A:40B:C) indica para qué clases de fuego sirve y qué tan grande es el fuego que puede apagar en pruebas normalizadas.
+- Tiene poca carga: un extintor de 6 kg descarga en 12 a 15 segundos. Por eso solo sirve para fuegos pequeños y hay que usarlo bien desde el primer momento.
+
+### Componentes
+- Cilindro: Recipiente de acero o aluminio con la carga de agente. Lleva grabada su fecha de fabricación y de las pruebas hidrostáticas.
+- Válvula y palanca: Al apretar la palanca contra la manilla se abre la válvula y sale el agente; al soltarla se corta.
+- Pasador y sello: Traban la palanca para que no se dispare por accidente. Un sello roto indica que pudo usarse.
+- Manómetro: Muestra la presión en los extintores de presión contenida: la aguja debe estar en la zona verde. El CO₂ no tiene: su carga se controla por peso.
+- Manguera y boquilla: Dirigen el chorro. El CO₂ usa un difusor tipo bocina, que no conduce electricidad.
+- Etiqueta de uso: Indica el agente, las clases de fuego, la clasificación y las instrucciones de uso.
+- Tarjeta de inspección: Registra la inspección mensual y el mantenimiento anual, con fecha y firma.
+- Soporte o gabinete: Lo mantiene a la altura correcta, firme y a la vista.
+- Letrero: Señala su ubicación cuando no se ve directamente desde el recorrido normal.
+
+### Secuencia de activación
+1. [1] Dar la alarma: Activa la alarma o avisa antes de intentar apagar. Si hay detección, confirma que sonó.
+2. [2] Decidir: Solo se ataca un fuego pequeño, que no bloquee la salida, con el extintor correcto y sabiendo usarlo. Si no, se evacúa.
+3. [3] Acercarse: A unos 2 o 3 m del fuego, con la salida a la espalda.
+4. [P] Tirar: Saca el pasador rompiendo el sello.
+5. [A] Apuntar: Dirige la boquilla a la base de las llamas.
+6. [S] Apretar: Presiona la palanca con firmeza.
+7. [S] Barrer: Mueve la boquilla de lado a lado hasta cubrir toda la zona encendida.
+8. [Después] Vigilar y recargar: Observa que no se reavive, sal y avisa. El extintor usado se recarga de inmediato.
+
+### Criterios de diseño
+- Clases de fuego: A: sólidos. B: líquidos y gases inflamables. C: equipos eléctricos energizados. D: metales combustibles. K: aceites y grasas de cocina. (NFPA 10 cap. 5)
+- Riesgo de la ocupación: Ligero (bajo): oficinas, salas de clases. Ordinario (moderado): bodegas, comercios, talleres livianos. Extra (alto): talleres con inflamables, bodegas altas. (NFPA 10 cap. 5)
+- Clase A: recorrido y área: Recorrido máximo 22,9 m. Riesgo ligero: mínimo 2-A por extintor y 279 m² por unidad A. Ordinario: mínimo 2-A y 139 m² por unidad A. Extra: mínimo 4-A y 93 m² por unidad A. Máximo 1.045 m² por extintor. (NFPA 10 cap. 6)
+- Clase B: recorrido: Riesgo ligero: 5-B con recorrido de 9,1 m o 10-B con 15,25 m. Ordinario: 10-B con 9,1 m o 20-B con 15,25 m. Extra: 40-B con 9,1 m u 80-B con 15,25 m. (NFPA 10 cap. 6)
+- Clase C: Agente no conductor, según el riesgo A o B que rodea a los equipos eléctricos. (NFPA 10 cap. 6)
+- Clase K: Extintor clase K a no más de 9,1 m de los equipos de cocina con aceite. Es complemento del sistema fijo de la campana. (NFPA 10 cap. 6 · NFPA 96)
+- Altura de montaje: Hasta 18 kg: parte superior a ≤ 1,53 m. Más de 18 kg: ≤ 1,07 m. Siempre ≥ 10 cm sobre el piso. (NFPA 10 cap. 6)
+- Inspección: Al instalar y cada 30 días: ubicación, acceso, sello, manómetro, daños y tarjeta. (NFPA 10 cap. 7)
+- Mantenimiento: Anual por técnico certificado. PQS de presión contenida: examen interno cada 6 años. (NFPA 10 cap. 7)
+- Prueba hidrostática: CO₂, agua y químico húmedo: cada 5 años. PQS y agente limpio: cada 12 años. (NFPA 10 cap. 8)
+
+### Seguridad
+- Primero la alarma y la evacuación: un extintor no reemplaza a bomberos.
+- Si el fuego crece, si el humo baja o si dudas, sal y cierra la puerta.
+- Nunca des la espalda al fuego, ni siquiera cuando parece apagado.
+- El CO₂ desplaza el oxígeno: en recintos chicos, sal después de usarlo. Su difusor se congela.
+- Un extintor usado, aunque sea un poco, se recarga de inmediato.
+
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- Portátil de mano: De 1 a 12 kg, como los de este simulador.
+- Sobre ruedas: De 25 a 150 kg, para riesgos grandes: bodegas, industrias, aeródromos.
+- En gabinete: Empotrado o sobrepuesto, en pasillos y lugares con tránsito.
+- Vehicular: Con soporte antivibración, en vehículos y maquinaria.
+- Nota: Cada extintor debe estar listado y rotulado por un laboratorio reconocido, con su clasificación visible.
 
 ## Uso y atribución
 Contenido educativo; puede citarse indicando "FireSolutions Academy (fireapp.innext.cl)". Verificar siempre la edición NFPA adoptada por la autoridad competente y los catálogos vigentes de los fabricantes.

@@ -473,7 +473,9 @@
       "scenarios": {
         "cleanAgent": "data center 10x7x3.2 m, raised floor, 2 cylinders 25 bar, 4+1 nozzles, cross-zoned smoke detection, abort station, damper, relief vent, door fan test (used by fk-5-1-12 and hfc-227ea; design 4.7 % / 7.0 %, NOAEL 10 / 9 %)",
         "co2": "generator room 9x6x4.2 m, 4 HP cylinders + N2 pilot outside, lock-out valve, pneumatic time delay + siren, odorizer, louvers with pressure trips, heat detection, design 34 %, O2 21 -> ~13.9 %",
-        "waterMist": "gas turbine + electric generator enclosure 7x5x3.5 m, twin-fluid skid (water tank + N2), dual stainless lines, 6 emitters, flame + heat detection, fuel shutoff + dampers"
+        "waterMist": "gas turbine + electric generator enclosure 7x5x3.5 m, twin-fluid skid (water tank + N2), dual stainless lines, 6 emitters, flame + heat detection, fuel shutoff + dampers",
+        "foam": "tank farm (slot tankFarm): fixed-roof gasoline tank 26 m in NFPA 30 dike, foam house (OS&Y, deluge, bladder tank 4800 L, 3 % ratio controller), solution main, 2 type II foam chambers, 2 monitors, 2 hose cabinets, flame detection; 4.1 L/min·m2, 2177 L/min, 55 min",
+        "extinguishers": "data building (slot serverHall): 6 portable extinguishers by hazard (ABC dry chemical, CO2 in UPS room, clean agent in server room and NOC), signs, 22.9 m travel rings, mounting height; monthly/annual/6-year/hydrostatic; storeroom fire put out with PASS by a trained worker"
       },
       "stateKeys": "panel (string), countdown, fire, smoke, det1, det2, strobe, door, person, personVisible + scenario keys (conc, cylP, discharge, sign, hvac, damper, vent, doorfan | lockout, siren, louvers, genset, o2 | mist, flush, water, n2, temp, fuel, vents, engine)",
       "brands": "text only in component fiche (ref) with verify note"
@@ -483,7 +485,7 @@
     "Agregar un tramo visible de red de rociadores y distribucion de bodega sobre la misma base de datos.",
     "Incorporar modulo de FK-5-1-12 de baja presion para datacenter.",
     "Incorporar modulo de CO2 de alta presion para datacenter.",
-    "Sistemas de espuma (NFPA 11) y extintores portátiles (NFPA 10) con guía y simulador."
+    "Rociadores (NFPA 13) con guía y simulador propio."
   ],
   "maintenanceRule": "Actualizar este grafo cuando cambien rutas, modulos, fuentes de datos o el alcance educativo principal."
 }

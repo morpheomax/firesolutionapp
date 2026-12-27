@@ -429,14 +429,14 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
       time: elapsed,
       inside,
       hum: CLEAN_AGENT_SCENARIOS.includes(sc) ? 0.6 + 0.4 * (s.hvac ?? 1) : sc === 'co2' ? 0.35 + 0.25 * (s.energized ?? 1) : 0.15,
-      diesel: 0,
+      diesel: s.pump ?? 0,
       turbine: sc === 'waterMist' ? (s.engine ?? 0) : 0,
       fire: Math.min(1, (s.fire ?? 0) * 1.4),
       alarm: (s.strobe ?? 0) > 0.5,
       pre: s.panel === 'predischarge',
       siren: (s.siren ?? 0) > 0.5 ? 1 : 0,
       gas: s.panel === 'discharge' && (s.discharge ?? 1) < 0.999 && (s.discharge ?? 0) > 0.001 ? 1 : 0,
-      mist: Math.max(s.mist ?? 0, (s.flush ?? 0) * 0.5),
+      mist: Math.max(s.mist ?? 0, (s.flush ?? 0) * 0.5, (s.chamberFlow ?? 0) * 0.5, (s.monitorJet ?? 0) * 0.7),
     });
 
     if (hoverPending) {
@@ -655,5 +655,6 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
     },
   };
   if (import.meta.env?.DEV && typeof window !== 'undefined') window.__hzViewer = { api, camera, controls, components, scene, st };
+  if (typeof window !== 'undefined' && /** @type {any} */ (window).__hz) /** @type {any} */ (window).__hz.api = api; // ?debug: saltar en la línea de tiempo
   return api;
 }

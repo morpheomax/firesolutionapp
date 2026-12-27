@@ -461,29 +461,29 @@ function spriteTex(inner, outer) {
 }
 
 /** Fuego + humo con luz. update(fire 0..1, smoke 0..1, t). */
-export function createFire(env, pos, { spread = 0.5, height = 1.2, smokeCeil = 2.8, smokeColor = 0x4b4b4b } = {}) {
+export function createFire(env, pos, { spread = 0.5, height = 1.2, smokeCeil = 2.8, smokeColor = 0x4b4b4b, scale = 1, flames: nFlames = 18, smokes: nSmokes = 34, lightRange = 8 } = {}) {
   const flameMat = new THREE.SpriteMaterial({ map: spriteTex('rgba(255,236,170,1)', 'rgba(255,90,0,0)'), color: 0xffa040, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false });
   const smokeTex = spriteTex('rgba(90,90,90,0.9)', 'rgba(90,90,90,0)');
-  const flames = Array.from({ length: 18 }, () => {
+  const flames = Array.from({ length: nFlames }, () => {
     const f = new THREE.Sprite(flameMat);
     env.add(f);
     return f;
   });
-  const smokes = Array.from({ length: 34 }, () => {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: smokeColor, transparent: true, depthWrite: false, opacity: 0.5 }));
+  const smokes = Array.from({ length: nSmokes }, () => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: smokeColor, transparent: true, depthWrite: false, opacity: 0.5, fog: scale < 3 }));
     env.add(sp);
     return sp;
   });
-  const light = new THREE.PointLight(0xff7a1a, 0, 8, 1.6);
-  light.position.set(pos.x, pos.y + 0.4, pos.z);
+  const light = new THREE.PointLight(0xff7a1a, 0, lightRange, 1.6);
+  light.position.set(pos.x, pos.y + 0.4 * scale, pos.z);
   env.add(light);
   return (fire, smoke, t) => {
     flames.forEach((f, i) => {
       f.visible = fire > 0.01;
       if (!f.visible) return;
       const u = (t * 1.3 + rand(i, 1)) % 1;
-      f.position.set(pos.x + (rand(i, 2) - 0.5) * spread * (0.4 + fire), pos.y + u * height * fire, pos.z + (rand(i, 3) - 0.5) * spread * 0.6);
-      const sc = (0.25 + fire * 0.5) * (1 - u * 0.7);
+      f.position.set(pos.x + (rand(i, 2) - 0.5) * spread * (0.4 + fire), pos.y + u * height * fire, pos.z + (rand(i, 3) - 0.5) * spread * (scale > 1 ? 1 : 0.6));
+      const sc = (0.25 + fire * 0.5) * (1 - u * 0.7) * scale;
       f.scale.set(sc, sc * 1.5, 1);
     });
     smokes.forEach((sp, i) => {
@@ -491,14 +491,14 @@ export function createFire(env, pos, { spread = 0.5, height = 1.2, smokeCeil = 2
       if (!sp.visible) return;
       const u = (t * 0.22 + rand(i, 4)) % 1;
       const y = Math.min(smokeCeil - 0.2, pos.y + 0.3 + u * (smokeCeil - pos.y));
-      const r = (y >= smokeCeil - 0.25 ? 0.5 + u * 2.2 : 0.15 + u * 0.4) * (0.6 + smoke);
+      const r = (y >= smokeCeil - 0.25 ? 0.5 + u * 2.2 : 0.15 + u * 0.4) * (0.6 + smoke) * scale;
       const a = rand(i, 5) * Math.PI * 2;
       sp.position.set(pos.x + Math.cos(a) * r, y, pos.z + Math.sin(a) * r);
-      const sc = 0.5 + u * 1.4 * (0.5 + smoke);
+      const sc = (0.5 + u * 1.4 * (0.5 + smoke)) * scale;
       sp.scale.set(sc, sc, 1);
-      sp.material.opacity = smoke * 0.45 * (1 - u * 0.4);
+      sp.material.opacity = smoke * (scale >= 3 ? 0.85 : 0.45) * (1 - u * 0.4);
     });
-    light.intensity = fire * (5 + Math.sin(t * 23) * 1.2 + Math.sin(t * 9));
+    light.intensity = fire * (5 + Math.sin(t * 23) * 1.2 + Math.sin(t * 9)) * Math.min(scale, 6) ** 2;
   };
 }
 

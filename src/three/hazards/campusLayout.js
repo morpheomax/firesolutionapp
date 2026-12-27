@@ -11,7 +11,44 @@ export const SLOTS = {
   elecRoom: { x: 38, z: -2, label: 'Sala eléctrica' },
   turbine: { x: 38, z: 24, label: 'Turbina-generador' },
   kitchen: { x: 0, z: 0, label: 'Cocina comercial' },
+  tankFarm: { x: 0, z: 0, label: 'Estanque T-101' },
 };
+
+// ── Patio de estanques (espuma, NFPA 11) ────────────────────────────────────
+// Estanque atmosférico de techo fijo T-101 (gasolina) de 26 m de diámetro en su
+// dique, casa de espuma al este (fuera del dique), sala de control y portería.
+// Coordenadas de mundo = locales (slot en 0, 0).
+export const TANK_SITE = {
+  tank: { x: 0, z: 0, r: 13, h: 10, liquid: 8 },
+  dike: { x0: -30, x1: 30, z0: -28, z1: 28, h: 2.0, t: 0.3 },
+  foamHouse: { x0: 37.5, x1: 46.5, z0: -4.5, z1: 4.5 },
+  header: { x: 34 }, // colector de solución, de norte a sur
+  control: { x0: 56, x1: 68, z0: 18, z1: 28, h: 3.6 },
+  road: { x0: -38, x1: 52, z0: -36, z1: 36, w: 6 },
+  fence: { x0: -62, x1: 78, z0: -58, z1: 58, gate: [62, 70] },
+  assembly: { x: 66, z: 48 },
+  map: { x0: -66, x1: 82, z0: -62, z1: 62 },
+};
+
+/** Colisiones del patio de estanques (coordenadas locales = mundo). */
+export function tankSiteColliders() {
+  const { tank: T, dike: D, foamHouse: H, control: C, fence: F } = TANK_SITE;
+  const t = D.t;
+  return [
+    [D.x0 - t, D.x1 + t, D.z0 - t, D.z0 + t],
+    [D.x0 - t, D.x1 + t, D.z1 - t, D.z1 + t],
+    [D.x0 - t, D.x0 + t, D.z0, D.z1],
+    [D.x1 - t, D.x1 + t, D.z0, D.z1],
+    [T.x - T.r, T.x + T.r, T.z - T.r, T.z + T.r],
+    [H.x0 + 2.2, H.x1 - 0.4, H.z0 + 0.6, H.z1 - 0.6], // equipos de la casa de espuma
+    [C.x0, C.x1, C.z0, C.z1],
+    [F.x0, F.gate[0], F.z1 - 0.1, F.z1 + 0.1],
+    [F.gate[1], F.x1, F.z1 - 0.1, F.z1 + 0.1],
+    [F.x0 - 0.1, F.x0 + 0.1, F.z0, F.z1],
+    [F.x1 - 0.1, F.x1 + 0.1, F.z0, F.z1],
+    [F.x0, F.x1, F.z0 - 0.1, F.z0 + 0.1],
+  ];
+}
 
 // ── Sitio del restaurante (cocinas comerciales) ─────────────────────────────
 // Local de 18 × 12 m: comedor al oeste (x −10…0) y cocina al este (x 0…8),

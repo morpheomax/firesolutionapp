@@ -352,6 +352,19 @@
 - **Realistic people.** CC0 animated humans (Quaternius, `public/models/people/`, optimized with glTF-Transform + meshopt). `src/three/people/realHumans.js` swaps them into `makeWorker()` once loaded (procedural figure stays as fallback), keeps the deterministic `pose(phase)` / `idle(t)` API, recolors vest, helmet and skin, and smooths normals. Seated figures stay procedural. `outfit` option: worker, casual, business, woman, woman-dress.
 - **Inert gas system.** `gases-inertes` is now a simulator + guide: `src/data/guides/gases-inertes.js`, `cleanAgentSim('gases-inertes')` (IG-541, 300 bar, 40 %, O₂ 12,5 %, 60 s discharge, O₂ HUD) and variant `ig` in `serverRoom.js` (8-cylinder bank in two rows in the technical corridor, manifold, orifice plate between flanges, larger relief vent). OG image `public/images/og-gases-inertes.jpg`.
 
+## Revision 17 (2026-12-26) — foam (NFPA 11) and portable extinguishers (NFPA 10)
+
+- **Foam** (`espuma`): guide `src/data/guides/espuma.js`, sim `src/data/simulators/foam.js` (scenario `foam`, slot `tankFarm`), builder `scenarios/foam.js`, parts `foamParts.js`, site `tankFarmSite.js`, layout `TANK_SITE` + `tankSiteColliders()` in `campusLayout.js`.
+  - Fixed-roof gasoline tank Ø 26 m × 10 m in a 60 × 56 m dike; foam house outside the dike (OS&Y, deluge valve, 4,800 L bladder tank, 3 % ratio controller); solution main and header; 2 type II chambers with vapor seals; 2 monitors, 2 hose cabinets, 2 flame detectors; control room, parking, fence, assembly point.
+  - 19 steps (install, commissioning, fire 104–169 s). Roof weak seam hinges open (`roofOpen`, 0.12 rad). HUD: flow, concentration, concentrate stock, coverage.
+  - `createFire` gained `scale`, `flames`, `smokes`, `lightRange`; large fires (scale ≥ 3) ignore scene fog and use denser smoke.
+- **Extinguishers** (`extintores`): guide `src/data/guides/extintores.js`, sim `src/data/simulators/extinguishers.js` (scenario `extinguishers`, slot `serverHall`), builder `scenarios/extinguishers.js`, models `src/three/hazards/extinguishers.js`.
+  - Generic models: ABC dry chemical 6 kg (gauge), CO₂ 5 kg (horn, no gauge), clean agent 4.5 kg; valve, lever, pin and seal, hose, use label, inspection tag, wall bracket; red sign and code tag (E1–E6).
+  - Placement by hazard: ABC in corridors, storeroom and office; CO₂ in the UPS room; clean agent in the server room and NOC. Coverage rings 22.9 m (straight line; the text says the norm uses the real travel path). Mounting dimension ≤ 1.53 m.
+  - Timeline: selection and installation, inspection and maintenance (monthly, annual, 6-year, hydrostatic, training), fire in storeroom cardboard: alarm, evacuation, trained worker takes E1, approaches with the exit behind, PASS with `powderJet` (jet + cloud), watches, lays the empty unit down, leaves; spare is hung.
+  - Worker route is in metres (`worker` key); evac at constant pace. `paths.mjs` 0 crossings for both systems.
+- OG images `og-espuma.jpg`, `og-extintores.jpg` (captured with UI hidden); manifest screenshots and shortcuts; sitemap and `llms.txt` regenerate at build. Service worker `fireapp-v9`.
+
 ## Pending (next session)
 - After deploying, check in GA4 → Reports → Realtime that visits arrive (`G-SCP3PP9VKL`).
 
@@ -364,7 +377,7 @@
 - Specialist review of the hazard simulator sequences and example values; performance check on real phones.
 - Visual check on a real device of the new clean agent piping and the CO₂ electrical room. Regenerate `public/images/og-co2.jpg`, which still shows the genset room.
 - Specialist review of the CO₂ electrical room values and the clean agent piping rules against the listed design manuals (10 or 15 diameters, split limits). Manuals may be used internally; they are never cited on the site.
-- Next stage: foam systems (NFPA 11) and portable extinguishers (NFPA 10), each with guide + simulator. Realistic floor and wall textures. Specialist review of the kitchen system values (nozzle heights, link ratings, flow numbers). Check the realistic people on real phones (5 skinned models, ~2 MB, lazy-loaded).
+- Specialist review of foam values (rates, times, outlets, concentrate reserve) and of the extinguisher distribution tables and maintenance intervals. Specialist review of the kitchen system values (nozzle heights, link ratings, flow numbers). Check the realistic people on real phones (5 skinned models, ~2 MB, lazy-loaded).
 
 ## Known Remaining Gaps
 
@@ -376,7 +389,7 @@
 
 ## Recommended Next Module
 
-- Foam systems (NFPA 11) or portable extinguishers (NFPA 10). Detection and kitchens are done.
+- Sprinklers (NFPA 13) as their own guide + simulator. Foam and extinguishers are done.
 
 ## Resume Notes
 

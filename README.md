@@ -12,7 +12,8 @@ Webapp educativa que explica sistemas contra incendio según NFPA: cómo funcion
 | Agua nebulizada (NFPA 750) | `/sistemas/agua-nebulizada/` | Simulador 3D (turbina a gas con generador) + guía |
 | Detección y alarma (NFPA 72, 90A, 101) | `/sistemas/deteccion-alarma/` | Simulador 3D (edificio de datos: central direccionable, lazo SLC clase A, aspiración, detector de ducto, rociadores supervisados) + guía |
 | Cocinas comerciales (NFPA 17A, 96, 10) | `/sistemas/cocinas-comerciales/` | Simulador 3D (restaurante: sistema preingenierizado de agente químico húmedo con mecanismo de liberación, 2 estanques, boquillas de equipo/pleno/ducto, fusibles en serie, pulsador remoto, corte de gas y extintor clase K) + guía |
-| Espuma, extintores | — | Próximamente (en el catálogo) |
+| Espuma para inflamables (NFPA 11, 30, 72) | `/sistemas/espuma/` | Simulador 3D (patio de estanques: estanque de gasolina de techo fijo Ø 26 m en su dique, casa de espuma con bloqueo, diluvio, estanque de vejiga y proporcionador al 3 %, red de solución, 2 cámaras tipo II, monitores, gabinetes de manguera y detectores de llama) + guía |
+| Extintores portátiles (NFPA 10) | `/sistemas/extintores/` | Simulador 3D (edificio de datos: PQS ABC, CO₂ y agente limpio según el riesgo, recorrido de 22,9 m, altura de montaje, señalización, inspección y mantenimiento, y un amago apagado con la técnica PASS) + guía |
 | Auspicia | `/auspicia/` | Niveles de auspicio y formulario de contacto |
 
 **Política de marcas (decisión del usuario, 2026-12-26):**
@@ -236,7 +237,8 @@ Al publicar una versión con cambios en `sw.js`, sube `VERSION` (hoy `fireapp-v4
 - **Proveedores:** confirmar con proveedores locales la disponibilidad de las tipologías mostradas (sin citarlos en el sitio).
 - **3D:** altura del piso de andén frente al semirremolque (ajuste fino).
 - **Simuladores de riesgos especiales:** revisión de especialista de secuencias y valores de ejemplo; prueba de rendimiento en celulares reales.
-- **Próxima etapa:** detección y alarma NFPA 72 y cocinas comerciales (químico húmedo, NFPA 17A / 96) con guía y simulador; texturas realistas de pisos y muros; evaluaciones.
+- **Revisión técnica** de los valores de espuma (tasas, tiempos, salidas, reserva) y de extintores (tablas de distribución y plazos de mantenimiento).
+- **Próxima etapa:** rociadores (NFPA 13) con guía y simulador propio; evaluaciones.
 
 ## Memoria del proyecto
 

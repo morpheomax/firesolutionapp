@@ -10,6 +10,7 @@ export const standards = [
   { id: 'nfpa-22', label: 'NFPA 22', summary: 'Estanques de agua para protección contra incendio.' },
   { id: 'nfpa-24', label: 'NFPA 24', summary: 'Redes privadas de servicio contra incendio y sus accesorios.' },
   { id: 'nfpa-25', label: 'NFPA 25', summary: 'Inspección, prueba y mantención de sistemas base agua.' },
+  { id: 'nfpa-30', label: 'NFPA 30', summary: 'Código de líquidos inflamables y combustibles: almacenamiento, estanques y diques.' },
   { id: 'nfpa-70', label: 'NFPA 70', summary: 'Instalaciones eléctricas; alimentación de bombas contra incendio (art. 695).' },
   { id: 'nfpa-72', label: 'NFPA 72', summary: 'Detección, alarma y señalización de incendios; paneles de liberación de agentes.' },
   { id: 'nfpa-90a', label: 'NFPA 90A', summary: 'Sistemas de aire acondicionado y ventilación; detectores de humo de ducto y corte de equipos.' },

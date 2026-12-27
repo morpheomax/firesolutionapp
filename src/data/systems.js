@@ -92,12 +92,12 @@ export const systems = [
   },
   {
     slug: 'espuma',
-    status: 'planned',
+    status: 'simulator',
     category: 'special',
     name: 'Espuma para inflamables',
-    tagline: 'Estanques, diques y andenes de carga de combustibles.',
-    summary: 'Proporcionadores, cámaras de espuma y monitores para líquidos inflamables.',
-    standards: ['nfpa-11'],
+    tagline: 'Estanque de gasolina con cámaras de espuma, vejiga y proporcionador.',
+    summary: 'Estanque de vejiga, proporcionador, válvula de diluvio, cámaras de espuma tipo II, monitores y mangueras para un estanque de techo fijo en su dique.',
+    standards: ['nfpa-11', 'nfpa-30', 'nfpa-72'],
   },
   {
     slug: 'cocinas-comerciales',
@@ -110,12 +110,12 @@ export const systems = [
   },
   {
     slug: 'extintores',
-    status: 'planned',
+    status: 'simulator',
     category: 'special',
     name: 'Extintores portátiles',
-    tagline: 'Selección por clase de fuego, ubicación y mantención.',
-    summary: 'Clases A, B, C, D y K, distancias de recorrido e inspección mensual.',
-    standards: ['nfpa-10'],
+    tagline: 'Selección por riesgo, ubicación, inspección y técnica PASS.',
+    summary: 'PQS ABC, CO₂ y agente limpio en un edificio de datos: distancia de recorrido, altura de montaje, inspección mensual y un amago apagado con la técnica PASS.',
+    standards: ['nfpa-10', 'nfpa-72'],
   },
 ];
 

@@ -1,6 +1,8 @@
 import { cleanAgentSim } from './cleanAgent.js';
 import { co2Sim } from './co2.js';
 import { detectionSim } from './detection.js';
+import { foamSim } from './foam.js';
+import { extinguishersSim } from './extinguishers.js';
 import { kitchenSim } from './kitchen.js';
 import { waterMistSim } from './waterMist.js';
 
@@ -13,6 +15,8 @@ const factories = {
   'agua-nebulizada': () => waterMistSim,
   'deteccion-alarma': () => detectionSim,
   'cocinas-comerciales': () => kitchenSim,
+  espuma: () => foamSim,
+  extintores: () => extinguishersSim,
 };
 
 export const hazardSimSlugs = Object.keys(factories);
