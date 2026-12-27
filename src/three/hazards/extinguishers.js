@@ -34,6 +34,100 @@ const KINDS = {
   clean: { r: 0.075, h: 0.44, mat: XM.silver, gauge: true, horn: false, text: ['AGENTE LIMPIO', '4,5 kg', '2A:10B:C'] },
 };
 
+const canvas = (w, h) => {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  return c;
+};
+
+/** Pictogramas de clase de fuego (A triángulo verde, B cuadrado rojo, C círculo azul, K hexágono negro). */
+function drawClass(g, cls, x, y, s) {
+  const col = { A: '#15803d', B: '#c4161c', C: '#1d4ed8', K: '#111827' }[cls];
+  g.fillStyle = col;
+  g.beginPath();
+  if (cls === 'A') {
+    g.moveTo(x, y - s);
+    g.lineTo(x + s, y + s * 0.8);
+    g.lineTo(x - s, y + s * 0.8);
+  } else if (cls === 'B') g.rect(x - s * 0.85, y - s * 0.85, s * 1.7, s * 1.7);
+  else if (cls === 'C') g.arc(x, y, s * 0.92, 0, Math.PI * 2);
+  else for (let i = 0; i < 6; i++) g[i ? 'lineTo' : 'moveTo'](x + Math.cos((i * Math.PI) / 3) * s, y + Math.sin((i * Math.PI) / 3) * s);
+  g.closePath();
+  g.fill();
+  g.fillStyle = '#ffffff';
+  g.font = `bold ${Math.round(s * 1.05)}px Arial`;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(cls, x, y + (cls === 'A' ? s * 0.22 : 0));
+}
+
+/** Etiqueta envolvente del cilindro: agente, capacidad, clases y modo de uso. */
+const labelCache = {};
+function labelTexture(kind, k) {
+  if (labelCache[kind]) return labelCache[kind];
+  const c = canvas(512, 512);
+  if (!c) return null;
+  const g = c.getContext('2d');
+  g.fillStyle = '#ffffff';
+  g.fillRect(0, 0, 512, 512);
+  const band = kind === 'clean' ? '#1e3a8a' : '#c4161c';
+  g.fillStyle = band;
+  g.fillRect(0, 0, 512, 96);
+  g.fillStyle = '#ffffff';
+  g.font = 'bold 62px Arial';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText('EXTINTOR', 256, 50);
+  g.fillStyle = '#111827';
+  g.font = 'bold 40px Arial';
+  k.text.forEach((t, i) => g.fillText(t, 256, 136 + i * 44));
+  const classes = kind === 'pqs' ? ['A', 'B', 'C'] : kind === 'co2' ? ['B', 'C'] : ['A', 'B', 'C'];
+  classes.forEach((cl, i) => drawClass(g, cl, 256 + (i - (classes.length - 1) / 2) * 96, 300, 34));
+  // modo de uso (tirar, apuntar, apretar, barrer)
+  g.fillStyle = '#f1f5f9';
+  g.fillRect(24, 356, 464, 132);
+  g.fillStyle = '#111827';
+  g.font = 'bold 26px Arial';
+  ['1 TIRE EL PASADOR', '2 APUNTE A LA BASE', '3 APRIETE LA PALANCA', '4 BARRA DE LADO A LADO'].forEach((t, i) => g.fillText(t, 256, 378 + i * 30));
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  labelCache[kind] = t;
+  return t;
+}
+
+/** Esfera del manómetro: zona roja (recargar), verde (operativo) y roja (sobrecarga). */
+let dialTex = null;
+function gaugeDial() {
+  if (dialTex) return dialTex;
+  const c = canvas(128, 128);
+  if (!c) return null;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f8fafc';
+  g.beginPath();
+  g.arc(64, 64, 62, 0, Math.PI * 2);
+  g.fill();
+  const arc = (a0, a1, col) => {
+    g.strokeStyle = col;
+    g.lineWidth = 16;
+    g.beginPath();
+    g.arc(64, 64, 44, a0, a1);
+    g.stroke();
+  };
+  arc(Math.PI * 0.8, Math.PI * 1.25, '#dc2626');
+  arc(Math.PI * 1.25, Math.PI * 1.75, '#16a34a');
+  arc(Math.PI * 1.75, Math.PI * 2.2, '#dc2626');
+  g.fillStyle = '#111827';
+  g.font = 'bold 18px Arial';
+  g.textAlign = 'center';
+  g.fillText('bar', 64, 98);
+  dialTex = new THREE.CanvasTexture(c);
+  dialTex.colorSpace = THREE.SRGBColorSpace;
+  return dialTex;
+}
+
 /**
  * Extintor portátil. kind: 'pqs' | 'co2' | 'clean'. Base del cilindro en
  * y = 0 (el soporte de muro queda detrás, en z < 0). userData.body → grupo del
@@ -65,13 +159,23 @@ export function extinguisher(kind = 'pqs') {
   body.add(pin);
   // manómetro
   if (k.gauge) {
-    const gg = mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.012, 16), XM.silver, -0.034, top + 0.062, 0.012);
+    const gg = mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.012, 20), XM.silver, -0.034, top + 0.062, 0.012);
     gg.rotation.x = Math.PI / 2;
     body.add(gg);
-    const face = mesh(new THREE.CircleGeometry(0.017, 16), new THREE.MeshBasicMaterial({ color: 0x16a34a }), -0.034, top + 0.062, 0.019);
-    face.userData.dynamicMaterial = true;
+    const face = mesh(new THREE.CircleGeometry(0.0175, 20), new THREE.MeshBasicMaterial({ map: gaugeDial() }), -0.034, top + 0.062, 0.0185);
     body.add(face);
-    g.userData.gauge = face; // verde = cargado; rojo = descargado
+    // aguja: en la zona verde = cargado; cae a la roja izquierda = descargado
+    const needle = new THREE.Group();
+    needle.position.set(-0.034, top + 0.062, 0.019);
+    const nm = mesh(new THREE.BoxGeometry(0.0022, 0.014, 0.0008), new THREE.MeshBasicMaterial({ color: 0x111827 }), 0, 0.006, 0);
+    needle.add(nm);
+    body.add(needle);
+    const glass = mesh(new THREE.CircleGeometry(0.0185, 20), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.05, transparent: true, opacity: 0.12, userData: { finish: false } }), -0.034, top + 0.062, 0.0192);
+    body.add(glass);
+    g.userData.gauge = nm.material; // compatibilidad: color de la aguja
+    g.userData.setCharged = (charged) => {
+      needle.rotation.z = charged ? 0 : 1.05;
+    };
   }
   // manguera y boquilla (o difusor en el CO₂), sujeta al costado del cilindro
   const nozzle = new THREE.Vector3();
@@ -81,18 +185,29 @@ export function extinguisher(kind = 'pqs') {
     body.add(horn);
     nozzle.set(0.11, top - 0.28, 0.05);
   } else {
+    // manguera flexible: sale de la válvula, describe una curva y baja por el
+    // costado hasta la boquilla, sujeta con una abrazadera al cilindro
+    const hx = k.r + 0.014;
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.03, top + 0.05, 0),
+      new THREE.Vector3(0.07, top + 0.04, 0.012),
+      new THREE.Vector3(hx + 0.012, top - 0.04, 0.02),
+      new THREE.Vector3(hx, k.h * 0.6, 0.02),
+      new THREE.Vector3(hx, k.h * 0.22, 0.02),
+    ]);
     const hoseParts = [
-      cylBetween([0.03, top + 0.05, 0], [k.r + 0.015, k.h * 0.55, 0.02], 0.007, XM.hose, 6),
-      cylBetween([k.r + 0.015, k.h * 0.55, 0.02], [k.r + 0.015, k.h * 0.2, 0.02], 0.007, XM.hose, 6),
-      cylY(0.011, 0.06, XM.black, k.r + 0.015, k.h * 0.17, 0.02, 8),
+      mesh(new THREE.TubeGeometry(curve, 28, 0.0075, 8), XM.hose),
+      cylY(0.0105, 0.07, XM.black, hx, k.h * 0.17, 0.02, 10), // boquilla
+      cylY(0.0075, 0.012, XM.brass, hx, k.h * 0.215, 0.02, 10), // casquillo
+      box(0.012, 0.018, 0.03, XM.steel, k.r + 0.004, k.h * 0.3, 0.02), // abrazadera
     ];
     hoseParts.forEach((m) => body.add(m));
     nozzle.set(k.r + 0.015, k.h * 0.13, 0.02);
     g.userData.hoseParts = hoseParts; // manguera guardada junto al cilindro
   }
   // etiqueta de uso y tarjeta de inspección
-  const lb = label(k.text, k.r * 1.5, k.h * 0.42, { bg: '#ffffff', fg: kind === 'clean' ? '#1e3a8a' : '#7f1d1d' });
-  lb.position.set(0, k.h * 0.55, k.r + 0.002);
+  const arc = 2.3; // la etiqueta cubre ~130° del frente
+  const lb = mesh(new THREE.CylinderGeometry(k.r + 0.0015, k.r + 0.0015, k.h * 0.5, 24, 1, true, -arc / 2, arc), new THREE.MeshStandardMaterial({ map: labelTexture(kind, k), roughness: 0.45, userData: { finish: false } }), 0, k.h * 0.55, 0);
   body.add(lb);
   const tag = label(['INSPECCIÓN', 'MENSUAL'], 0.05, 0.08, { bg: '#fde047', fg: '#111827', font: 'bold 26px Inter, Arial' });
   tag.position.set(-k.r - 0.01, top - 0.04, 0.02);

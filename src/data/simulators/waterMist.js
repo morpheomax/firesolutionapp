@@ -26,7 +26,7 @@ const components = {
     shortLabel: 'Recinto',
     name: { es: 'Envolvente acústica de la turbina-generador' },
     nfpa: ['NFPA 750'],
-    function: { es: 'Volumen protegido, dentro del máximo que permite el listado del sistema (prueba de fuego FM 5560 o equivalente).' },
+    function: { es: 'Volumen protegido, dentro del máximo que permite el listado del sistema (prueba de fuego normalizada para agua nebulizada).' },
     description: { es: 'Sala de 7 × 5 × 3,5 m. Las aberturas deben cerrarse o estar dentro de lo ensayado: la niebla depende del recinto más que un sistema de agua tradicional.' },
   },
   engine: {
@@ -34,7 +34,7 @@ const components = {
     name: { es: 'Turbina a gas con generador eléctrico' },
     nfpa: ['NFPA 37', 'NFPA 750'],
     function: { es: 'Riesgo protegido: spray o derrame de combustible sobre superficies calientes (clase B).' },
-    description: { es: 'Aplicación clásica del agua nebulizada (envolventes de turbinas, FM 5560). El escenario típico es una fuga a presión de combustible o aceite lubricante sobre la carcasa caliente. La niebla también protege el generador y equipos eléctricos cuando el sistema está listado para ese riesgo.' },
+    description: { es: 'Aplicación clásica del agua nebulizada (envolventes de turbinas, con prueba de fuego normalizada). El escenario típico es una fuga a presión de combustible o aceite lubricante sobre la carcasa caliente. La niebla también protege el generador y equipos eléctricos cuando el sistema está listado para ese riesgo.' },
   },
   waterTank: {
     shortLabel: 'Estanque',

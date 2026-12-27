@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { flangeGeometry } from '../geometry/fittings.js';
 import { box, cylBetween, cylX, cylY, cylZ, mesh } from '../geometry/util.js';
 import { textCanvasTexture } from '../materials.js';
 import { clamp01, rand } from './kit.js';
@@ -40,7 +41,8 @@ const label = (lines, w, h, { bg = '#ffffff', fg = '#111827', font = 'bold 34px 
 
 /** Brida (disco) perpendicular a dir en p. */
 function flangeAt(p, dir, r, mat = FM.red) {
-  const f = mesh(new THREE.CylinderGeometry(r, r, 0.03, 20), mat, ...p);
+  // brida con pernos y tuercas (r = radio exterior de la brida)
+  const f = mesh(flangeGeometry(r / 0.78), mat, ...p);
   f.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...dir).normalize());
   return f;
 }

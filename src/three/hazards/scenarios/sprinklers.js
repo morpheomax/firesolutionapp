@@ -25,6 +25,7 @@ import {
 } from '../sprinklers.js';
 import { instanced } from '../../geometry/fittings.js';
 import { SMOKE } from './detection.js';
+import { flashBeacons, makeFireEngine } from '../../fireEngine.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Rociadores automáticos (NFPA 13), sistema húmedo, en el edificio de datos
@@ -183,6 +184,50 @@ export function buildSprinklers(ctx) {
   fdc.position.set(-10.25, 0.9, RISER[1] + 0.45);
   fdc.rotation.y = Math.PI;
   fp.add(fdc);
+  // ── Carro bomba (paso «Bomberos»): llega por el camino oeste, se estaciona
+  // frente a la conexión de bomberos y tiende dos líneas de 2½" a la siamesa.
+  const engine = makeFireEngine();
+  engine.visible = false;
+  ctx.env.add(engine);
+  const ENGINE_PATH = [new THREE.Vector3(4, 0, -17.2), new THREE.Vector3(-13.4, 0, -17.2), new THREE.Vector3(-16.7, 0, -13.9), new THREE.Vector3(-16.7, 0, -3.6)];
+  const enginePath = new THREE.CatmullRomCurve3(ENGINE_PATH, false, 'centripetal', 0.2);
+  const inlets = [-0.11, 0.11].map((dz) => new THREE.Vector3(-10.43, 0.88, RISER[1] + 0.45 - dz));
+  const hoseMat = new THREE.MeshStandardMaterial({ color: 0xf2ecdc, roughness: 0.82, metalness: 0 });
+  const hoseLines = [];
+  engine.position.copy(ENGINE_PATH[3]);
+  engine.updateMatrixWorld(true);
+  engine.userData.outlets.forEach((o, i) => {
+    const a = engine.localToWorld(o.clone());
+    const b = inlets[i];
+    const curve = new THREE.CatmullRomCurve3([
+      a,
+      new THREE.Vector3(a.x + 0.35, 0.09, a.z),
+      new THREE.Vector3((a.x + b.x) / 2, 0.08, (a.z + b.z) / 2 + (i ? 0.7 : -0.7)),
+      new THREE.Vector3(b.x - 0.45, 0.09, b.z),
+      new THREE.Vector3(b.x - 0.12, b.y, b.z),
+      b,
+    ]);
+    const hose = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 0.034, 10), hoseMat);
+    hose.castShadow = true;
+    hose.visible = false;
+    hose.userData.noPick = true;
+    ctx.env.add(hose);
+    hoseLines.push(hose);
+  });
+  const _tan = new THREE.Vector3();
+  const updateEngine = (arrive, hoses, t) => {
+    engine.visible = arrive > 0.001;
+    if (engine.visible) {
+      const u = THREE.MathUtils.smootherstep(arrive, 0, 1);
+      enginePath.getPointAt(u, engine.position);
+      enginePath.getTangentAt(u, _tan);
+      engine.rotation.y = Math.atan2(_tan.x, _tan.z);
+    }
+    flashBeacons(engine, engine.visible, t);
+    hoseLines.forEach((h) => (h.visible = hoses > 0.5));
+    fdc.userData.caps.forEach((c) => (c.visible = hoses < 0.5));
+  };
+
   const gp = part('gong');
   const gong = waterMotorGong();
   gong.position.set(-10.25, 3.0, RISER[1] - 0.011);
@@ -349,6 +394,11 @@ export function buildSprinklers(ctx) {
   const tech2 = createPerson(env, [[10.25, 10.3], [10.3, 10.3]], { seed: 46, vest: 'yellow', helmet: 'white', face: Math.PI / 2 });
   // técnico en la escalera bajo el rociador que operó
   // (las rumas de cartón quedan bajo el rociador: la escalera va junto a ellas)
+  // bomberos: bajan del carro; uno conecta en la siamesa y el otro opera el panel de bomba
+  const crew = [
+    createPerson(env, [[-15.3, 0.4], [-13.2, -0.4], [-11.0, -1.6]], { seed: 61, outfit: 'firefighter', face: Math.PI / 2 }),
+    createPerson(env, [[-15.25, -0.6], [-14.75, -1.4], [-14.7, -2.05]], { seed: 62, outfit: 'firefighter', face: -Math.PI / 2 }),
+  ];
   const tech3 = createPerson(env, [[8.95, 2.6], [8.96, 2.6]], { seed: 47, vest: 'yellow', helmet: 'white', face: 2.76 });
   const ladder = stepLadder(M);
   ladder.position.set(9.5, 0, 2.2);
@@ -376,12 +426,15 @@ export function buildSprinklers(ctx) {
     floorAt: () => 0,
     snapshot: () => site.snapshot(),
     update(s, t) {
-      site.update(t);
+      // en la emergencia la camioneta del sitio se detiene, fuera de la ruta del carro bomba
+      site.update(t, { halt: (s.evac ?? 0) > 0.01 || (s.engine ?? 0) > 0.001, avoid: (x, z) => (z < -13 && x < 7) || (x < -14 && z < 1) });
+      updateEngine(s.engine ?? 0, s.hoses ?? 0, t);
       fireUpdate(s.fire ?? 0, s.smoke ?? 0, t);
       evac.forEach((p) => p(pace(p, s.evac ?? 0), t, (s.occupied ?? 0) > 0.5));
       tech(0, t, (s.techVisible ?? 0) > 0.5);
       tech2(0, t, (s.tech2 ?? 0) > 0.5);
       tech3(0, t, (s.tech3 ?? 0) > 0.5);
+      crew.forEach((c) => c(Math.min(0.998, s.crew ?? 0), t, (s.engine ?? 0) > 0.999 && (s.crewOn ?? 0) > 0.5));
       ladder.visible = (s.ladder ?? 0) > 0.5;
       smoke.forEach((d, i) => setLed(d, i === 5 && (s.fireDet ?? 0) > 0.5, t));
       horns.forEach((h) => setStrobe(h, (s.strobe ?? 0) > 0.5, t));

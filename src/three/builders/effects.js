@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { flashBeacons, makeFireEngine } from '../fireEngine.js';
 import { FlowPath } from '../geometry/pipes.js';
 import { box, cylY, cylZ, mesh } from '../geometry/util.js';
 import { FIRE, FLOW_PATHS, PUMP_D, PUMP_E, SPRINKLER, TRUCK, Y } from '../layout.js';
@@ -257,31 +258,15 @@ export function buildEffects(ctx) {
   };
 
   // ── Carro bomba de bomberos y mangueras al FDC ─────────────────────────────
-  const truck = new THREE.Group();
-  truck.add(box(2.5, 2.4, 8.4, M.fireTruck, 0, 1.75, 0));
-  truck.add(box(2.45, 0.9, 0.05, M.glassDark, 0, 2.5, 4.22));
-  truck.add(box(2.4, 0.4, 7.6, M.stainless, 0, 3.1, -0.2));
-  truck.add(box(0.3, 0.15, 1.2, M.lightGray, 0, 3.0, 3.8));
-  truck.add(box(2.52, 0.12, 8.42, M.white, 0, 1.25, 0));
-  const lightMat = new THREE.MeshStandardMaterial({ color: 0xff3030, emissive: 0xff2020, emissiveIntensity: 0, roughness: 0.3 });
-  const lightbar = box(1.6, 0.12, 0.25, lightMat, 0, 3.0, 3.9);
-  truck.add(lightbar);
-  const wheelGeo = new THREE.CylinderGeometry(0.52, 0.52, 0.38, 20);
-  [-2.7, 2.6].forEach((wz) =>
-    [-1.2, 1.2].forEach((wx) => {
-      const w = mesh(wheelGeo, M.rubber, wx, 0.52, wz);
-      w.rotation.z = Math.PI / 2;
-      truck.add(w);
-    }),
-  );
-  truck.add(box(0.05, 0.8, 1.5, M.stainless, 1.27, 1.3, -0.5));
+  const truck = makeFireEngine();
   truck.visible = false;
   truck.traverse((c) => (c.userData.noPick = true));
   env.add(truck);
   const hoseMat = new THREE.MeshStandardMaterial({ color: 0xf4efe2, roughness: 0.8 });
   const hoses = new THREE.Group();
   [-0.09, 0.09].forEach((dz) => {
-    const a = new THREE.Vector3(TRUCK.x + 1.3, 1.0, TRUCK.z - 0.5 + dz * 3);
+    const o = truck.userData.outlets[dz < 0 ? 0 : 1];
+    const a = new THREE.Vector3(TRUCK.x + o.x, o.y, TRUCK.z + o.z);
     const b = new THREE.Vector3(23.55, 0.88, 6 + dz * 1.5);
     const curve = new THREE.CatmullRomCurve3([a, new THREE.Vector3(a.x + 0.6, 0.06, a.z), new THREE.Vector3((a.x + b.x) / 2, 0.06, (a.z + b.z) / 2 + dz * 6), new THREE.Vector3(b.x - 0.7, 0.06, b.z), b]);
     hoses.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 0.035, 8), hoseMat));
@@ -293,8 +278,7 @@ export function buildEffects(ctx) {
     const arrive = THREE.MathUtils.smoothstep(fdc, 0, 0.55);
     truck.position.set(TRUCK.x, 0, TRUCK.fromZ + (TRUCK.z - TRUCK.fromZ) * arrive);
     hoses.visible = fdc > 0.7;
-    lightMat.emissiveIntensity = fdc > 0.01 && Math.sin(time * 14) > 0 ? 3 : 0.2;
-    lightMat.emissive.setHex(Math.sin(time * 7) > 0 ? 0xff2020 : 0x2050ff);
+    flashBeacons(truck, fdc > 0.01, time);
   };
 
   return fx;

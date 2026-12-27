@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { addStreetLights } from '../streetLight.js';
 import { tagReal } from '../realTextures.js';
 import { instanced } from '../geometry/fittings.js';
 import { box, cylX, cylY, cylZ } from '../geometry/util.js';
@@ -195,8 +196,8 @@ export function buildCampus(ctx, slotId) {
   booth.position.set(-2, 0, z1 - 3);
   add(booth);
   const lights = [];
-  for (let x = ROAD.x0 + 6; x < ROAD.x1; x += 16) lights.push(new THREE.Matrix4().makeTranslation(x, 4, ROAD.z1 - 4.2), new THREE.Matrix4().makeTranslation(x, 4, ROAD.z0 + 4.2));
-  add(instanced(new THREE.CylinderGeometry(0.07, 0.1, 8, 8), M.darkGray, lights));
+  for (let x = ROAD.x0 + 6; x < ROAD.x1; x += 16) lights.push([x, ROAD.z1 - 4.2, 0], [x, ROAD.z0 + 4.2, Math.PI]);
+  addStreetLights(add, lights);
 
   // ── Objetos reales (CC0): red privada de hidrantes (NFPA 24, a más de 12 m
   // de los edificios), gabinete eléctrico y cámaras en el edificio de energía

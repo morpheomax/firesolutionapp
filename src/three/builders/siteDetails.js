@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { upgradeTrees, addBushes } from '../realModels.js';
+import { addStreetLights } from '../streetLight.js';
 import { instanced } from '../geometry/fittings.js';
 import { box, cylY } from '../geometry/util.js';
 import { ACCESS, AISLES, ASSEMBLY, BUILDING, COURT, DOCKS, FENCE, HYDRANTS, PARKING, RACKS, ROAD, SPRINKLER, TANK, WAREHOUSE_DOOR } from '../layout.js';
@@ -43,9 +45,12 @@ export function buildSiteDetails(ctx) {
   const trunks = [];
   const crowns = [];
   const crownCol = [];
+  const bases = []; // árboles reales CC0 (realModels.js)
   const tryTree = (x, z) => {
     if (blocked(x, z)) return;
     const s = 0.8 + r() * 0.7;
+    const k = s * 0.75;
+    bases.push(new THREE.Matrix4().compose(new THREE.Vector3(x, 0.24 * k, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, r() * 6, 0)), new THREE.Vector3(k, k * (0.9 + r() * 0.2), k)));
     trunks.push(new THREE.Matrix4().compose(new THREE.Vector3(x, 1.1 * s, z), new THREE.Quaternion(), new THREE.Vector3(s, s, s)));
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, r() * 6, 0));
     crowns.push(new THREE.Matrix4().compose(new THREE.Vector3(x, 3.1 * s, z), q, new THREE.Vector3(s * 1.15, s * (1.1 + r() * 0.4), s * 1.15)));
@@ -74,15 +79,12 @@ export function buildSiteDetails(ctx) {
   cm.instanceColor.needsUpdate = true;
   tm.castShadow = true;
   cm.castShadow = true;
+  upgradeTrees(add, bases, [tm, cm]);
 
   // Arbustos bajos frente a la caseta y la portería
   const shrubs = [];
-  for (let i = 0; i < 26; i++) {
-    const x = -22 + r() * 30;
-    const z = 13.5 + r() * 2;
-    shrubs.push(new THREE.Matrix4().compose(new THREE.Vector3(x, 0.35, z), new THREE.Quaternion(), new THREE.Vector3(0.6 + r() * 0.4, 0.45, 0.6 + r() * 0.4)));
-  }
-  add(instanced(crownGeo, new THREE.MeshStandardMaterial({ color: 0x4d6b2e, roughness: 0.9, flatShading: true }), shrubs));
+  for (let i = 0; i < 26; i++) shrubs.push([-22 + r() * 30, 13.5 + r() * 2, 0.45 + r() * 0.25]);
+  addBushes(add, shrubs);
 
   // ── Cerco perimetral de malla con portón abierto en el acceso ──────────────
   const posts = [];
@@ -129,18 +131,10 @@ export function buildSiteDetails(ctx) {
 
   // ── Postes de iluminación (patio de camiones, estacionamiento, acceso) ─────
   const poleSpots = [];
-  for (let x = COURT.x0 + 3; x <= COURT.x1; x += 12) poleSpots.push([x, COURT.z0 + 0.6]);
-  for (let x = PARKING.x0 + 2; x <= PARKING.x1; x += 12.5) poleSpots.push([x, PARKING.z1 + 0.8]);
-  for (let z = -20; z <= 20; z += 12) poleSpots.push([ACCESS.x - 3.4, z]);
-  const poles = [];
-  const heads = [];
-  poleSpots.forEach(([x, z]) => {
-    poles.push(new THREE.Matrix4().makeTranslation(x, 4.5, z));
-    heads.push(new THREE.Matrix4().makeTranslation(x, 9.0, z));
-  });
-  add(instanced(new THREE.CylinderGeometry(0.07, 0.11, 9, 10), M.galv, poles));
-  const lampMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, emissive: 0xfff4d6, emissiveIntensity: 0.35, roughness: 0.4 });
-  add(instanced(new THREE.BoxGeometry(0.9, 0.12, 0.45), lampMat, heads));
+  for (let x = COURT.x0 + 3; x <= COURT.x1; x += 12) poleSpots.push([x, COURT.z0 + 0.6, 0]);
+  for (let x = PARKING.x0 + 2; x <= PARKING.x1; x += 12.5) poleSpots.push([x, PARKING.z1 + 0.8, Math.PI]);
+  for (let z = -20; z <= 20; z += 12) poleSpots.push([ACCESS.x - 3.4, z, Math.PI / 2]);
+  addStreetLights(add, poleSpots);
 
   // ── Estacionamiento con autos ─────────────────────────────────────────────
   const lot = new THREE.Mesh(new THREE.PlaneGeometry(PARKING.x1 - PARKING.x0, PARKING.z1 - PARKING.z0), M.asphalt);

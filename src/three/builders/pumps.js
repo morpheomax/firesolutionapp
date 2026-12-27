@@ -41,7 +41,7 @@ function voluteGeometry() {
   return geo;
 }
 
-// Bomba horizontal de carcasa partida (split-case) listada UL / aprobada FM
+// Bomba horizontal de carcasa partida (split-case) listada y aprobada para servicio contra incendio
 export function splitCasePump(M, ctx, spinKey) {
   const g = new THREE.Group();
   const body = new THREE.Mesh(voluteGeometry(), M.red);
@@ -83,7 +83,7 @@ export function splitCasePump(M, ctx, spinKey) {
   g.add(shaft);
   ctx.dyn.spinners[spinKey].push(shaft);
   // placa de características (genérica)
-  const plateTex = textCanvasTexture(['FIRE PUMP · UL/FM', '1500 GPM · 120 PSI'], { w: 512, h: 160, bg: '#dfe3e6', fg: '#1f2937', font: 'bold 40px Arial' });
+  const plateTex = textCanvasTexture(['BOMBA CONTRA INCENDIO', '1500 GPM · 120 PSI'], { w: 512, h: 160, bg: '#dfe3e6', fg: '#1f2937', font: 'bold 40px Arial' });
   const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.08), new THREE.MeshStandardMaterial({ map: plateTex, metalness: 0.6, roughness: 0.35, color: plateTex ? 0xffffff : 0xdfe3e6 }));
   plate.position.set(0.12, 0.2, 0.282);
   g.add(plate);

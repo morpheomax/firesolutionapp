@@ -116,6 +116,14 @@ function buildHuman({ seed, vest, helmet, outfit }) {
     const swap = (m) => {
       const n = m.name;
       if (n === 'Skin') return tinted(m, skin, `s${skin}`);
+      if (outfit === 'firefighter') {
+        // traje estructural de bombero sobre el modelo de trabajador (CC0):
+        // chaqueta y pantalón color arena, casco rojo, guantes y botas negras
+        if (n === 'Worker_Vest') return tinted(m, 0xb59a5e, 'ffJacket');
+        if (n === 'Worker_Yellow') return tinted(m, 0xb3121a, 'ffHelmet');
+        if (n === 'Grey' || n === 'LightBrown') return tinted(m, 0xa38a53, 'ffPants');
+        if (n === 'Brown' || n === 'Brown2') return tinted(m, 0x1c1c1c, 'ffBoots');
+      }
       if (outfit === 'worker' && n === 'Worker_Vest') return tinted(m, VEST[vest] ?? VEST.orange, `v${vest}`);
       if (outfit === 'worker' && n === 'Worker_Yellow') return tinted(m, HELMET[helmet] ?? HELMET.yellow, `h${helmet}`);
       if (m.roughness !== undefined && !matCache.has(`r:${m.uuid}`)) {
@@ -159,7 +167,9 @@ function buildHuman({ seed, vest, helmet, outfit }) {
   };
   const bones = {};
   // el cargador glTF quita los puntos de los nombres (UpperArm.R → UpperArmR)
-  ['UpperArm.L', 'LowerArm.L', 'Wrist.L', 'UpperArm.R', 'LowerArm.R', 'Wrist.R', 'Chest'].forEach((n) => (bones[n] = model.getObjectByName(n) ?? model.getObjectByName(n.replace('.', ''))));
+  ['UpperArm.L', 'LowerArm.L', 'Wrist.L', 'UpperArm.R', 'LowerArm.R', 'Wrist.R', 'Chest', 'Hips', 'UpperLeg.L', 'LowerLeg.L', 'Foot.L', 'PT.L', 'UpperLeg.R', 'LowerLeg.R', 'Foot.R', 'PT.R'].forEach(
+    (n) => (bones[n] = model.getObjectByName(n) ?? model.getObjectByName(n.replace('.', ''))),
+  );
   return { model, show, bones };
 }
 
@@ -169,13 +179,93 @@ function buildHuman({ seed, vest, helmet, outfit }) {
  * redirigen al modelo. userData.sit() vuelve a la figura procedural (no hay
  * animación de sentado).
  */
+const SEAT_HIP = 0.5; // altura de la cadera sentada sobre el origen de la persona (m)
+const _sh = new THREE.Vector3();
+const _sg = new THREE.Vector3();
+const _sf = new THREE.Vector3();
+const _ss = new THREE.Vector3();
+const _sk = new THREE.Vector3();
+const _sq = new THREE.Quaternion();
+const _sc = new THREE.Vector3();
+const UP = new THREE.Vector3(0, 1, 0);
+
+/** Pose sentada sobre la animación de reposo: baja la cadera, muslos horizontales, piernas verticales y manos al frente. */
+function seatPose(human, g, t) {
+  human.show('idle', t * 0.6);
+  const m = human.model;
+  m.userData.baseY ??= m.position.y;
+  m.position.y = m.userData.baseY;
+  m.updateMatrixWorld(true);
+  const B = human.bones;
+  if (!B.Hips || !B['UpperLeg.L']) return;
+  // la animación de reposo no mueve todos los huesos de las piernas y brazos:
+  // se parte siempre de la pose de pie guardada para que nada se acumule
+  const KEYS = ['UpperLeg.L', 'LowerLeg.L', 'Foot.L', 'PT.L', 'UpperLeg.R', 'LowerLeg.R', 'Foot.R', 'PT.R', 'UpperArm.L', 'LowerArm.L', 'Wrist.L', 'UpperArm.R', 'LowerArm.R', 'Wrist.R'];
+  if (!m.userData.rest) m.userData.rest = KEYS.filter((k) => B[k]).map((k) => [B[k], B[k].position.clone(), B[k].quaternion.clone()]);
+  m.userData.rest.forEach(([bone, p, q]) => {
+    bone.position.copy(p);
+    bone.quaternion.copy(q);
+  });
+  m.updateMatrixWorld(true);
+  B.Hips.getWorldPosition(_sh);
+  g.getWorldPosition(_sg);
+  m.position.y = m.userData.baseY - (_sh.y - _sg.y - SEAT_HIP);
+  m.updateMatrixWorld(true);
+  _sf.set(0, 0, 1).applyQuaternion(g.getWorldQuaternion(_sq)).setY(0).normalize();
+  ['L', 'R'].forEach((side) => {
+    const up = B[`UpperLeg.${side}`];
+    const lo = B[`LowerLeg.${side}`];
+    const ft = B[`Foot.${side}`];
+    if (!up || !lo || !ft) return;
+    up.getWorldPosition(_ss);
+    const a = _ss.distanceTo(lo.getWorldPosition(_sk));
+    const b = _sk.distanceTo(ft.getWorldPosition(_sc));
+    // dirección de la canilla en el marco del hueso (pose de pie): se conserva al rotar
+    const shinLocal = _sc.clone().sub(_sk).normalize().applyQuaternion(lo.getWorldQuaternion(_sq).clone().invert());
+    const knee = _sk.copy(_ss).addScaledVector(_sf, a * 0.97).addScaledVector(UP, 0.03).clone();
+    aimBone(up, lo, knee);
+    const foot = _sc.copy(knee).addScaledVector(UP, -b).addScaledVector(_sf, 0.07).clone();
+    if (ft.parent === lo) aimBone(lo, ft, foot);
+    else {
+      const qw = lo.getWorldQuaternion(new THREE.Quaternion());
+      const cur = shinLocal.clone().applyQuaternion(qw);
+      const want = foot.clone().sub(knee).normalize();
+      qw.premultiply(new THREE.Quaternion().setFromUnitVectors(cur, want));
+      lo.quaternion.copy(lo.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(qw));
+      lo.updateMatrixWorld(true);
+      // en estos esqueletos el pie es un controlador de IK (hijo de la raíz):
+      // se lleva el pie a su lugar y la pierna apunta hacia él
+      ft.parent.updateMatrixWorld(true);
+      ft.position.copy(ft.parent.worldToLocal(foot.clone()));
+      ft.updateMatrixWorld(true);
+      const pt = B[`PT.${side}`]; // objetivo de rodilla del IK: delante de la rodilla
+      if (pt) {
+        pt.position.copy(pt.parent.worldToLocal(knee.clone().addScaledVector(_sf, 0.4)));
+        pt.updateMatrixWorld(true);
+      }
+    }
+  });
+  // manos al frente (volante, teclado o escritorio)
+  const chest = B.Chest;
+  if (chest && B['UpperArm.L']) {
+    chest.getWorldPosition(_sc);
+    const side = _ss.set(_sf.z, 0, -_sf.x); // derecha de la persona
+    ['L', 'R'].forEach((s, i) => {
+      const sg = i ? 1 : -1;
+      const target = _sk.copy(_sc).addScaledVector(_sf, 0.36).addScaledVector(UP, -0.2).addScaledVector(side, sg * -0.17);
+      const pole = new THREE.Vector3().copy(_sc).addScaledVector(side, sg * -0.5).addScaledVector(UP, -0.6);
+      reachArm(B[`UpperArm.${s}`], B[`LowerArm.${s}`], B[`Wrist.${s}`], target, pole);
+    });
+  }
+}
+
 export function attachRealHuman(g, parts, opts) {
   if (typeof window === 'undefined') return;
   const proc = { pose: g.userData.pose, idle: g.userData.idle, sit: g.userData.sit };
   let human = null;
   let seated = false;
   const upgrade = () => {
-    if (human || seated || !assets.worker) return;
+    if (human || !assets.worker) return;
     human = buildHuman(opts);
     parts.body.visible = false;
     g.add(human.model);
@@ -186,25 +276,28 @@ export function attachRealHuman(g, parts, opts) {
     const after = () => g.userData.afterPose?.(human.bones, g);
     g.userData.bones = human.bones;
     g.userData.pose = (phase, amount = 1) => {
-      if (seated) return proc.pose(phase, amount);
+      if (seated) return seatPose(human, g, phase);
       const cyc = phase / (Math.PI * 2);
       if (amount > 1.05) human.show('run', cyc * runDur);
       else human.show('walk', cyc * walkDur);
       after();
     };
     g.userData.idle = (t) => {
-      if (seated) return proc.idle(t);
+      if (seated) return seatPose(human, g, t);
       const checking = !g.userData.afterPose && Math.sin(t * 0.21 + opts.seed) > 0.8;
       human.show(checking && clips.interact ? 'interact' : 'idle', t);
       after();
     };
-    g.userData.pose(0, 0.0001);
+    if (seated) seatPose(human, g, 0);
+    else g.userData.pose(0, 0.0001);
   };
   g.userData.sit = () => {
     seated = true;
-    if (human) human.model.visible = false;
-    parts.body.visible = true;
-    proc.sit();
+    proc.sit(); // figura de respaldo sentada mientras carga el modelo
+    if (human) {
+      parts.body.visible = false;
+      seatPose(human, g, 0);
+    }
   };
   if (assets.worker) upgrade();
   else {

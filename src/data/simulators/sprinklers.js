@@ -23,6 +23,7 @@ const CAM = {
   itc: [[9.3, 2.0, 9.6], [10.85, 1.6, 10.55]],
   itcOut: [[14.2, 2.2, 12.6], [11.45, 0.9, 10.55]],
   assembly: [[-4, 9, 46], [-12, 0.5, 34]],
+  firedept: [[-11.4, 3.9, 7.5], [-13.6, 0.9, -2.8]],
   site: [[20, 24, 32], [-1, 0, 2]],
 };
 
@@ -414,13 +415,17 @@ const steps = [
     id: 'f-firedept',
     chapter: 'fire',
     duration: 10,
-    camera: CAM.assembly,
+    camera: CAM.firedept,
     focus: 'fdc',
-    title: { es: 'Bomberos confirma la extinción' },
-    text: { es: 'Todos están en el punto de encuentro. Bomberos llega, puede reforzar la red por la siamesa si hiciera falta, y apaga los restos con una manguera. Solo bomberos decide cuándo cerrar la válvula: cerrar antes de tiempo es un error grave.' },
-    nfpa: ['NFPA 13', 'NFPA 101 · evacuación'],
+    title: { es: 'Bomberos refuerza la red y confirma la extinción' },
+    text: { es: 'Todos están en el punto de encuentro. El carro bomba se estaciona frente a la conexión de bomberos, retira las tapas y conecta dos líneas de 2½" a la siamesa: así refuerza el caudal y la presión de la red si el abastecimiento falla. Luego confirma que el fuego está extinguido. Solo bomberos decide cuándo cerrar la válvula: cerrar antes de tiempo es un error grave.' },
+    nfpa: ['NFPA 13 · conexión de bomberos', 'NFPA 101 · evacuación'],
     sim: [
-      { at: 0, evac: 0.7 },
+      { at: 0, evac: 0.7, engine: 0, hoses: 0, crew: 0, crewOn: 0 },
+      { at: 0.49, crewOn: 0 },
+      { at: 0.5, engine: 1, crew: 0, crewOn: 1 },
+      { at: 0.6, hoses: 0, crew: 1 },
+      { at: 0.61, hoses: 1 },
       { at: 1, evac: 1, fire: 0, smoke: 0.15, gasT: 27, neighT: 25 },
     ],
   },
@@ -457,7 +462,9 @@ const steps = [
     text: { es: 'Del gabinete se saca un repuesto idéntico: mismo tipo, K80, 68 °C y respuesta. Se desmonta el rociador abierto con la llave especial y se instala el nuevo. Un rociador que operó nunca se reutiliza, y se revisan los vecinos por si se dañaron.' },
     nfpa: ['NFPA 13 · repuestos', 'NFPA 25'],
     sim: [
-      { at: 0, techVisible: 0, tech3: 1, ladder: 1, replaced: 0 },
+      { at: 0, techVisible: 0, tech3: 1, ladder: 1, replaced: 0, hoses: 1, crewOn: 1 },
+      { at: 0.1, hoses: 1, crewOn: 1 },
+      { at: 0.11, hoses: 0, crewOn: 0 }, // bomberos desconecta sus líneas, repone las tapas y sube al carro
       { at: 0.55, replaced: 0 },
       { at: 0.56, replaced: 1 },
       { at: 1, wet: 0.6 },

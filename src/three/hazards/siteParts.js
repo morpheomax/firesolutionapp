@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { makeCar } from '../builders/actors.js';
 import { instanced } from '../geometry/fittings.js';
 import { rand } from './kit.js';
+import { upgradeTrees } from '../realModels.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Piezas de exterior compartidas por el campus completo (campus.js) y el sitio
@@ -61,8 +62,11 @@ export function addTrees(add, F, extra = []) {
   const trunks = [];
   const crowns = [];
   const cols = [];
+  const bases = []; // árboles reales: base en el suelo, giro y escala (1 ≈ 7 m de alto)
   const tree = (x, z, i) => {
     const s = 0.8 + rand(i, 7) * 0.7;
+    const k = s * 0.75;
+    bases.push(new THREE.Matrix4().compose(new THREE.Vector3(x, 0.24 * k, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rand(i, 8) * 6, 0)), new THREE.Vector3(k, k * (0.9 + rand(i, 11) * 0.2), k)));
     trunks.push(new THREE.Matrix4().compose(new THREE.Vector3(x, 1.1 * s, z), new THREE.Quaternion(), new THREE.Vector3(s, s, s)));
     crowns.push(new THREE.Matrix4().compose(new THREE.Vector3(x, 3.1 * s, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rand(i, 8) * 6, 0)), new THREE.Vector3(s * 1.2, s * 1.3, s * 1.2)));
     cols.push(new THREE.Color().setHSL(0.24 + rand(i, 9) * 0.07, 0.4, 0.27 + rand(i, 10) * 0.1));
@@ -78,10 +82,11 @@ export function addTrees(add, F, extra = []) {
     tree(x1 + 4 + rand(ti, 3) * 4, z, ti++);
   }
   extra.forEach(([x, z]) => tree(x, z, ti++));
-  add(instanced(new THREE.CylinderGeometry(0.12, 0.2, 2.2, 7), std(0x5b4330, 0.95, 0), trunks));
+  const tm = add(instanced(new THREE.CylinderGeometry(0.12, 0.2, 2.2, 7), std(0x5b4330, 0.95, 0), trunks));
   const cm = add(instanced(new THREE.IcosahedronGeometry(1.5, 1), std(0xffffff, 0.85, 0, { flatShading: true }), crowns));
   cols.forEach((c, i) => cm.setColorAt(i, c));
   cm.instanceColor.needsUpdate = true;
+  upgradeTrees(add, bases, [tm, cm]);
 }
 
 /** Autos estacionados en las posiciones dadas ([x, z, frente al norte?]). */

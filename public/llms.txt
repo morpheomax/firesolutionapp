@@ -128,7 +128,7 @@ Caseta de bombas NFPA 20 (bomba eléctrica, diésel y jockey), estanque NFPA 22,
 - Campana hidráulica exterior (Exterior water motor gong; NFPA 13): Da una alarma local audible sin necesidad de energía eléctrica.
 - Troncal y ramales de rociadores (Sprinkler cross main and branch lines; NFPA 13): Distribuye el agua bajo la cubierta hasta cada rociador.
 - Colgadores y arriostramiento sísmico (Hangers and seismic bracing; NFPA 13): Sostienen la red y limitan su movimiento en un sismo.
-- Rociadores ESFR K-25 colgantes (K-25 pendent ESFR sprinklers; NFPA 13, FM DS 2-0): Suprimen fuegos de almacenamiento alto sin necesidad de rociadores en racks.
+- Rociadores ESFR K-25 colgantes (K-25 pendent ESFR sprinklers; NFPA 13): Suprimen fuegos de almacenamiento alto sin necesidad de rociadores en racks.
 - Bodega protegida (Protected warehouse; NFPA 13): Edificio que recibe la protección; en la vista se muestra en corte.
 - Racks de almacenamiento (Storage racks; NFPA 13): Definen el riesgo y el criterio de diseño de los rociadores.
 - Andenes de carga (Loading docks; NFPA 13): Contexto operativo del centro de distribución.
@@ -165,7 +165,7 @@ Línea de tiempo interactiva en la misma página:
 18. El detector de humo da la alarma (NFPA 72, NFPA 101)
 19. La ampolla llega a 68 °C y estalla (NFPA 13 · operación de los rociadores)
 20. Un rociador controla el fuego (NFPA 13, NFPA 72 · alarma de flujo)
-21. Bomberos confirma la extinción (NFPA 13, NFPA 101 · evacuación)
+21. Bomberos refuerza la red y confirma la extinción (NFPA 13 · conexión de bomberos, NFPA 101 · evacuación)
 22. Cerrar la válvula y drenar (NFPA 25 · restablecimiento)
 23. Reemplazar el rociador que operó (NFPA 13 · repuestos, NFPA 25)
 24. Volver a poner el sistema en servicio (NFPA 25 · restablecimiento)

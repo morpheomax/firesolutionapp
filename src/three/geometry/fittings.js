@@ -16,12 +16,15 @@ export function flangeGeometry(od) {
     const parts = [new THREE.CylinderGeometry(rF, rF, t, 32)];
     const nb = od > 0.25 ? 12 : od > 0.1 ? 8 : 4;
     const rb = rF * 0.82;
-    const boltR = Math.max(0.006, od * 0.045);
+    const boltR = Math.max(0.006, od * 0.05);
+    // cara resaltada (RF) y pernos pasantes con tuerca hexagonal en ambas caras
+    parts.push(new THREE.CylinderGeometry(od * 0.6, od * 0.6, t * 1.15, 32));
     for (let i = 0; i < nb; i++) {
       const a = (i / nb) * Math.PI * 2 + Math.PI / nb;
-      const bolt = new THREE.CylinderGeometry(boltR, boltR, t * 2.2, 6);
-      bolt.translate(Math.cos(a) * rb, 0, Math.sin(a) * rb);
-      parts.push(bolt);
+      const x = Math.cos(a) * rb;
+      const z = Math.sin(a) * rb;
+      parts.push(new THREE.CylinderGeometry(boltR, boltR, t * 2.6, 8).translate(x, 0, z));
+      [-1, 1].forEach((s) => parts.push(new THREE.CylinderGeometry(boltR * 1.75, boltR * 1.75, boltR * 1.7, 6).rotateY(a).translate(x, s * (t / 2 + boltR * 0.85), z)));
     }
     return mergeGeometries(parts.map((g) => g.toNonIndexed()));
   });

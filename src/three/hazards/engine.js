@@ -1,7 +1,8 @@
 import * as THREE from 'three';
+import { setupSkyEnvironment } from '../skyEnvironment.js';
+import { finishMaterials } from '../materialFinish.js';
 import { applyRealTextures } from '../realTextures.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
@@ -64,10 +65,7 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
   scene.add(sky);
   scene.background = new THREE.Color(0xdbe7f1);
   scene.fog = new THREE.Fog(0xdfe8ef, 110, 320);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
-  scene.environment = envRT.texture;
-  scene.environmentIntensity = 0.6;
+  const skyEnv = setupSkyEnvironment(renderer, scene, { intensity: 0.75, studio: 0.6 });
 
   // Iluminación interior: cielo difuso + luz principal con sombras acotadas
   scene.add(new THREE.HemisphereLight(0xf4f8ff, 0x9aa1a8, 0.85));
@@ -119,6 +117,7 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
   const pathStart = PERSON_PATHS.length;
   const scenario = SCENARIOS[sim.scenario](ctx);
   applyRealTextures([env, root], { anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
+  finishMaterials([env, root]);
   // Verificación de recorridos (?debug): muros/muebles del escenario y caminos de las personas
   if (typeof window !== 'undefined' && /[?&]debug\b/.test(window.location.search)) {
     scene.updateMatrixWorld(true);
@@ -646,8 +645,7 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
         m.dispose();
       });
       Object.values(labels).forEach((l) => l.element.remove());
-      envRT.dispose();
-      pmrem.dispose();
+      skyEnv.dispose();
       rt.dispose();
       composer.dispose?.();
       renderer.dispose();

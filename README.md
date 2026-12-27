@@ -28,7 +28,9 @@ Webapp educativa que explica sistemas contra incendio según NFPA: cómo funcion
 
 **Dispositivos 3D:** `src/three/hazards/devices.js` (detectores puntuales, sirenas con estrobo y estaciones manuales con forma de equipos comerciales reales, genéricos) y `src/three/hazards/wetChemical.js` (sistema de cocina y equipos de cocción).
 
-**Personas 3D:** modelos humanos animados CC0 (Quaternius) en `public/models/people/` (ver `LICENSE.txt`), cargados por `src/three/people/realHumans.js`. Reemplazan a la figura procedural de `makeWorker()` cuando terminan de cargar; opción `outfit`: worker, casual, business, woman, woman-dress.
+**Personas 3D:** modelos humanos animados CC0 (Quaternius) en `public/models/people/` (ver `LICENSE.txt`), cargados por `src/three/people/realHumans.js`. Reemplazan a la figura procedural de `makeWorker()` cuando terminan de cargar; opción `outfit`: worker, casual, business, woman, woman-dress, firefighter (traje de bombero). Pose sentada real con `userData.sit()`.
+
+**Vehículos, vegetación y cielo:** vehículos CC0 (sedán, hatchback, SUV, camioneta y camión) en `public/models/vehicles/`, árboles y arbustos CC0 en `public/models/nature/` (`src/three/realModels.js`), cielo HDRI CC0 en `public/hdri/` (`src/three/skyEnvironment.js`). Carro bomba propio en `src/three/fireEngine.js`, postes LED en `src/three/streetLight.js`, terminaciones de fachada en `src/three/facade.js` y acabados de pintura y metal por shader en `src/three/materialFinish.js`.
 
 **Texturas y objetos reales:** texturas PBR CC0 (Poly Haven) en `public/textures/` aplicadas por `src/three/realTextures.js` (`tagReal`), y 8 objetos 3D CC0 optimizados (meshopt + WebP) en `public/models/props/`, cargados con `placeProp()` de `src/three/props.js`. Ver los `LICENSE.txt` de cada carpeta.
 

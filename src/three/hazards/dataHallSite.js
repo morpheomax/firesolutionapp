@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import { addStreetLights } from '../streetLight.js';
+import { addBushes } from '../realModels.js';
+import { addFacadeDetails } from '../facade.js';
 import { tagReal } from '../realTextures.js';
 import { placeProp } from '../props.js';
 import { makeWorker } from '../builders/actors.js';
@@ -92,9 +95,24 @@ export function buildDataHallSite(ctx, { cut: cutH = 1.2 } = {}) {
   B(southDoor[0] - b.x0 + 0.25, cut, 0.25, K.wallCut, (b.x0 - 0.25 + southDoor[0]) / 2, cut / 2, b.z1 + 0.125);
   B(b.x1 - southDoor[1] + 0.25, cut, 0.25, K.wallCut, (southDoor[1] + b.x1 + 0.25) / 2, cut / 2, b.z1 + 0.125);
   B(0.25, cut, bd, K.wallCut, b.x1 + 0.125, cut / 2, bz);
+  // terminaciones de fachada en los muros completos (norte y oeste)
+  const zN = b.z0 - 0.25;
+  const xW = b.x0 - 0.25;
+  addFacadeDetails(add, [
+    { a: [xW, zN], b: [b.x1 + 0.25, zN], h: b.h, n: [0, -1], downpipes: [0.45, 11.25], lamps: [[6, 4.2], [16, 4.2]] },
+    {
+      a: [xW, b.z1],
+      b: [xW, zN],
+      h: b.h,
+      n: [-1, 0],
+      gaps: [[b.z1 - westDoor[1], b.z1 - westDoor[0]]],
+      downpipes: [0.4],
+      lamps: [[b.z1 - (westDoor[0] + westDoor[1]) / 2, 2.9]],
+    },
+  ]);
   // marquesina y letrero sobre el acceso principal
   B(4.2, 0.15, 2.2, facadeDark, (southDoor[0] + southDoor[1]) / 2, 2.8, b.z1 + 1.1);
-  const dcSign = textCanvasTexture(['DATA CENTER · EDIFICIO 01'], { w: 1024, h: 128, bg: '#0f172a', fg: '#e2e8f0', font: 'bold 60px Inter, Arial' });
+  const dcSign = textCanvasTexture(['CENTRO DE DATOS · EDIFICIO 01'], { w: 1024, h: 128, bg: '#0f172a', fg: '#e2e8f0', font: 'bold 60px Inter, Arial' });
   B(6, 0.75, 0.06, new THREE.MeshBasicMaterial({ map: dcSign }), -16, 5.2, b.z0 - 0.28);
   // tabiques interiores (en corte)
   B(11, cut, 0.15, K.wallCut, (b.x0 - 11) / 2, cut / 2, -9.6); // sala UPS
@@ -114,6 +132,7 @@ export function buildDataHallSite(ctx, { cut: cutH = 1.2 } = {}) {
   B(2.2, 0.4, 0.03, new THREE.MeshBasicMaterial({ map: upsTag }), -16.5, 3.4, -13.83);
 
   // NOC con video-wall y operadores
+  const seated = [];
   const noc = textCanvasTexture(['NOC · MONITOREO 24/7', 'SALA DE SERVIDORES 01 · NORMAL', 'SISTEMA DE EXTINCIÓN · SUPERVISADO'], { w: 1024, h: 256, bg: '#0b1220', fg: '#7dd3fc', font: 'bold 52px Inter, Arial' });
   B(0.08, 1.4, 4.4, new THREE.MeshBasicMaterial({ map: noc }), b.x0 + 0.06, 2.1, 4.6);
   [3.4, 6.3].forEach((z) => {
@@ -123,12 +142,30 @@ export function buildDataHallSite(ctx, { cut: cutH = 1.2 } = {}) {
     placeProp(g, 'metal-office-desk', { x: -17.6, z, ry: Math.PI / 2, onLoad: () => (top.visible = panel.visible = false) });
     for (let i = 0; i < 2; i++) B(0.05, 0.38, 0.6, M.glassDark, -18.0, 1.05, z - 0.5 + i * 1.0);
   });
-  [[-16.7, 3.4], [-16.7, 6.3]].forEach(([x, z], i) => {
-    const w = makeWorker({ seed: 20 + i, vest: 'yellow', helmet: 'white', realistic: false });
+  // operadores sentados en sillas de oficina (base de 5 rayos, pistón, asiento y respaldo)
+  const chairDark = std(0x1f2328, 0.7, 0.1);
+  const chairMetal = std(0x9ca3af, 0.35, 0.8);
+  [[-16.3, 3.4], [-16.3, 6.3]].forEach(([x, z], i) => {
+    const chair = new THREE.Group();
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2;
+      const leg = box(0.03, 0.025, 0.3, chairMetal, Math.sin(a) * 0.15, 0.06, Math.cos(a) * 0.15);
+      leg.rotation.y = a;
+      chair.add(leg, cylY(0.025, 0.04, chairDark, Math.sin(a) * 0.3, 0.025, Math.cos(a) * 0.3, 8));
+    }
+    chair.add(cylY(0.025, 0.36, chairMetal, 0, 0.25, 0, 10));
+    chair.add(box(0.48, 0.07, 0.46, chairDark, 0, 0.46, 0));
+    const back = box(0.06, 0.5, 0.44, chairDark, 0.25, 0.8, 0); // respaldo (detrás: la persona mira a −x)
+    back.rotation.z = -0.1;
+    chair.add(back);
+    chair.position.set(x + 0.05, 0, z);
+    add(chair);
+    const w = makeWorker({ seed: 20 + i, vest: 'yellow', helmet: 'white' });
     w.userData.sit?.();
-    w.position.set(x, 0.05, z);
+    w.position.set(x, 0.0, z);
     w.rotation.y = -Math.PI / 2;
     add(w);
+    seated.push(w);
   });
 
   // oficina técnica: mesa de reuniones y planos
@@ -197,11 +234,25 @@ export function buildDataHallSite(ctx, { cut: cutH = 1.2 } = {}) {
   add(booth);
   B(F.gate[1] - F.gate[0] - 0.4, 0.08, 0.08, std(0xdc2626, 0.5, 0.2), gx, 1.0, F.z1 - 1.5); // barrera
   const lights = [];
-  for (let x = R.x0 + 4; x < R.x1; x += 12) lights.push(new THREE.Matrix4().makeTranslation(x, 4, R.z1 + 4.2), new THREE.Matrix4().makeTranslation(x, 4, R.z0 - 4.2));
-  add(instanced(new THREE.CylinderGeometry(0.07, 0.1, 8, 8), M.darkGray, lights));
+  for (let x = R.x0 + 4; x < R.x1; x += 12) lights.push([x, R.z1 + 4.2, Math.PI], [x, R.z0 - 4.2, 0]);
+  addStreetLights(add, lights);
   add(cylY(0.05, 2.4, M.galv, AS.x, 1.2, AS.z, 8));
   const meet = textCanvasTexture(['PUNTO DE', 'ENCUENTRO'], { w: 256, h: 192, bg: '#15803d', fg: '#ffffff', font: 'bold 44px Inter, Arial' });
   B(0.9, 0.7, 0.03, new THREE.MeshBasicMaterial({ map: meet }), AS.x, 2.2, AS.z + 0.03);
+
+  // arbustos en la franja de pasto que rodea el edificio (sin tapar accesos ni
+  // la conexión de bomberos, que debe quedar visible y despejada)
+  const bushes = [];
+  const r01 = (i) => (Math.sin(i * 12.9898) * 43758.5453) % 1;
+  for (let z = b.z0 + 1.0, i = 0; z < b.z1 - 0.6; z += 1.15, i++) {
+    if (z > westDoor[0] - 4.2 && z < westDoor[1] + 1.2) continue; // acceso de servicio y siamesa
+    bushes.push([b.x0 - 0.68, z, 0.36 + Math.abs(r01(i)) * 0.1]);
+  }
+  for (let x = b.x0 + 1.0, i = 50; x < b.x1 - 0.6; x += 1.15, i++) {
+    if (x > southDoor[0] - 1.6 && x < southDoor[1] + 1.6) continue; // acceso principal
+    bushes.push([x, b.z1 + 0.68, 0.36 + Math.abs(r01(i)) * 0.1]);
+  }
+  addBushes(add, bushes);
 
   // ── Cerco, árboles, vehículos ─────────────────────────────────────────────
   addFence(add, F, M);
@@ -213,16 +264,19 @@ export function buildDataHallSite(ctx, { cut: cutH = 1.2 } = {}) {
 
   // ── Personas ──────────────────────────────────────────────────────────────
   const walkers = [
-    { speed: 0.012, up: createPerson(g, [[b.x0 - 1.2, b.z1 + 1.2], [b.x1 + 1.2, b.z1 + 1.2], [b.x1 + 1.2, b.z0 - 1.2], [b.x0 - 1.2, b.z0 - 1.2], [b.x0 - 1.2, b.z1 + 1.2]], { seed: 31, vest: 'yellow', helmet: 'white' }) },
+    { speed: 0.012, up: createPerson(g, [[b.x0 - 1.45, b.z1 + 1.45], [b.x1 + 1.45, b.z1 + 1.45], [b.x1 + 1.45, b.z0 - 1.45], [b.x0 - 1.45, b.z0 - 1.45], [b.x0 - 1.45, b.z1 + 1.45]], { seed: 31, vest: 'yellow', helmet: 'white' }) },
     { speed: 0.02, up: createPerson(g, [[-14, 24], [-9, 19], [-9, 10], [-9, 19], [-14, 24]], { seed: 32, outfit: 'woman' }) },
     { speed: 0.014, up: createPerson(g, [[-24.5, -12], [-24.5, 6], [-24.5, -12]], { seed: 33, outfit: 'business' }) },
   ];
   const idle = [
     createPerson(g, [[BO.x - 1.7, BO.z], [BO.x - 1.7, BO.z + 0.1]], { seed: 34, vest: 'orange', helmet: 'white', face: -Math.PI / 2 }),
-    createPerson(g, [[-23.6, -2.8], [-23.6, -2.7]], { seed: 35, outfit: 'casual', face: Math.PI / 2 }),
+    createPerson(g, [[-24.1, -2.8], [-24.1, -2.7]], { seed: 35, outfit: 'casual', face: Math.PI / 2 }),
   ];
   const people = [...walkers.map((w) => w.up), ...idle];
   const _p = new THREE.Vector3();
+  let vanT = 0;
+  let walkT = 0;
+  let lastT = null;
   return {
     /** Personas y vehículo en coordenadas locales del slot (para el plano 2D). */
     snapshot() {
@@ -231,10 +285,22 @@ export function buildDataHallSite(ctx, { cut: cutH = 1.2 } = {}) {
       out.push({ k: 'car', x: +_p.x.toFixed(1), z: +_p.z.toFixed(1) });
       return out;
     },
-    update(t) {
-      walkers.forEach((w, i) => w.up(((t * w.speed + i * 0.31) % 1) * 0.998 + 0.001, t));
+    /**
+     * @param {number} t reloj de animación
+     * @param {{ halt?: boolean, avoid?: (x: number, z: number) => boolean }} [o]
+     *   halt: emergencia, la camioneta se detiene; si está en una zona `avoid`
+     *   (coordenadas de mundo, p. ej. la ruta del carro bomba) sigue hasta salir.
+     */
+    update(t, o = {}) {
+      const dt = lastT == null ? 0 : Math.max(0, Math.min(0.25, t - lastT));
+      lastT = t;
+      if (!o.halt) walkT += dt; // en una emergencia el personal de ronda se detiene
+      walkers.forEach((w, i) => w.up(((walkT * w.speed + i * 0.31) % 1) * 0.998 + 0.001, t));
       idle.forEach((u) => u(0, t));
-      vanL.update(t);
+      seated.forEach((w) => w.userData.idle?.(t));
+      vanL.van.getWorldPosition(_p);
+      if (!o.halt || o.avoid?.(_p.x, _p.z)) vanT += dt;
+      vanL.update(vanT);
     },
   };
 }

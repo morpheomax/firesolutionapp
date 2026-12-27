@@ -1,0 +1,4 @@
+Cielo HDRI de dominio público (CC0 1.0), Poly Haven: https://polyhaven.com/license
+Original: kloofendal_48d_partly_cloudy_puresky (1k). Reducido a 512 × 256 px, sol
+recortado a 40 (la luz solar la da la luz direccional) y hemisferio inferior en gris
+tierra para reflejos del suelo. Uso: iluminación de ambiente y reflejos (PMREM).

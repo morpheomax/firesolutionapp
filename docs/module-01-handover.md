@@ -384,7 +384,23 @@
 - `engine.js`: `controls.minDistance = sim.minDistance ?? 1`.
 - Service worker `fireapp-v11`.
 
+## Revision 19 (2026-12-27) — realism pass across all simulators
+
+- **Sky lighting:** `src/three/skyEnvironment.js` loads a CC0 HDRI (Poly Haven `kloofendal_48d_partly_cloudy_puresky`, reduced to 512 × 256, sun clamped to 40, lower hemisphere tinted earth grey; `public/hdri/`, ≈ 220 KB) and replaces the studio `RoomEnvironment` in both viewers (`engine.js`, `core/createViewer.js`) once it loads.
+- **Material finishes:** `src/three/materialFinish.js` patches standard materials by class (paint, steel, brass, cast iron), deduced from colour and metalness or forced with `userData.finish` (`false` excludes). A world-space 3D noise in the shader varies roughness and adds a micro relief that fades with distance; paint becomes dielectric (metalness 0). No texture download. Called after the scenario is built.
+- **Vehicles:** CC0 models (Quaternius: sedan, hatchback, SUV, pickup, delivery truck; `public/models/vehicles/`, ≈ 310 KB) loaded by `src/three/realModels.js`. `makeCar()` builds the old box car at once and swaps it for a real model when it loads (van → pickup; cars alternate; body paint is recoloured). Quantized geometry is converted to Float32 before baking transforms (`bakedGeometry`), otherwise positions clip at ±1.
+- **Fire engine:** `src/three/fireEngine.js` builds a generic urban pumper (tilt crew cab, white roof, red/white light bar, pump module with operator panels, gauges, 2½" discharges and the main intake, aluminium body with roll-up shutters, hose bed, extension ladder, reflective chevron, single front and dual rear wheels; `userData.outlets/intake/beacons`, `flashBeacons()`). Used in the pump viewer (replaces the red box) and in the sprinkler step «Bomberos»: it drives along the west road, parks at the FDC, the caps come off and two 2½" lines connect; two firefighters walk from the cab (one at the siamese, one at the pump panel). Lines are disconnected and caps replaced in «Reemplazar el rociador». During the emergency the site van and the patrol stop outside the engine's route.
+- **Vegetation:** 3 CC0 tree species instanced (`public/models/nature/trees.glb`, alpha-tested leaves, shadows) replace the icosahedron trees in every site (`siteParts.addTrees`, `builders/siteDetails.js`); CC0 bush (`bush.glb`) instanced around the data building and the pump house.
+- **Street lights:** `src/three/streetLight.js`, instanced LED poles (concrete base, base plate and anchor bolts, tapered galvanized 8 m pole, arm, die-cast luminaire); used in the data site, the campus and the pump site.
+- **Facades:** `src/three/facade.js` adds a dark plinth, panel joints every 3 m, metal coping, downpipes and LED wall lights to the full exterior walls of the data building. Sign now reads «CENTRO DE DATOS · EDIFICIO 01».
+- **Equipment detail:** flanges get a raised face and hex nuts on both faces (`flangeGeometry`); foam flanges now use it. Portable extinguisher: wrap-around label (agent, rating, A/B/C pictograms, PASS steps), dial gauge with needle (`userData.setCharged`), curved hose with nozzle ferrule and clip.
+- **People:** firefighter outfit on the CC0 worker (sand turnout gear, red helmet, black boots). Real seated pose (`seatPose` in `realHumans.js`): hips lowered, thigh IK, shin rotated toward the IK foot controller (feet and knee pole targets are children of the root in this rig), hands forward; the rest pose is restored every frame so nothing accumulates. NOC operators now sit on office chairs with the real model.
+- **No brands:** "listada UL / aprobada FM" replaced with "listada y aprobada por un laboratorio reconocido"; FM test and data sheet references removed; pump nameplate in Spanish. UL 300 and UL 218 remain as standard numbers.
+- Service worker `fireapp-v12`. New downloads ≈ 0.8 MB, all lazy (scenes show at once with the simple versions).
+
 ## Pending (next session)
+- Decide whether UL 300 / UL 218 standard numbers may stay on the site under the no-brands rule.
+- Check frame rate on real phones with the new trees (≈ 6 k vertices each, instanced) and the HDRI.
 - After deploying, check in GA4 → Reports → Realtime that visits arrive (`G-SCP3PP9VKL`).
 
 - Verify the facts the JSON-LD and `llms.txt` assert: the organization URL (`https://innext.cl`), `isAccessibleForFree`, and the word "gratuito".

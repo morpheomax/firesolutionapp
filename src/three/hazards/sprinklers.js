@@ -544,17 +544,21 @@ export function fireDeptConnection(M) {
   // cuerpo: salida de 4" hacia el muro y colector con dos entradas de 2½"
   g.add(cylX(0.055, 0.1, S.brass, 0.05, -0.02, 0, 20));
   g.add(cylZ(0.05, 0.27, S.brass, 0.1, -0.02, 0, 20));
+  const caps = [];
   [-1, 1].forEach((s) => {
     const z = s * 0.11;
     g.add(cylX(0.042, 0.07, S.brass, 0.14, -0.02, z, 20)); // entrada
     const swivel = mesh(new THREE.TorusGeometry(0.047, 0.009, 8, 20), S.brass, 0.18, -0.02, z);
     swivel.rotation.y = Math.PI / 2;
     g.add(swivel);
-    g.add(cylX(0.05, 0.035, S.chrome, 0.205, -0.02, z, 20)); // tapa
+    const cap = new THREE.Group(); // tapa con orejas (se retira al conectar bomberos)
+    cap.add(cylX(0.05, 0.035, S.chrome, 0.205, -0.02, z, 20));
     [0, 1, 2].forEach((k) => {
       const a = (k / 3) * Math.PI * 2;
-      g.add(box(0.03, 0.014, 0.014, S.chrome, 0.205, -0.02 + Math.cos(a) * 0.052, z + Math.sin(a) * 0.052)); // orejas de la tapa
+      cap.add(box(0.03, 0.014, 0.014, S.chrome, 0.205, -0.02 + Math.cos(a) * 0.052, z + Math.sin(a) * 0.052));
     });
+    g.add(cap);
+    caps.push(cap);
     // cadena de la tapa
     for (let i = 0; i < 4; i++) g.add(mesh(new THREE.TorusGeometry(0.006, 0.0015, 4, 8), S.chrome, 0.19 - i * 0.012, -0.075 - i * 0.004, z * 0.8));
   });
@@ -562,6 +566,7 @@ export function fireDeptConnection(M) {
   t.position.set(0.004, 0.33, 0);
   t.rotation.y = Math.PI / 2;
   g.add(t);
+  g.userData.caps = caps;
   return g;
 }
 

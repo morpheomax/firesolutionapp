@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { attachRealHuman } from '../people/realHumans.js';
+import { upgradeVehicle } from '../realModels.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Actores de la operación logística: personas, grúa horquilla, camión y auto.
@@ -436,7 +437,20 @@ export function makeTruck(Mglobal, { cab = 0x334155, doorsOpen = false } = {}) {
 }
 
 /** Automóvil / camioneta para estacionamiento y tránsito. */
-export function makeCar({ color = 0x64748b, van = false } = {}) {
+const CAR_MODELS = ['sedan', 'hatchback', 'suv'];
+let carCount = 0;
+/**
+ * Auto o camioneta. Se arma al tiro una versión simple y se reemplaza por un
+ * modelo real CC0 cuando carga (van → camioneta pickup; autos: sedán,
+ * hatchback o SUV, alternados). `model` fija el modelo.
+ */
+export function makeCar({ color = 0x64748b, van = false, model } = {}) {
+  const g = makeSimpleCar({ color, van });
+  upgradeVehicle(g, model ?? (van ? 'pickup' : CAR_MODELS[carCount++ % CAR_MODELS.length]), color);
+  return g;
+}
+
+function makeSimpleCar({ color, van }) {
   const M = mats();
   const g = new THREE.Group();
   const paint = std(color, 0.25, 0.55);

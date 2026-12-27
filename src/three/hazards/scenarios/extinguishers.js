@@ -254,8 +254,6 @@ export function buildExtinguishers(ctx) {
     held.tip.copy(grip).addScaledVector(dir, 0.1);
   };
 
-  const red = new THREE.Color(0xdc2626);
-  const green = new THREE.Color(0x16a34a);
 
   return {
     colliders: [
@@ -312,7 +310,7 @@ export function buildExtinguishers(ctx) {
       pin.visible = (s.pin ?? 1) > 0.5;
       carried.userData.lever.rotation.z = jetOn > 0.5 ? 0.02 : 0.18;
       const charged = (s.charge ?? 6) > 0.5;
-      carried.userData.gauge.material.color.copy(charged ? green : red);
+      carried.userData.setCharged?.(charged);
 
       let from = null;
       if (carry && jetOn > 0.01) {

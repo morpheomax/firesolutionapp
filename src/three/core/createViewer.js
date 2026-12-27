@@ -1,6 +1,7 @@
 import * as THREE from 'three';
+import { setupSkyEnvironment } from '../skyEnvironment.js';
+import { finishMaterials } from '../materialFinish.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
@@ -59,10 +60,7 @@ export function createViewer(container, o) {
   scene.add(sky);
   scene.background = new THREE.Color(0xdbe7f1);
   scene.fog = new THREE.Fog(0xdfe8ef, 80, 260);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
-  scene.environment = envRT.texture;
-  scene.environmentIntensity = 0.55;
+  const skyEnv = setupSkyEnvironment(renderer, scene, { intensity: 0.7, studio: 0.55 });
 
   const camera = new THREE.PerspectiveCamera(45, W() / H(), 0.1, 400);
   camera.position.set(...CAMERAS.pumpHouse[0]);
@@ -91,6 +89,7 @@ export function createViewer(container, o) {
   scene.add(sun, sun.target);
 
   const world = buildWorld(scene);
+  finishMaterials([scene]);
   const tl = buildTimeline(o.steps, o.chapterDefs);
   const installer = createInstaller(world, tl, world.effects);
   const applyState = createStateApplier(world);
@@ -673,8 +672,7 @@ export function createViewer(container, o) {
         m.dispose();
       });
       Object.values(labels).forEach((l) => l.element.remove());
-      envRT.dispose();
-      pmrem.dispose();
+      skyEnv.dispose();
       rt.dispose();
       composer.dispose?.();
       renderer.dispose();

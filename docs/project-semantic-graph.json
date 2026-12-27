@@ -457,6 +457,71 @@
       "source": "src/three/hazards/audio.js",
       "target": "src/three/hazards/engine.js",
       "relation": "gong channel (water motor gong) fed by s.gong; spray/itc/drain feed the mist channel"
+    },
+    {
+      "source": "src/three/hazards/engine.js",
+      "target": "src/three/skyEnvironment.js",
+      "relation": "uses CC0 HDRI sky for environment lighting"
+    },
+    {
+      "source": "src/three/core/createViewer.js",
+      "target": "src/three/skyEnvironment.js",
+      "relation": "uses CC0 HDRI sky for environment lighting"
+    },
+    {
+      "source": "src/three/hazards/engine.js",
+      "target": "src/three/materialFinish.js",
+      "relation": "applies paint/metal shader finishes after building the scenario"
+    },
+    {
+      "source": "src/three/core/createViewer.js",
+      "target": "src/three/materialFinish.js",
+      "relation": "applies paint/metal shader finishes"
+    },
+    {
+      "source": "src/three/builders/actors.js",
+      "target": "src/three/realModels.js",
+      "relation": "makeCar swaps to CC0 vehicle models"
+    },
+    {
+      "source": "src/three/hazards/siteParts.js",
+      "target": "src/three/realModels.js",
+      "relation": "trees upgraded to CC0 instanced species"
+    },
+    {
+      "source": "src/three/builders/siteDetails.js",
+      "target": "src/three/realModels.js",
+      "relation": "trees and bushes upgraded to CC0 models"
+    },
+    {
+      "source": "src/three/builders/effects.js",
+      "target": "src/three/fireEngine.js",
+      "relation": "fire engine at the FDC in the pump viewer"
+    },
+    {
+      "source": "src/three/hazards/scenarios/sprinklers.js",
+      "target": "src/three/fireEngine.js",
+      "relation": "fire engine and hose lines at the FDC"
+    },
+    {
+      "source": "src/three/hazards/dataHallSite.js",
+      "target": "src/three/streetLight.js",
+      "relation": "LED street lights"
+    },
+    {
+      "source": "src/three/hazards/campus.js",
+      "target": "src/three/streetLight.js",
+      "relation": "LED street lights"
+    },
+    {
+      "source": "src/three/builders/siteDetails.js",
+      "target": "src/three/streetLight.js",
+      "relation": "LED street lights"
+    },
+    {
+      "source": "src/three/hazards/dataHallSite.js",
+      "target": "src/three/facade.js",
+      "relation": "facade plinth, joints, coping, downpipes, wall lights"
     }
   ],
   "modules": [

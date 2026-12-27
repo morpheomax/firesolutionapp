@@ -1,0 +1,4 @@
+Vegetación 3D de dominio público (CC0 1.0 Universal): uso comercial permitido, sin atribución obligatoria.
+Autor: Quaternius (https://quaternius.com), vía https://poly.pizza
+trees.glb: 3 árboles comunes (escenas 0–2) con texturas compartidas (WebP 512 px).
+bush.glb: arbusto grande. Optimizados con glTF-Transform (cuantización, meshopt).
