@@ -12,6 +12,7 @@ import SponsorCredit from '../../components/site/SponsorCredit.astro';
 import { componentOrder, firePumpComponents, packagedPumpSystem, standardsReference } from '../../data/firePumpSystem.js';
 import { chapterDefs as chapterDefsRaw, sequenceSteps } from '../../data/sequences.js';
 import { systems, systemsBySlug, hasPage, systemUrl } from '../../data/systems.js';
+import { nfpaEditions, withEdition } from '../../data/standards.js';
 
 const chapterDefs = chapterDefsRaw as Record<string, { title: { es: string } }>;
 const componentsById = firePumpComponents as Record<string, any>;
@@ -98,7 +99,7 @@ const jsonLd = [
 			'Secuencia de arranque de bombas jockey, eléctrica y diésel',
 			'Rociadores ESFR para bodegas de racks altos',
 		],
-		about: standardsReference.map((s) => ({ '@type': 'Thing', name: `${s.label}: ${s.summary}` })),
+		about: standardsReference.map((s) => ({ '@type': 'Thing', name: `${withEdition(s.label)}: ${s.summary}` })),
 		publisher: org,
 	},
 	{
@@ -253,7 +254,7 @@ const pageNav = [
 				{
 					standardsReference.map((s) => (
 						<div class="rounded-2xl border border-slate-200 bg-white p-4">
-							<dt class="text-sm font-semibold text-slate-950">{s.label}</dt>
+							<dt class="text-sm font-semibold text-slate-950">{s.label}{nfpaEditions[s.label] && <span class="ml-1.5 font-normal text-slate-500">ed. {nfpaEditions[s.label]}</span>}</dt>
 							<dd class="mt-1 text-sm leading-6 text-slate-600">{s.summary}</dd>
 						</div>
 					))

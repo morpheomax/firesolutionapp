@@ -3,27 +3,28 @@
 > Recurso educativo en español (Chile) de Innext Solutions. Explica cómo funcionan, se instalan y se activan los sistemas contra incendio según las normas NFPA, con simuladores 3D interactivos y guías técnicas. Valores y modelos referenciales; no reemplaza un proyecto de ingeniería.
 
 - Sitio: https://fireapp.innext.cl/
+- Ediciones NFPA de referencia: las vigentes en nfpa.org al 2026-12-27; el proyecto usa la edición adoptada por la autoridad competente.
 
 ## Sistemas
 
 ### Sistemas base agua
-- [Bombeo contra incendio](https://fireapp.innext.cl/sistemas/bombeo-contra-incendio/) (Simulador 3D; NFPA 20, NFPA 22, NFPA 24, NFPA 13, NFPA 72, NFPA 25): Cómo se instala, se prueba y se activa una caseta de bombas NFPA 20 con bomba eléctrica, diésel y jockey para un centro de distribución.
-- [Rociadores automáticos](https://fireapp.innext.cl/sistemas/rociadores/) (Simulador 3D; NFPA 13, NFPA 24, NFPA 25, NFPA 72): Rociadores K80 de ampolla, montante con válvula de alarma, conexión de bomberos, prueba del inspector y arriostramiento sísmico; solo opera el rociador que está sobre el fuego.
-- [Agua nebulizada](https://fireapp.innext.cl/sistemas/agua-nebulizada/) (Simulador 3D; NFPA 750): Agua a presión que sale en gotas muy finas: enfría, desplaza oxígeno junto a la llama y bloquea el calor radiante usando una fracción del agua de un rociador.
+- [Bombeo contra incendio](https://fireapp.innext.cl/sistemas/bombeo-contra-incendio/) (Simulador 3D; NFPA 20 (2025), NFPA 22 (2023), NFPA 24 (2025), NFPA 13 (2025), NFPA 72 (2025), NFPA 25 (2026)): Cómo se instala, se prueba y se activa una caseta de bombas NFPA 20 con bomba eléctrica, diésel y jockey para un centro de distribución.
+- [Rociadores automáticos](https://fireapp.innext.cl/sistemas/rociadores/) (Simulador 3D; NFPA 13 (2025), NFPA 24 (2025), NFPA 25 (2026), NFPA 72 (2025)): Rociadores K80 de ampolla, montante con válvula de alarma, conexión de bomberos, prueba del inspector y arriostramiento sísmico; solo opera el rociador que está sobre el fuego.
+- [Agua nebulizada](https://fireapp.innext.cl/sistemas/agua-nebulizada/) (Simulador 3D; NFPA 750 (2027)): Agua a presión que sale en gotas muy finas: enfría, desplaza oxígeno junto a la llama y bloquea el calor radiante usando una fracción del agua de un rociador.
 
 ### Agentes limpios y gases
-- [Agente limpio FK-5-1-12](https://fireapp.innext.cl/sistemas/fk-5-1-12/) (Simulador 3D; NFPA 2001, NFPA 72): Agente halocarbonado que se almacena líquido y se descarga como gas en 10 segundos, sin residuos ni daño a equipos electrónicos.
-- [Agente limpio HFC-227ea](https://fireapp.innext.cl/sistemas/hfc-227ea/) (Simulador 3D; NFPA 2001, NFPA 72): Agente halocarbonado que se descarga en 10 segundos y extingue por absorción de calor. Apto para recintos ocupados, pero con alto potencial de calentamiento global.
-- [Dióxido de carbono (CO₂)](https://fireapp.innext.cl/sistemas/co2/) (Simulador 3D; NFPA 12, NFPA 72): Extingue desplazando el oxígeno. Muy eficaz en salas de máquinas, generadores y procesos industriales, pero letal a la concentración de diseño.
-- [Gases inertes IG-541 / IG-55](https://fireapp.innext.cl/sistemas/gases-inertes/) (Simulador 3D; NFPA 2001, NFPA 72): Gas comprimido a 200–300 bar que baja el oxígeno a ≈ 12,5 %: apaga el fuego pero permite respirar durante la evacuación. Sin residuos ni impacto climático.
+- [Agente limpio FK-5-1-12](https://fireapp.innext.cl/sistemas/fk-5-1-12/) (Simulador 3D; NFPA 2001 (2025), NFPA 72 (2025)): Agente halocarbonado que se almacena líquido y se descarga como gas en 10 segundos, sin residuos ni daño a equipos electrónicos.
+- [Agente limpio HFC-227ea](https://fireapp.innext.cl/sistemas/hfc-227ea/) (Simulador 3D; NFPA 2001 (2025), NFPA 72 (2025)): Agente halocarbonado que se descarga en 10 segundos y extingue por absorción de calor. Apto para recintos ocupados, pero con alto potencial de calentamiento global.
+- [Dióxido de carbono (CO₂)](https://fireapp.innext.cl/sistemas/co2/) (Simulador 3D; NFPA 12 (2025), NFPA 72 (2025)): Extingue desplazando el oxígeno. Muy eficaz en salas de máquinas, generadores y procesos industriales, pero letal a la concentración de diseño.
+- [Gases inertes IG-541 / IG-55](https://fireapp.innext.cl/sistemas/gases-inertes/) (Simulador 3D; NFPA 2001 (2025), NFPA 72 (2025)): Gas comprimido a 200–300 bar que baja el oxígeno a ≈ 12,5 %: apaga el fuego pero permite respirar durante la evacuación. Sin residuos ni impacto climático.
 
 ### Detección y alarma
-- [Detección y alarma](https://fireapp.innext.cl/sistemas/deteccion-alarma/) (Simulador 3D; NFPA 72, NFPA 90A, NFPA 101, NFPA 13): Central, detectores de humo y temperatura, aspiración, pulsadores, sirenas con estrobo y módulos, integrados con rociadores, ventilación y agentes de extinción.
+- [Detección y alarma](https://fireapp.innext.cl/sistemas/deteccion-alarma/) (Simulador 3D; NFPA 72 (2025), NFPA 90A (2027), NFPA 101 (2027), NFPA 13 (2025)): Central, detectores de humo y temperatura, aspiración, pulsadores, sirenas con estrobo y módulos, integrados con rociadores, ventilación y agentes de extinción.
 
 ### Riesgos especiales
-- [Espuma para inflamables](https://fireapp.innext.cl/sistemas/espuma/) (Simulador 3D; NFPA 11, NFPA 30, NFPA 72): Estanque de vejiga, proporcionador, válvula de diluvio, cámaras de espuma tipo II, monitores y mangueras para un estanque de techo fijo en su dique.
-- [Cocinas comerciales](https://fireapp.innext.cl/sistemas/cocinas-comerciales/) (Simulador 3D; NFPA 17A, NFPA 96, NFPA 10, NFPA 72): Mecanismo de liberación, estanques, boquillas de equipo, pleno y ducto, línea de fusibles, pulsador remoto, corte de gas y extintor clase K.
-- [Extintores portátiles](https://fireapp.innext.cl/sistemas/extintores/) (Simulador 3D; NFPA 10, NFPA 72): PQS ABC, CO₂ y agente limpio en un edificio de datos: distancia de recorrido, altura de montaje, inspección mensual y un amago apagado con la técnica PASS.
+- [Espuma para inflamables](https://fireapp.innext.cl/sistemas/espuma/) (Simulador 3D; NFPA 11 (2024), NFPA 30 (2027), NFPA 72 (2025)): Estanque de vejiga, proporcionador, válvula de diluvio, cámaras de espuma tipo II, monitores y mangueras para un estanque de techo fijo en su dique.
+- [Cocinas comerciales](https://fireapp.innext.cl/sistemas/cocinas-comerciales/) (Simulador 3D; NFPA 17A (2027), NFPA 96 (2027), NFPA 10 (2026), NFPA 72 (2025)): Mecanismo de liberación, estanques, boquillas de equipo, pleno y ducto, línea de fusibles, pulsador remoto, corte de gas y extintor clase K.
+- [Extintores portátiles](https://fireapp.innext.cl/sistemas/extintores/) (Simulador 3D; NFPA 10 (2026), NFPA 72 (2025)): PQS ABC, CO₂ y agente limpio en un edificio de datos: distancia de recorrido, altura de montaje, inspección mensual y un amago apagado con la técnica PASS.
 
 ## Bombeo contra incendio — simulador 3D (https://fireapp.innext.cl/sistemas/bombeo-contra-incendio/)
 
@@ -32,13 +33,13 @@ Caseta de bombas NFPA 20 (bomba eléctrica, diésel y jockey), estanque NFPA 22,
 - Setpoints didácticos de ejemplo: jockey arranca 140 psi / para 150 psi; bomba eléctrica arranca 135 psi; bomba diésel arranca 125 psi.
 
 ### Normas
-- NFPA 20: Instalación de bombas estacionarias contra incendio.
-- NFPA 22: Estanques de agua para protección contra incendio.
-- NFPA 24: Redes privadas de servicio contra incendio y accesorios.
-- NFPA 13: Instalación de sistemas de rociadores.
-- NFPA 72: Código nacional de alarma y señalización de incendios.
-- NFPA 25: Inspección, prueba y mantención de sistemas base agua.
-- NFPA 70: Alimentación eléctrica de bombas contra incendio (art. 695).
+- NFPA 20 (2025): Instalación de bombas estacionarias contra incendio.
+- NFPA 22 (2023): Estanques de agua para protección contra incendio.
+- NFPA 24 (2025): Redes privadas de servicio contra incendio y accesorios.
+- NFPA 13 (2025): Instalación de sistemas de rociadores.
+- NFPA 72 (2025): Código nacional de alarma y señalización de incendios.
+- NFPA 25 (2026): Inspección, prueba y mantención de sistemas base agua.
+- NFPA 70 (2026): Alimentación eléctrica de bombas contra incendio (art. 695).
 - Referencia Chile: Complementar con OGUC, DS 594 y exigencias de la autoridad local y aseguradora.
 
 ### A · Instalación
@@ -50,7 +51,7 @@ Caseta de bombas NFPA 20 (bomba eléctrica, diésel y jockey), estanque NFPA 22,
 6. Cañería de succión: Desde la tobera del estanque: OS&Y supervisada, header de 10" y ramales con ≥ 10 D rectos entre el último codo (en plano paralelo al eje) y la brida. Reducción excéntrica plana arriba para no atrapar aire. No se permiten mariposas a menos de 15 m de la brida de succión. (NFPA 20 · cañería y accesorios de succión; NFPA 20 · válvulas en la succión)
 7. Descarga, retención y control: En cada bomba: ampliación 6"→8", manómetro, válvula de alivio (sólo diésel, ENTRE bomba y check), check y válvula indicadora de control. Alivio de circulación ¾" en la eléctrica y purga de aire automática ½" en ambas carcasas. Coplas ranuradas rígidas en el colector y coplas FLEXIBLES en la descarga de cada bomba, el pasamuro, la salida del estanque y la bajada al sistema para absorber vibración y movimiento. (NFPA 20 · cañería de descarga y válvulas; NFPA 20 · válvula de alivio de presión; NFPA 20 · alivio de circulación y purga de aire)
 8. Lazo de prueba y medidor: Válvula de control (normalmente cerrada y supervisada), medidor de caudal con tramos rectos según fabricante y header exterior con 6 × 2½" para probar hasta 150 % del caudal nominal. (NFPA 20 · dispositivos de medición y header de prueba)
-9. Sistemas del motor diésel: Estanque de combustible dimensionado para mínimo 12 h de funcionamiento del motor según su consumo, más 5 % de volumen para expansión y 5 % para sumidero, con contención, escape con fuelle, silenciador y salida al exterior, dos bancos de baterías y lazo de enfriamiento desde la descarga de la bomba con coladores, solenoide y válvulas. (NFPA 20 (2022) 11.4.1.3.1 · estanque: 12 h de consumo + 5 % expansión + 5 % sumidero; NFPA 20 · motores diésel: combustible, escape, baterías y enfriamiento)
+9. Sistemas del motor diésel: Estanque de combustible dimensionado para mínimo 12 h de funcionamiento del motor según su consumo, más 5 % de volumen para expansión y 5 % para sumidero, con contención, escape con fuelle, silenciador y salida al exterior, dos bancos de baterías y lazo de enfriamiento desde la descarga de la bomba con coladores, solenoide y válvulas. (NFPA 20 (2025) 11.4.1.3.1 · estanque: 12 h de consumo + 5 % expansión + 5 % sumidero; NFPA 20 · motores diésel: combustible, escape, baterías y enfriamiento)
 10. Controladores y sensado: Controladores listados para bomba contra incendio (eléctrico, diésel y jockey), alimentación eléctrica y cableado del motor. Cada controlador tiene su propia línea de sensado de ½" con dos checks con orificio de 3/32" separadas ≥ 1,5 m. (NFPA 20 · controladores eléctricos y diésel; NFPA 20 · líneas de sensado de presión; NFPA 70 · alimentación de bombas contra incendio)
 11. Red privada enterrada: Zanja bajo la línea de congelamiento, cañería de hierro dúctil con bloques de anclaje en codos y tees, PIV en la acometida al edificio (≥ 12 m del muro) e hidrantes con válvula auxiliar. (NFPA 24 · redes privadas: profundidad, anclajes, válvulas e hidrantes)
 12. Riser y válvula de alarma: Riser con válvula de control supervisada, válvula de alarma con cámara de retardo y manómetros, interruptor de flujo, drenaje principal de 2", campana hidráulica exterior y conexión de bomberos (FDC) con check y goteo automático del lado sistema. (NFPA 13 · riser, válvula de alarma, drenaje principal; NFPA 13 · conexión de bomberos)
@@ -947,7 +948,7 @@ Línea de tiempo interactiva en la misma página:
 - Clase C: Agente no conductor, según el riesgo A o B que rodea a los equipos eléctricos. (NFPA 10 cap. 6)
 - Clase K: Extintor clase K a no más de 9,1 m de los equipos de cocina con aceite. Es complemento del sistema fijo de la campana. (NFPA 10 cap. 6 · NFPA 96)
 - Altura de montaje: Hasta 18 kg: parte superior a ≤ 1,53 m. Más de 18 kg: ≤ 1,07 m. Siempre ≥ 10 cm sobre el piso. (NFPA 10 cap. 6)
-- Inspección: Al instalar y cada 30 días: ubicación, acceso, sello, manómetro, daños y tarjeta. (NFPA 10 cap. 7)
+- Inspección: Al instalar y cada 30 días: ubicación, acceso, sello, manómetro, daños y tarjeta. NFPA 10 (2026) admite como alternativa el monitoreo electrónico, si la autoridad competente lo acepta. (NFPA 10 cap. 7)
 - Mantenimiento: Anual por técnico certificado. PQS de presión contenida: examen interno cada 6 años. (NFPA 10 cap. 7)
 - Prueba hidrostática: CO₂, agua y químico húmedo: cada 5 años. PQS y agente limpio: cada 12 años. (NFPA 10 cap. 8)
 

@@ -1,5 +1,17 @@
 // Normas de referencia de todo el sitio. Cada sistema las referencia por id.
 // Resúmenes por tema: verificar siempre la edición adoptada por la autoridad competente.
+// Ediciones vigentes según nfpa.org (dato «Current Edition» de cada norma), revisado el 2026-12-27.
+// Al salir una edición nueva basta con cambiar el año aquí: páginas, tablas y llms.txt lo toman solos.
+export const EDITIONS_CHECKED = '2026-12-27';
+export const nfpaEditions = {
+  'NFPA 10': 2026, 'NFPA 11': 2024, 'NFPA 12': 2025, 'NFPA 13': 2025, 'NFPA 14': 2027, 'NFPA 17A': 2027,
+  'NFPA 20': 2025, 'NFPA 22': 2023, 'NFPA 24': 2025, 'NFPA 25': 2026, 'NFPA 30': 2027, 'NFPA 37': 2027,
+  'NFPA 70': 2026, 'NFPA 70B': 2026, 'NFPA 70E': 2027, 'NFPA 72': 2025, 'NFPA 75': 2024, 'NFPA 76': 2024,
+  'NFPA 90A': 2027, 'NFPA 96': 2027, 'NFPA 101': 2027, 'NFPA 110': 2025, 'NFPA 170': 2027, 'NFPA 291': 2025,
+  'NFPA 409': 2026, 'NFPA 704': 2027, 'NFPA 750': 2027, 'NFPA 2001': 2025,
+};
+/** 'NFPA 13' → 'NFPA 13 (2025)'; texto sin edición conocida queda igual. */
+export const withEdition = (label) => (nfpaEditions[label] ? `${label} (${nfpaEditions[label]})` : label);
 export const standards = [
   { id: 'nfpa-10', label: 'NFPA 10', summary: 'Extintores portátiles: selección, ubicación, inspección y mantención.' },
   { id: 'nfpa-11', label: 'NFPA 11', summary: 'Espuma de baja, media y alta expansión.' },
@@ -20,5 +32,7 @@ export const standards = [
   { id: 'nfpa-2001', label: 'NFPA 2001', summary: 'Sistemas de agentes limpios: halocarbonados (FK-5-1-12) y gases inertes.' },
   { id: 'cl', label: 'Referencia Chile', summary: 'Complementar con OGUC, DS 594, normas NCh y exigencias de la autoridad local y la aseguradora.' },
 ];
+
+for (const st of standards) st.edition = nfpaEditions[st.label] ?? null;
 
 export const standardsById = Object.fromEntries(standards.map((s) => [s.id, s]));

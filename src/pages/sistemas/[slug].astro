@@ -17,7 +17,7 @@ import HazardSimulator from '../../components/HazardSimulator.jsx';
 import SponsorCredit from '../../components/site/SponsorCredit.astro';
 import { getHazardSim } from '../../data/simulators/index.js';
 import { existsSync } from 'node:fs';
-import { standardsById } from '../../data/standards.js';
+import { standardsById, withEdition, EDITIONS_CHECKED } from '../../data/standards.js';
 
 export function getStaticPaths() {
 	return guides.filter((g) => systemsBySlug[g.slug] && usesGuideTemplate(systemsBySlug[g.slug])).map((g) => ({ params: { slug: g.slug }, props: { guide: g } }));
@@ -63,7 +63,7 @@ const jsonLd = [
 		learningResourceType: hasSim ? ['Guía técnica', 'Simulación interactiva'] : 'Guía técnica',
 		...(hasSim ? { interactivityType: 'mixed' } : {}),
 		educationalLevel: 'Formación técnica y profesional',
-		about: system.standards.map((id: string) => ({ '@type': 'Thing', name: `${standardsById[id].label}: ${standardsById[id].summary}` })),
+		about: system.standards.map((id: string) => ({ '@type': 'Thing', name: `${withEdition(standardsById[id].label)}: ${standardsById[id].summary}` })),
 		author: org,
 		publisher: org,
 	},
@@ -88,7 +88,7 @@ const jsonLd = [
 					audience: { '@type': 'EducationalAudience', educationalRole: 'Ingenieros, técnicos, instaladores, estudiantes y prevencionistas' },
 					teaches: sim.steps.map((st: any) => st.title.es),
 					featureList: ['Pantalla completa', 'Modo caminar en primera persona', 'Recorridos guiados', 'Plano del campus', 'Sonido ambiente', 'Línea de tiempo con instrumentos en vivo', 'Fichas técnicas con referencia NFPA'],
-					about: system.standards.map((id: string) => ({ '@type': 'Thing', name: standardsById[id].label })),
+					about: system.standards.map((id: string) => ({ '@type': 'Thing', name: withEdition(standardsById[id].label) })),
 					publisher: org,
 				},
 			]
@@ -130,6 +130,9 @@ const jsonLd = [
 					))
 				}
 			</dl>
+			<p class="mt-3 text-xs leading-5 text-slate-500">
+				Ediciones de referencia: {system.standards.filter((id: string) => standardsById[id]?.edition).map((id: string) => withEdition(standardsById[id].label)).join(' · ')}. Son las vigentes en NFPA al {EDITIONS_CHECKED.split('-').reverse().join('-')}; el proyecto usa la edición que adopte la autoridad competente.
+			</p>
 {
 				hasSim ? (
 					<a href="#simulador" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-red-700">

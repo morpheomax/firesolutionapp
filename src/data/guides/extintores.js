@@ -72,7 +72,7 @@ export default {
     { label: 'Clase C', value: 'Agente no conductor, según el riesgo A o B que rodea a los equipos eléctricos.', ref: 'NFPA 10 cap. 6' },
     { label: 'Clase K', value: 'Extintor clase K a no más de 9,1 m de los equipos de cocina con aceite. Es complemento del sistema fijo de la campana.', ref: 'NFPA 10 cap. 6 · NFPA 96' },
     { label: 'Altura de montaje', value: 'Hasta 18 kg: parte superior a ≤ 1,53 m. Más de 18 kg: ≤ 1,07 m. Siempre ≥ 10 cm sobre el piso.', ref: 'NFPA 10 cap. 6' },
-    { label: 'Inspección', value: 'Al instalar y cada 30 días: ubicación, acceso, sello, manómetro, daños y tarjeta.', ref: 'NFPA 10 cap. 7' },
+    { label: 'Inspección', value: 'Al instalar y cada 30 días: ubicación, acceso, sello, manómetro, daños y tarjeta. NFPA 10 (2026) admite como alternativa el monitoreo electrónico, si la autoridad competente lo acepta.', ref: 'NFPA 10 cap. 7' },
     { label: 'Mantenimiento', value: 'Anual por técnico certificado. PQS de presión contenida: examen interno cada 6 años.', ref: 'NFPA 10 cap. 7' },
     { label: 'Prueba hidrostática', value: 'CO₂, agua y químico húmedo: cada 5 años. PQS y agente limpio: cada 12 años.', ref: 'NFPA 10 cap. 8' },
   ],

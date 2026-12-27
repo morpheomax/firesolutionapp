@@ -91,20 +91,26 @@
       "id": "nfpa-standards",
       "label": "Normativa NFPA",
       "concepts": [
+        "NFPA 10",
+        "NFPA 11",
         "NFPA 12",
         "NFPA 13",
-        "NFPA 17A",
         "NFPA 20",
-        "NFPA 2001",
         "NFPA 22",
         "NFPA 24",
         "NFPA 25",
+        "NFPA 30",
         "NFPA 70",
         "NFPA 72",
+        "NFPA 96",
+        "NFPA 101",
+        "NFPA 17A",
         "NFPA 750",
-        "NFPA 96"
+        "NFPA 90A",
+        "NFPA 2001"
       ],
-      "role": "Base normativa del contenido tecnico actual"
+      "role": "Base normativa del contenido tecnico actual",
+      "editionsSource": "src/data/standards.js nfpaEditions (nfpa.org Current Edition, checked 2026-12-27)"
     }
   ],
   "runtimeArchitecture": [
@@ -522,6 +528,16 @@
       "source": "src/three/hazards/dataHallSite.js",
       "target": "src/three/facade.js",
       "relation": "facade plinth, joints, coping, downpipes, wall lights"
+    },
+    {
+      "source": "src/data/standards.js",
+      "target": "src/pages/sistemas/[slug].astro",
+      "relation": "nfpaEditions/withEdition: edition line under quick facts and JSON-LD"
+    },
+    {
+      "source": "src/data/standards.js",
+      "target": "scripts/build-seo.mjs",
+      "relation": "editions in llms.txt"
     }
   ],
   "modules": [

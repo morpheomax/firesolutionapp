@@ -102,7 +102,7 @@ src/
     HazardHud.jsx                   Concentración vs. diseño/NOAEL, O₂, presión, cuenta regresiva
   data/
     systems.js                 Catálogo: categorías, sistemas, estado (simulator / guide / planned)
-    standards.js               Normas NFPA del sitio (la tabla del inicio)
+    standards.js               Normas NFPA del sitio (la tabla del inicio) y su edición vigente (nfpaEditions)
     guides/                    Contenido de cada guía (fk-5-1-12, hfc-227ea, gases-inertes, co2, agua-nebulizada) + index.js
                                Campos: principle, types, applications, components, sequence, criteria,
                                install, safety, environment (opcional), typologies (genéricas, sin marcas), faqs
@@ -156,7 +156,7 @@ public/.htaccess               HTTPS, caché, MIME y 404 para hosting Apache/Lit
    - la escena llama a `buildCampus(ctx, slot)` (o a `buildDataHallSite(ctx)` en las salas de servidores) y devuelve `colliders`, `floorAt` y `snapshot` para que funcionen el modo caminar y el plano del campus
    - **la experiencia es la misma que la del simulador de bombeo, sin código extra**: `HazardSimulator.jsx` usa el visor común `FireSystemViewer.jsx`, que trae pantalla completa (botón ⤢ o tecla F), sonido, caminar, recorridos (`tours` en los datos), plano, HQ, ayuda inicial y ficha al pasar el mouse
    - captura la imagen social `public/images/og-<slug>.jpg` (1200×630). La página la usa sola y la agrega al sitemap y al manifest
-4. **Normas nuevas:** agrégalas en `src/data/standards.js`.
+4. **Normas nuevas:** agrégalas en `src/data/standards.js`. Cuando NFPA publique una edición nueva, cambia el año en `nfpaEditions` y la fecha `EDITIONS_CHECKED`.
 
 ### Simulación logística (`animation/logistics.js`)
 

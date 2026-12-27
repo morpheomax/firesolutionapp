@@ -163,7 +163,7 @@ const steps = [
     focus: 'abcExtinguishers',
     also: ['co2Extinguisher', 'cleanExtinguishers'],
     title: { es: 'Inspección mensual (cada 30 días)' },
-    text: { es: 'Una persona recorre los seis extintores y revisa en cada uno: que esté en su lugar, visible y sin obstáculos; las instrucciones legibles; el pasador y su sello intactos; el manómetro en la zona verde (el CO₂ se controla por peso); sin daños, corrosión ni fugas, y la manguera en buen estado. Firma y fecha la tarjeta.' },
+    text: { es: 'Una persona recorre los seis extintores y revisa en cada uno: que esté en su lugar, visible y sin obstáculos; las instrucciones legibles; el pasador y su sello intactos; el manómetro en la zona verde (el CO₂ se controla por peso); sin daños, corrosión ni fugas, y la manguera en buen estado. Firma y fecha la tarjeta. La edición 2026 de NFPA 10 vuelve a aceptar, como alternativa, el monitoreo electrónico de ubicación, presión y obstrucción, si lo acepta la autoridad competente.' },
     nfpa: ['NFPA 10 cap. 7 · inspección'],
     sim: [
       { at: 0, panel: 'inspect', inspect: -1, techVisible: 1 },

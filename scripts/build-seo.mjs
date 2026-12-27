@@ -6,7 +6,7 @@ import { packagedPumpSystem, firePumpComponents, standardsReference } from '../s
 import { chapterDefs, sequenceSteps } from '../src/data/sequences.js';
 import { systems, categories, hasPage, systemUrl, statusLabels } from '../src/data/systems.js';
 import { getHazardSim } from '../src/data/simulators/index.js';
-import { standardsById } from '../src/data/standards.js';
+import { standardsById, withEdition, EDITIONS_CHECKED } from '../src/data/standards.js';
 import { guidesBySlug } from '../src/data/guides/index.js';
 
 const SITE = 'https://fireapp.innext.cl';
@@ -19,6 +19,7 @@ const push = (...x) => L.push(...x);
 push('# FireSolutions Academy — Sistemas contra incendio NFPA explicados en 3D', '');
 push('> Recurso educativo en español (Chile) de Innext Solutions. Explica cómo funcionan, se instalan y se activan los sistemas contra incendio según las normas NFPA, con simuladores 3D interactivos y guías técnicas. Valores y modelos referenciales; no reemplaza un proyecto de ingeniería.', '');
 push(`- Sitio: ${SITE}/`);
+push(`- Ediciones NFPA de referencia: las vigentes en nfpa.org al ${EDITIONS_CHECKED}; el proyecto usa la edición adoptada por la autoridad competente.`);
 push('');
 push('## Sistemas');
 for (const c of categories) {
@@ -26,7 +27,7 @@ for (const c of categories) {
   systems
     .filter((s) => s.category === c.id)
     .forEach((s) => {
-      const stds = s.standards.map((id) => standardsById[id].label).join(', ');
+      const stds = s.standards.map((id) => withEdition(standardsById[id].label)).join(', ');
       push(hasPage(s) ? `- [${s.name}](${SITE}${systemUrl(s.slug)}) (${statusLabels[s.status]}; ${stds}): ${s.summary}` : `- ${s.name} (próximamente; ${stds}): ${s.summary}`);
     });
 }
@@ -38,7 +39,7 @@ push('Caseta de bombas NFPA 20 (bomba eléctrica, diésel y jockey), estanque NF
 push(`- Base de diseño del ejemplo: ${b.ratedFlowGpm} gpm a ${b.ratedPressurePsi} psi`);
 push('- Setpoints didácticos de ejemplo: jockey arranca 140 psi / para 150 psi; bomba eléctrica arranca 135 psi; bomba diésel arranca 125 psi.');
 push('', '### Normas');
-standardsReference.forEach((s) => push(`- ${s.label}: ${s.summary}`));
+standardsReference.forEach((s) => push(`- ${withEdition(s.label)}: ${s.summary}`));
 for (const id of ['install', 'commissioning', 'fire']) {
   push('', `### ${chapterDefs[id].title.es}`);
   sequenceSteps.filter((s) => s.chapter === id).forEach((s, i) => push(`${i + 1}. ${s.title.es}: ${s.text.es}${s.nfpa?.length ? ` (${s.nfpa.join('; ')})` : ''}`));

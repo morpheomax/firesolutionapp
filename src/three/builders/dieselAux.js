@@ -8,7 +8,7 @@ import { textCanvasTexture } from '../materials.js';
 export function buildDieselAux(ctx) {
   const { M } = ctx;
 
-  // ── Estanque de combustible (12 h de consumo + 5 % expansión + 5 % sumidero, NFPA 20-2022) ──────
+  // ── Estanque de combustible (12 h de consumo + 5 % expansión + 5 % sumidero, NFPA 20-2025) ──────
   const ft = ctx.part('dieselFuelTank');
   const { x, z, y, R, L } = FUEL_TANK;
   ft.add(box(L + 0.5, 0.3, 1.25, M.red, x, Y.slab + 0.15, z)); // bandeja de contención
