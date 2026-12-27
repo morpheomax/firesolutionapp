@@ -364,6 +364,11 @@
   - Timeline: selection and installation, inspection and maintenance (monthly, annual, 6-year, hydrostatic, training), fire in storeroom cardboard: alarm, evacuation, trained worker takes E1, approaches with the exit behind, PASS with `powderJet` (jet + cloud), watches, lays the empty unit down, leaves; spare is hung.
   - Worker route is in metres (`worker` key); evac at constant pace. `paths.mjs` 0 crossings for both systems.
 - OG images `og-espuma.jpg`, `og-extintores.jpg` (captured with UI hidden); manifest screenshots and shortcuts; sitemap and `llms.txt` regenerate at build. Service worker `fireapp-v9`.
+- **Corrections (same day, after user review):**
+  - Foam lines no longer loop over the dike wall: they pass through it at low height in an embedded steel sleeve with a fire-resistant seal on both faces (dike stays liquid-tight), with a low-point drain valve outside the dike for the dry solution line. Guide criteria, install text and the piping fiche explain it (NFPA 30 allows penetrations designed against settlement and fire stress).
+  - Extinguisher cameras were behind walls: every view now sits inside the room it shows (the south corridor is only 1.4 m wide). E5 moved off the NOC video wall to the south wall near the exit.
+  - The worker now really holds the extinguisher: `realHumans.js` exposes arm bones (`UpperArm`, `LowerArm`, `Wrist`; the glTF loader strips the dots from bone names) and an `afterPose(bones, g)` hook, plus `aimBone` and `reachArm` (two-bone IK). Walking: the unit hangs from the right hand by its handle. PASS: the right hand holds handle and lever at hip height, the left hand aims the nozzle at the base of the fire, `liveHose` follows the hand, and the jet leaves from the nozzle.
+  - Service worker `fireapp-v10`.
 
 ## Pending (next session)
 - After deploying, check in GA4 → Reports → Realtime that visits arrive (`G-SCP3PP9VKL`).

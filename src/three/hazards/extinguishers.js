@@ -81,10 +81,14 @@ export function extinguisher(kind = 'pqs') {
     body.add(horn);
     nozzle.set(0.11, top - 0.28, 0.05);
   } else {
-    body.add(cylBetween([0.03, top + 0.05, 0], [k.r + 0.015, k.h * 0.55, 0.02], 0.007, XM.hose, 6));
-    body.add(cylBetween([k.r + 0.015, k.h * 0.55, 0.02], [k.r + 0.015, k.h * 0.2, 0.02], 0.007, XM.hose, 6));
-    body.add(cylY(0.011, 0.06, XM.black, k.r + 0.015, k.h * 0.17, 0.02, 8));
+    const hoseParts = [
+      cylBetween([0.03, top + 0.05, 0], [k.r + 0.015, k.h * 0.55, 0.02], 0.007, XM.hose, 6),
+      cylBetween([k.r + 0.015, k.h * 0.55, 0.02], [k.r + 0.015, k.h * 0.2, 0.02], 0.007, XM.hose, 6),
+      cylY(0.011, 0.06, XM.black, k.r + 0.015, k.h * 0.17, 0.02, 8),
+    ];
+    hoseParts.forEach((m) => body.add(m));
     nozzle.set(k.r + 0.015, k.h * 0.13, 0.02);
+    g.userData.hoseParts = hoseParts; // manguera guardada junto al cilindro
   }
   // etiqueta de uso y tarjeta de inspección
   const lb = label(k.text, k.r * 1.5, k.h * 0.42, { bg: '#ffffff', fg: kind === 'clean' ? '#1e3a8a' : '#7f1d1d' });
@@ -102,13 +106,17 @@ export function extinguisher(kind = 'pqs') {
   g.userData.pin = pin;
   g.userData.nozzle = nozzle;
   g.userData.height = top + 0.12;
+  g.userData.grip = new THREE.Vector3(0.06, top + 0.085, 0); // donde la mano toma manilla y palanca
+  g.userData.outlet = new THREE.Vector3(0.03, top + 0.05, 0); // salida de la válvula a la manguera
+  g.userData.lever = lever;
   return g;
 }
 
 /** Letrero de señalización del extintor (rojo, sobre el equipo). Mira +z. */
 export function extinguisherSign(text = 'EXTINTOR', sub = '') {
   const lines = sub ? [text, sub] : [text];
-  const s = label(lines, 0.3, sub ? 0.24 : 0.18, { bg: '#c4161c', fg: '#ffffff', font: 'bold 34px Inter, Arial' });
+  const long = Math.max(...lines.map((l) => l.length)) > 10;
+  const s = label(lines, 0.3, sub ? 0.24 : 0.18, { bg: '#c4161c', fg: '#ffffff', font: long ? 'bold 25px Inter, Arial' : 'bold 34px Inter, Arial' });
   return s;
 }
 
@@ -200,5 +208,54 @@ export function powderJet(env, { count = 520, cloudCount = 700, color = 0xf4efe1
       cloud.geometry.attributes.position.needsUpdate = true;
       cloud.material.opacity = 0.3 * cl;
     }
+  };
+}
+
+/**
+ * Manguera flexible entre la válvula y la mano que sostiene la boquilla.
+ * update(from, to, dir) con from/to en mundo y dir = hacia dónde apunta la
+ * boquilla. Curva de Bézier de 6 tramos que cuelga un poco por su peso.
+ */
+export function liveHose(env) {
+  const g = new THREE.Group();
+  g.userData.noPick = true;
+  const N = 6;
+  const segs = Array.from({ length: N }, () => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 6), XM.hose);
+    m.userData.noPick = true;
+    g.add(m);
+    return m;
+  });
+  const noz = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.013, 0.1, 10), XM.black);
+  noz.userData.noPick = true;
+  g.add(noz);
+  env.add(g);
+  const pts = Array.from({ length: N + 1 }, () => new THREE.Vector3());
+  const c1 = new THREE.Vector3();
+  const c2 = new THREE.Vector3();
+  const up = new THREE.Vector3(0, 1, 0);
+  const tip = new THREE.Vector3();
+  const place = (m, a, b) => {
+    m.position.copy(a).add(b).multiplyScalar(0.5);
+    const d = tip.copy(b).sub(a);
+    m.scale.set(1, Math.max(0.001, d.length()), 1);
+    m.quaternion.setFromUnitVectors(up, d.normalize());
+  };
+  return (on, from, to, dir) => {
+    g.visible = !!on;
+    if (!on) return;
+    // control: baja desde la válvula y entra a la mano por detrás de la boquilla
+    c1.copy(from).add(new THREE.Vector3(0, -0.25, 0));
+    c2.copy(to).addScaledVector(dir, -0.25).add(new THREE.Vector3(0, -0.2, 0));
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      const v = 1 - u;
+      pts[i].set(0, 0, 0).addScaledVector(from, v * v * v).addScaledVector(c1, 3 * v * v * u).addScaledVector(c2, 3 * v * u * u).addScaledVector(to, u * u * u);
+    }
+    segs.forEach((m, i) => place(m, pts[i], pts[i + 1]));
+    const end = new THREE.Vector3().copy(to).addScaledVector(dir, 0.1);
+    place(noz, to, end);
+    noz.scale.y = 1;
+    noz.scale.set(1, end.distanceTo(to) / 0.1, 1);
   };
 }

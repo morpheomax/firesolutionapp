@@ -4,7 +4,8 @@ import { ceiling, cracUnit, createFire, createPerson, detector, door, evacPace, 
 import { dataSiteColliders, roomColliders } from '../campusLayout.js';
 import { buildDataHallSite } from '../dataHallSite.js';
 import { fireHornStrobe } from '../detectionDevices.js';
-import { coverageRing, extinguisher, extinguisherSign, powderJet } from '../extinguishers.js';
+import { coverageRing, extinguisher, extinguisherSign, liveHose, powderJet } from '../extinguishers.js';
+import { reachArm } from '../../people/realHumans.js';
 import { SMOKE } from './detection.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -38,7 +39,7 @@ export const EXT = [
   ['E2', 'pqs', -9.86, -2.2, Math.PI / 2, 0.85, 'PASILLO TÉCNICO'],
   ['E3', 'co2', 3.2, -5.8, Math.PI, 0.75, 'SALA UPS'],
   ['E4', 'clean', -4.72, 2.5, Math.PI / 2, 0.85, 'SALA DE SERVIDORES'],
-  ['E5', 'clean', -9.86, 9.0, Math.PI / 2, 0.85, 'NOC'],
+  ['E5', 'clean', -8.3, 11.82, Math.PI, 0.85, 'NOC'],
   ['E6', 'pqs', 5.6, 11.82, Math.PI, 0.85, 'OFICINA'],
 ];
 const FIRE = new THREE.Vector3(8.3, 0.55, 1.6);
@@ -156,9 +157,9 @@ export function buildExtinguishers(ctx) {
   dims.add(box(0.015, top, 0.015, dimMat, 4.45, top / 2, 5.04));
   dims.add(box(0.14, 0.015, 0.015, dimMat, 4.45, top, 5.04));
   dims.add(box(0.14, 0.015, 0.015, dimMat, 4.45, 0.01, 5.04));
-  const dimTag = sign(['≤ 1,53 m'], { w: 0.3, h: 0.08, bg: '#e0f2fe', fg: '#0369a1' });
-  dimTag.position.set(4.66, top - 0.1, 5.03);
-  dimTag.rotation.y = Math.PI;
+  const dimTag = sign(['≤ 1,53 m'], { w: 0.42, h: 0.12, bg: '#e0f2fe', fg: '#0369a1' });
+  dimTag.position.set(4.72, top - 0.12, 5.03);
+  dimTag.rotation.y = -1.7; // hacia la vista de montaje
   dims.add(dimTag);
   dims.traverse((c) => (c.userData.noPick = true));
   env.add(dims);
@@ -181,6 +182,9 @@ export function buildExtinguishers(ctx) {
   const nozzleLocal = carried.userData.nozzle.clone();
   const nozzleW = new THREE.Vector3();
   const aim = new THREE.Vector3();
+  const hose = liveHose(env);
+  const gripL = carried.userData.grip.clone();
+  const outletL = carried.userData.outlet.clone();
   // repuesto que se cuelga al final
   const spareTag = sign(['RECARGADO'], { w: 0.12, h: 0.04, bg: '#dcfce7', fg: '#166534' });
   spareTag.position.set(0, 0.62, -0.09);
@@ -200,8 +204,55 @@ export function buildExtinguishers(ctx) {
   const wCum = [0];
   for (let i = 1; i < wPts.length; i++) wCum.push(wCum[i - 1] + wPts[i].distanceTo(wPts[i - 1]));
   const wTotal = wCum[wCum.length - 1];
-  const tech = createPerson(env, [[3.4, 4.2], [3.5, 4.25]], { seed: 44, vest: 'yellow', helmet: 'white', face: Math.PI });
+  const tech = createPerson(env, [[3.25, 4.4], [3.3, 4.4]], { seed: 44, vest: 'yellow', helmet: 'white', face: 0 });
   const pace = evacPace(evac);
+
+  // ── Cómo se sostiene el extintor ───────────────────────────────────────────
+  // Al caminar: colgado de la mano derecha, tomado por la manilla, con el
+  // brazo extendido. En la descarga (PASS): la mano derecha sostiene manilla y
+  // palanca a la altura de la cadera; la izquierda dirige la boquilla a la base
+  // del fuego, con la manguera libre entre la válvula y la mano.
+  const Y = new THREE.Vector3(0, 1, 0);
+  const held = { ok: false, tip: new THREE.Vector3() };
+  const v1 = new THREE.Vector3();
+  const v2 = new THREE.Vector3();
+  const v3 = new THREE.Vector3();
+  const dir = new THREE.Vector3();
+  const rotY = new THREE.Quaternion();
+  const local = (g, x, y, z, out) => out.set(x, y, z).applyAxisAngle(Y, g.rotation.y).add(g.position);
+  const holdExtinguisher = (bones, g, pass, jetOn, sweep) => {
+    const uR = bones['UpperArm.R'];
+    const lR = bones['LowerArm.R'];
+    const wR = bones['Wrist.R'];
+    const uL = bones['UpperArm.L'];
+    const lL = bones['LowerArm.L'];
+    const wL = bones['Wrist.L'];
+    if (!uR || !lR || !wR || !uL || !lL || !wL) return;
+    if (pass) g.rotation.y = Math.atan2(aim.x - g.position.x, aim.z - g.position.z);
+    g.updateMatrixWorld(true);
+    // mano derecha: manilla
+    if (pass) reachArm(uR, lR, wR, local(g, -0.2, 0.98, 0.3, v1), local(g, -0.6, 0.75, -0.1, v2));
+    else reachArm(uR, lR, wR, local(g, -0.24, 0.74, 0.04, v1), local(g, -0.35, 1.0, -0.5, v2));
+    wR.getWorldPosition(v1);
+    // la manilla queda en la palma, bajo la muñeca; la manilla apunta hacia adelante
+    const yaw = g.rotation.y - Math.PI / 2;
+    carriedBody.rotation.set(0, yaw, 0);
+    rotY.setFromAxisAngle(Y, yaw);
+    v3.copy(gripL).applyQuaternion(rotY);
+    carriedBody.position.copy(v1).add(v2.set(0, -0.07, 0)).sub(v3);
+    carriedBody.updateMatrixWorld(true);
+    held.ok = true;
+    if (!pass) return;
+    // mano izquierda: boquilla al frente, siguiendo el barrido
+    local(g, 0.06 + sweep * 0.12, 0.92, 0.55, v1);
+    reachArm(uL, lL, wL, v1, local(g, 0.55, 0.7, 0.1, v2));
+    wL.getWorldPosition(v1);
+    dir.copy(aim).sub(v1).normalize();
+    const grip = v2.copy(v1).addScaledVector(dir, 0.05);
+    const outlet = carriedBody.localToWorld(v3.copy(outletL));
+    hose(true, outlet, grip, dir);
+    held.tip.copy(grip).addScaledVector(dir, 0.1);
+  };
 
   const red = new THREE.Color(0xdc2626);
   const green = new THREE.Color(0x16a34a);
@@ -230,39 +281,46 @@ export function buildExtinguishers(ctx) {
       // trabajador: s.worker en metros a lo largo de su ruta
       const wm = s.worker ?? 0;
       const wVis = (s.workerVisible ?? 0) > 0.5;
-      worker(Math.min(0.998, wm / wTotal), t, wVis);
-      const o = worker.obj;
-      const pass = (s.pass ?? 0) > 0.5;
-      if (wVis && pass) o.rotation.y = Math.atan2(FIRE.x - o.position.x, FIRE.z - o.position.z);
-
-      // extintor E1: en su soporte, llevado, en uso o tendido en el piso
       const carry = (s.carry ?? 0) > 0.5 && wVis;
       const laid = (s.laid ?? 0) > 0.5;
+      const pass = carry && (s.pass ?? 0) > 0.5;
+      const jetOn = s.jet ?? 0;
+      // punto de ataque: base de las llamas, barriendo de lado a lado
+      const sweep = Math.sin(t * 2.4) * 0.55 * (s.sweep ?? 0);
+      aim.set(FIRE.x + sweep * 0.9, 0.3, FIRE.z + 0.45 - sweep * 0.3);
+      held.ok = false;
+      worker.obj.userData.afterPose = carry ? (bones, g) => holdExtinguisher(bones, g, pass, jetOn, sweep) : null;
+      worker(Math.min(0.998, wm / wTotal), t, wVis);
+
+      // extintor E1: en su soporte, llevado, en uso o tendido en el piso
       units[0].userData.body.visible = !carry && !laid;
       spareTag.visible = (s.spare ?? 0) > 0.5;
       carriedBody.visible = carry || laid;
-      if (carry) {
-        const ry = o.rotation.y;
-        const off = pass ? new THREE.Vector3(-0.18, 0.3, 0.36) : new THREE.Vector3(-0.3, 0.12, 0.02);
-        off.applyAxisAngle(new THREE.Vector3(0, 1, 0), ry);
+      if (carry && !held.ok) {
+        // figura simple (antes de cargar el modelo realista): junto a la mano
+        const o = worker.obj;
+        const off = new THREE.Vector3(-0.3, 0.12, 0.02).applyAxisAngle(Y, o.rotation.y);
         carriedBody.position.copy(o.position).add(off);
-        carriedBody.rotation.set(0, ry + (pass ? -Math.PI / 2 : 0), pass ? 0.12 : 0);
+        carriedBody.rotation.set(0, o.rotation.y - Math.PI / 2, 0);
       } else if (laid) {
         carriedBody.position.set(6.6, 0.09, 3.3);
         carriedBody.rotation.set(0, 0.4, Math.PI / 2);
       }
+      const hoseFree = carry && held.ok && pass;
+      carried.userData.hoseParts.forEach((m) => (m.visible = !hoseFree));
+      if (!hoseFree) hose(false);
       pin.visible = (s.pin ?? 1) > 0.5;
+      carried.userData.lever.rotation.z = jetOn > 0.5 ? 0.02 : 0.18;
       const charged = (s.charge ?? 6) > 0.5;
       carried.userData.gauge.material.color.copy(charged ? green : red);
 
-      // chorro de polvo a la base del fuego, barriendo de lado a lado
       let from = null;
-      const sweep = Math.sin(t * 2.4) * 0.55 * (s.sweep ?? 0);
-      aim.set(FIRE.x + sweep * 0.9, 0.35, FIRE.z + 0.35 - sweep * 0.3);
-      if (carry && (s.jet ?? 0) > 0.01) {
-        carriedBody.updateMatrixWorld(true);
-        from = nozzleW.copy(nozzleLocal);
-        carriedBody.localToWorld(from);
+      if (carry && jetOn > 0.01) {
+        if (held.ok && pass) from = held.tip;
+        else {
+          carriedBody.updateMatrixWorld(true);
+          from = carriedBody.localToWorld(nozzleW.copy(nozzleLocal));
+        }
       }
       jet(s.jet ?? 0, s.cloud ?? 0, t, from, aim);
 

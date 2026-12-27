@@ -156,12 +156,43 @@ export function buildFoam(ctx) {
   testT.position.set(37.0, 1.0, -1.4);
   testT.rotation.y = Math.PI / 2;
   pipeP.add(testT);
-  // línea A → cámara este (recta)
-  const lineA = [[HX, PY, 0], [31.0, PY, 0], [31.0, 2.7, 0], [29.0, 2.7, 0], [29.0, PY, 0], [RISER_X, PY, 0], [RISER_X, CH_Y - 2.0, 0]];
+  // línea A → cámara este (recta). Las dos líneas cruzan el muro del dique
+  // a baja altura, por un manguito empotrado con sello: el dique sigue
+  // estanco y la red seca no tiene puntos altos ni bajos donde quede agua.
+  const lineA = [[HX, PY, 0], [RISER_X, PY, 0], [RISER_X, CH_Y - 2.0, 0]];
   pipeP.add(pipeRun(lineA, R4, FM.red));
   // línea B → cámara oeste (rodea el estanque dentro del dique)
-  const lineB = [[HX, PY, 6], [31.0, PY, 6], [31.0, 2.7, 6], [29.0, 2.7, 6], [29.0, PY, 6], [18, PY, 6], [18, PY, 17], [-18, PY, 17], [-18, PY, 0], [-RISER_X, PY, 0], [-RISER_X, CH_Y - 2.0, 0]];
+  const lineB = [[HX, PY, 6], [18, PY, 6], [18, PY, 17], [-18, PY, 17], [-18, PY, 0], [-RISER_X, PY, 0], [-RISER_X, CH_Y - 2.0, 0]];
   pipeP.add(pipeRun(lineB, R4, FM.red));
+  // paso por el muro: manguito de acero empotrado y sello resistente al fuego en ambas caras
+  const sleeveMat = new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.5, metalness: 0.6 });
+  const sealMat = new THREE.MeshStandardMaterial({ color: 0x3f3f46, roughness: 0.9, metalness: 0 });
+  [0, 6].forEach((z) => {
+    const sl = new THREE.Mesh(new THREE.CylinderGeometry(R4 * 1.9, R4 * 1.9, D.t + 0.08, 20, 1, true), sleeveMat);
+    sl.rotation.z = Math.PI / 2;
+    sl.position.set(D.x1, PY, z);
+    pipeP.add(noPick(sl));
+    [-1, 1].forEach((sd) => {
+      const ring = new THREE.Mesh(new THREE.RingGeometry(R4 * 1.02, R4 * 1.9, 24), sealMat);
+      ring.rotation.y = Math.PI / 2;
+      ring.position.set(D.x1 + sd * (D.t / 2 + 0.041), PY, z);
+      ring.material.side = THREE.DoubleSide;
+      pipeP.add(noPick(ring));
+    });
+  });
+  const slTag = sign(['PASO DE MURO · MANGUITO SELLADO'], { w: 0.7, h: 0.09, bg: '#ffffff', fg: '#374151' });
+  slTag.position.set(D.x1 + D.t / 2 + 0.01, PY + 0.45, 3);
+  slTag.rotation.y = Math.PI / 2;
+  pipeP.add(slTag);
+  // drenaje de cada línea en su punto bajo, fuera del dique (la red va seca)
+  [0, 6].forEach((z) => {
+    pipeP.add(pipeRun([[31.3, PY, z], [31.3, 0.2, z]], R2 * 0.6, FM.red));
+    pipeP.add(noPick(box(0.07, 0.07, 0.07, FM.brass, 31.3, 0.3, z)));
+    pipeP.add(noPick(box(0.12, 0.012, 0.02, FM.yellow, 31.37, 0.3, z)));
+  });
+  const drTag = sign(['DRENAJE'], { w: 0.26, h: 0.07, bg: '#ffffff', fg: '#7f1d1d' });
+  drTag.position.set(31.3, 0.5, 6.06);
+  pipeP.add(drTag);
   // válvulas de bloqueo de cada línea, fuera del dique
   [0, 6].forEach((z) => {
     pipeP.add(noPick(cylY(R4 * 1.9, 0.26, FM.red, 32.4, PY, z, 16)).rotateZ(Math.PI / 2));

@@ -8,17 +8,18 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CAM = {
+  // cámaras dentro del recinto que muestran (o sobre los muros en corte a 2,6 m)
   overview: [[17, 15, 22], [0.5, 1.5, 1]],
   plan: [[2, 34, 14], [0.5, 0, 1]],
-  corridor: [[4.9, 2.9, 2.9], [4.0, 1.2, 5.0]],
-  mount: [[3.2, 2.0, 3.3], [4.2, 1.1, 5.0]],
-  ups: [[1.6, 3.1, -8.6], [3.2, 1.1, -5.8]],
-  server: [[-2.6, 2.4, 3.0], [-4.7, 1.2, 2.5]],
-  noc: [[-6.8, 2.6, 8.0], [-9.86, 1.2, 9.0]],
-  office: [[4.0, 2.6, 9.6], [5.6, 1.2, 11.8]],
-  storage: [[3.6, 3.4, 6.2], [8.0, 1.0, 2.0]],
-  pass: [[10.4, 3.0, 5.4], [7.5, 0.7, 2.6]],
-  fetch: [[6.4, 3.3, 7.2], [4.6, 0.9, 4.4]],
+  corridor: [[5.6, 1.9, 3.95], [4.0, 1.45, 5.1]],
+  mount: [[1.9, 1.35, 4.0], [4.2, 0.8, 5.1]],
+  ups: [[1.6, 2.5, -8.6], [3.2, 1.15, -5.8]],
+  server: [[-2.6, 2.1, 3.0], [-4.7, 1.25, 2.5]],
+  noc: [[-7.0, 2.0, 9.4], [-8.3, 1.25, 11.8]],
+  office: [[4.2, 2.0, 9.9], [5.6, 1.25, 11.8]],
+  storage: [[4.2, 3.4, 4.3], [8.0, 0.8, 2.0]],
+  fetch: [[9.4, 2.3, 4.5], [4.6, 1.0, 4.6]],
+  pass: [[10.4, 2.9, 4.9], [7.6, 0.8, 2.6]],
   assembly: [[-4, 9, 46], [-12, 0.5, 34]],
   site: [[20, 24, 32], [-1, 0, 2]],
 };
@@ -382,7 +383,7 @@ export const extinguishersSim = {
         k(CAM.mount[0], CAM.mount[1], 'Altura de montaje', 'Parte superior a ≤ 1,53 m si pesa hasta 18 kg.', 'abcExtinguishers'),
         k(CAM.ups[0], CAM.ups[1], 'E3 · CO₂', 'Sala UPS: fuegos eléctricos, sin residuo.', 'co2Extinguisher'),
         k(CAM.server[0], CAM.server[1], 'E4 · Agente limpio', 'Sala de servidores: sin residuo, no daña equipos.', 'cleanExtinguishers'),
-        k(CAM.noc[0], CAM.noc[1], 'E5 · Agente limpio', 'NOC, junto a la central de alarma.', 'cleanExtinguishers'),
+        k(CAM.noc[0], CAM.noc[1], 'E5 · Agente limpio', 'NOC, junto a la central de alarma y la salida.', 'cleanExtinguishers'),
         k(CAM.office[0], CAM.office[1], 'E6 · PQS ABC', 'Oficina, cerca del acceso principal.', 'abcExtinguishers', 2.8),
       ],
     },

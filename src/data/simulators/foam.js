@@ -65,7 +65,7 @@ const components = {
     name: { es: 'Red de solución de espuma' },
     nfpa: ['NFPA 11', 'NFPA 24'],
     function: { es: 'Lleva la solución desde el proporcionador hasta las dos cámaras, los monitores y los gabinetes de manguera.' },
-    description: { es: 'Acero al carbono pintado rojo sobre durmientes. Un colector de 6" corre a lo largo de la casa de espuma; de él salen dos líneas de 4", una por cámara, cada una con su válvula de bloqueo fuera del dique. La línea B rodea el estanque y es más larga: la placa orificio de cada generador iguala los caudales. Al pie de cada montante hay una junta flexible por el asentamiento del estanque, y una conexión de prueba permite lavar y probar sin descargar en el estanque.' },
+    description: { es: 'Acero al carbono pintado rojo sobre durmientes. Un colector de 6" corre a lo largo de la casa de espuma; de él salen dos líneas de 4", una por cámara, cada una con su válvula de bloqueo fuera del dique. La línea B rodea el estanque y es más larga: la placa orificio de cada generador iguala los caudales. Las líneas cruzan el muro del dique a baja altura por un manguito de acero empotrado, con un sello resistente al fuego entre el manguito y la cañería: así el dique sigue estanco y la cañería puede moverse si el terreno se asienta. Van sin puntos altos ni bajos, con una leve pendiente hacia una válvula de drenaje fuera del dique, porque la red queda seca después del diluvio. Al pie de cada montante hay una junta flexible por el asentamiento del estanque, y una conexión de prueba permite lavar y probar sin descargar en el estanque.' },
   },
   chambers: {
     shortLabel: 'Cámaras',
@@ -143,7 +143,7 @@ const steps = [
     camera: CAM.piping,
     focus: 'solutionPiping',
     title: { es: 'Red de solución' },
-    text: { es: 'Desde el proporcionador sale el colector de 6" y de él las dos líneas de 4". Cruzan el muro del dique por arriba, con sus válvulas de bloqueo afuera, y corren sobre durmientes hasta el pie del estanque. La línea B rodea el estanque hasta la cámara oeste. Al pie de cada montante va una junta flexible y el montante sube por la virola en ménsulas.' },
+    text: { es: 'Desde el proporcionador sale el colector de 6" y de él las dos líneas de 4". Cruzan el muro del dique a baja altura por manguitos sellados, que mantienen el dique estanco, con sus válvulas de bloqueo y drenajes afuera, y corren sobre durmientes hasta el pie del estanque. La línea B rodea el estanque hasta la cámara oeste. Al pie de cada montante va una junta flexible y el montante sube por la virola en ménsulas.' },
     nfpa: ['NFPA 11 · cañerías'],
     install: [{ id: 'solutionPiping', style: 'build' }],
   },

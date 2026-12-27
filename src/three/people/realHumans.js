@@ -157,7 +157,10 @@ function buildHuman({ seed, vest, helmet, outfit }) {
     a.time = ((time % a.getClip().duration) + a.getClip().duration) % a.getClip().duration;
     mixer.update(0);
   };
-  return { model, show };
+  const bones = {};
+  // el cargador glTF quita los puntos de los nombres (UpperArm.R → UpperArmR)
+  ['UpperArm.L', 'LowerArm.L', 'Wrist.L', 'UpperArm.R', 'LowerArm.R', 'Wrist.R', 'Chest'].forEach((n) => (bones[n] = model.getObjectByName(n) ?? model.getObjectByName(n.replace('.', ''))));
+  return { model, show, bones };
 }
 
 /**
@@ -179,16 +182,21 @@ export function attachRealHuman(g, parts, opts) {
     const clips = clipsFor(opts.outfit);
     const walkDur = clips.walk?.duration ?? 1;
     const runDur = clips.run?.duration ?? 1;
+    // afterPose(bones, g): ajuste de brazos sobre la animación (sostener un equipo)
+    const after = () => g.userData.afterPose?.(human.bones, g);
+    g.userData.bones = human.bones;
     g.userData.pose = (phase, amount = 1) => {
       if (seated) return proc.pose(phase, amount);
       const cyc = phase / (Math.PI * 2);
       if (amount > 1.05) human.show('run', cyc * runDur);
       else human.show('walk', cyc * walkDur);
+      after();
     };
     g.userData.idle = (t) => {
       if (seated) return proc.idle(t);
-      const checking = Math.sin(t * 0.21 + opts.seed) > 0.8;
+      const checking = !g.userData.afterPose && Math.sin(t * 0.21 + opts.seed) > 0.8;
       human.show(checking && clips.interact ? 'interact' : 'idle', t);
+      after();
     };
     g.userData.pose(0, 0.0001);
   };
@@ -203,4 +211,57 @@ export function attachRealHuman(g, parts, opts) {
     pending.add(upgrade);
     load();
   }
+}
+
+// ── Ajuste de brazos (IK de dos huesos) ──────────────────────────────────────
+const _a = new THREE.Vector3();
+const _b = new THREE.Vector3();
+const _c = new THREE.Vector3();
+const _q = new THREE.Quaternion();
+const _qw = new THREE.Quaternion();
+const _qp = new THREE.Quaternion();
+
+/** Gira `bone` para que su hijo `child` apunte hacia `target` (mundo). */
+export function aimBone(bone, child, target) {
+  bone.getWorldPosition(_a);
+  child.getWorldPosition(_b);
+  _b.sub(_a).normalize();
+  _c.copy(target).sub(_a).normalize();
+  _q.setFromUnitVectors(_b, _c);
+  bone.getWorldQuaternion(_qw);
+  _qw.premultiply(_q);
+  bone.parent.getWorldQuaternion(_qp);
+  bone.quaternion.copy(_qp.invert().multiply(_qw));
+  bone.updateMatrixWorld(true);
+}
+
+const _s = new THREE.Vector3();
+const _e = new THREE.Vector3();
+const _w = new THREE.Vector3();
+const _d = new THREE.Vector3();
+const _p = new THREE.Vector3();
+const _t = new THREE.Vector3();
+
+/**
+ * Lleva la muñeca de un brazo (upper → lower → wrist) a `target` (mundo),
+ * con el codo hacia `pole` (punto en mundo). Ajusta el giro de la mano para
+ * que el dorso siga al antebrazo.
+ */
+export function reachArm(upper, lower, wrist, target, pole) {
+  upper.getWorldPosition(_s);
+  lower.getWorldPosition(_e);
+  wrist.getWorldPosition(_w);
+  const a = _s.distanceTo(_e);
+  const b = _e.distanceTo(_w);
+  _d.copy(target).sub(_s);
+  const len = Math.min(Math.max(_d.length(), Math.abs(a - b) + 1e-3), a + b - 1e-3);
+  _d.normalize();
+  _t.copy(_s).addScaledVector(_d, len);
+  const along = (a * a + len * len - b * b) / (2 * len);
+  const h = Math.sqrt(Math.max(0, a * a - along * along));
+  _p.copy(pole).sub(_s);
+  _p.addScaledVector(_d, -_p.dot(_d)).normalize();
+  const elbow = _e.copy(_s).addScaledVector(_d, along).addScaledVector(_p, h);
+  aimBone(upper, lower, elbow);
+  aimBone(lower, wrist, _t);
 }

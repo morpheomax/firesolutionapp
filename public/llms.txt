@@ -660,7 +660,7 @@ Línea de tiempo interactiva en la misma página:
 - Proporcionador: Venturi en la cañería principal que mezcla el concentrado con el agua en la proporción correcta en todo el rango de caudales.
 - Válvula de diluvio: Mantiene seca la red de solución y la abre al disparar, en forma manual o remota.
 - Válvula de bloqueo: OS&Y o mariposa supervisada, sellada abierta, aguas arriba del diluvio.
-- Red de solución: Cañería de acero desde el proporcionador hasta cada salida, con válvulas de bloqueo fuera del dique y juntas flexibles al pie de los montantes.
+- Red de solución: Cañería de acero desde el proporcionador hasta cada salida, con válvulas de bloqueo fuera del dique y juntas flexibles al pie de los montantes. Cruza el muro del dique por un manguito sellado y tiene drenaje en sus puntos bajos.
 - Cámaras de espuma tipo II: Generador aspirante con placa orificio, cámara con sello de vapor frangible y deflector interior.
 - Monitores y gabinetes de manguera: Protección suplementaria para derrames en el dique y fuegos pequeños.
 - Detección y alarma: Detectores de llama o de temperatura, pulsadores y sirenas, con aviso a la sala de control.
@@ -684,6 +684,7 @@ Línea de tiempo interactiva en la misma página:
 - Reserva de concentrado: Para la mayor demanda individual, las mangueras suplementarias y el llenado de la cañería. Se exige reserva adicional si la reposición no es inmediata. (NFPA 11)
 - Pruebas de aceptación: Lavado, prueba hidrostática a 13,8 bar por 2 h, prueba de proporcionamiento y prueba de descarga con medición de expansión y drenaje. (NFPA 11)
 - Dique: Capacidad al menos igual al volumen del estanque más grande que contiene. (NFPA 30)
+- Cañerías que cruzan el dique: Se permite atravesar el muro si el paso se diseña para no transmitir esfuerzos por asentamiento o fuego y el dique sigue estanco: manguito empotrado con sello resistente al fuego. Pasar por encima se usa en diques de tierra o existentes, con drenaje en los puntos bajos. (NFPA 30)
 
 ### Seguridad
 - Nunca lanzar agua a chorro directo sobre un estanque de combustible en llamas: puede provocar un rebalse violento.
