@@ -437,6 +437,26 @@
       "source": "src/three/hazards/engine.js",
       "target": "src/three/hazards/kit.js",
       "relation": "PERSON_PATHS + colliders exposed as window.__hz with ?debug for the path check"
+    },
+    {
+      "source": "src/data/simulators/sprinklers.js",
+      "target": "src/three/hazards/scenarios/sprinklers.js",
+      "relation": "sprinkler (NFPA 13) timeline drives the wet-system scenario (scenario 'sprinklers', slot serverHall)"
+    },
+    {
+      "source": "src/three/hazards/scenarios/sprinklers.js",
+      "target": "src/three/hazards/sprinklers.js",
+      "relation": "real-size sprinkler heads, riser, FDC, gong, inspector's test, spare cabinet, pipe network with hangers and sway braces, spray/wet floor/bulb burst effects"
+    },
+    {
+      "source": "src/data/guides/rociadores.js",
+      "target": "src/data/guides/index.js",
+      "relation": "sprinkler guide registered first in the guides list"
+    },
+    {
+      "source": "src/three/hazards/audio.js",
+      "target": "src/three/hazards/engine.js",
+      "relation": "gong channel (water motor gong) fed by s.gong; spray/itc/drain feed the mist channel"
     }
   ],
   "modules": [
@@ -485,7 +505,7 @@
     "Agregar un tramo visible de red de rociadores y distribucion de bodega sobre la misma base de datos.",
     "Incorporar modulo de FK-5-1-12 de baja presion para datacenter.",
     "Incorporar modulo de CO2 de alta presion para datacenter.",
-    "Rociadores (NFPA 13) con guía y simulador propio."
+    "Sistema de rociadores seco o de preacción y sistemas de montantes y mangueras (NFPA 14)."
   ],
   "maintenanceRule": "Actualizar este grafo cuando cambien rutas, modulos, fuentes de datos o el alcance educativo principal."
 }

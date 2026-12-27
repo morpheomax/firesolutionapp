@@ -3,7 +3,8 @@
 // (sin archivos). Prioridad: que se entienda. El ambiente es casi silencioso y
 // cada fuente suena solo cuando corresponde: zumbido de sala, grupo diésel,
 // turbina, fuego (chasquidos + rugido grave), alarma temporal-3, tono de
-// pre-descarga, sirena neumática, descarga de gas y rocío de niebla. Todo se
+// pre-descarga, sirena neumática, descarga de gas, rocío de niebla o de un
+// rociador y campana hidráulica. Todo se
 // atenúa con la distancia a la cámara y pasa por un compresor/limitador.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -64,7 +65,14 @@ export function createHazardAudio() {
     const gas = chan(pink().connect(filt('highpass', 120)).connect(filt('lowpass', 1600, 0.5)));
     // niebla / rocío: siseo suave
     const mist = chan(pink().connect(filt('bandpass', 4200, 0.6)));
-    n = { wind, hum, diesel, turbine, fire, horn, pre, siren, gas, mist };
+    // campana hidráulica de rociadores: golpes rápidos sobre una campana
+    // (dos parciales inarmónicos con trémolo suave, sin chasquidos)
+    const gIn = gain(0.5);
+    osc('sine', 9.5).connect(gain(0.5)).connect(gIn.gain);
+    osc('sine', 1180).connect(gain(0.6)).connect(gIn);
+    osc('sine', 2950).connect(gain(0.22)).connect(gIn);
+    const gong = chan(gIn.connect(filt('lowpass', 3600)));
+    n = { wind, hum, diesel, turbine, fire, horn, pre, siren, gas, mist, gong };
     return true;
   }
 
@@ -105,6 +113,7 @@ export function createHazardAudio() {
       set(n.siren, 0.12 * m.siren * far, 0.05);
       set(n.gas, 0.45 * m.gas * a, 0.2);
       set(n.mist, 0.16 * m.mist * a, 0.2);
+      set(n.gong, 0.07 * (m.gong ?? 0) * far, 0.05);
     },
     dispose() {
       ctx?.close();

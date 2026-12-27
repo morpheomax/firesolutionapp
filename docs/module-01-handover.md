@@ -370,6 +370,20 @@
   - The worker now really holds the extinguisher: `realHumans.js` exposes arm bones (`UpperArm`, `LowerArm`, `Wrist`; the glTF loader strips the dots from bone names) and an `afterPose(bones, g)` hook, plus `aimBone` and `reachArm` (two-bone IK). Walking: the unit hangs from the right hand by its handle. PASS: the right hand holds handle and lever at hip height, the left hand aims the nozzle at the base of the fire, `liveHose` follows the hand, and the jet leaves from the nozzle.
   - Service worker `fireapp-v10`.
 
+## Revision 18 (2026-12-27) — automatic sprinklers (NFPA 13)
+
+- **Sprinklers** (`rociadores`): guide `src/data/guides/rociadores.js`, sim `src/data/simulators/sprinklers.js` (scenario `sprinklers`, slot `serverHall`, `minDistance: 0.2` so the camera can get close to a sprinkler), builder `scenarios/sprinklers.js`, parts `src/three/hazards/sprinklers.js`.
+  - Sprinkler heads modelled to real size from catalogue geometry (no brands): ½" thread, hex body, orifice with cap and seal, two-arm frame meeting at the boss, load screw, toothed deflector (upright curls down, pendent flat, sidewall plate), glass bulb with red liquid and an air bubble (3 mm quick response, 5 mm standard). The array is instanced (4 meshes per finish); the operating head is a separate group.
+  - Wet system in the data building: riser in the west technical corridor (flange from the underground, OS&Y with tamper and a horizontal stem, alarm check valve with trim, retard chamber, alarm pressure switch, 2" main drain to the outside, vane flow switch, flexible coupling, FDC tie-in with check valve and ball drip), FDC (flush siamese with caps and chains) and water motor gong on the outside west wall, spare cabinet with 6 heads and the wrench, hydraulic placard.
+  - Tree network: 3" feed main along the west wall fed by the riser, two cross mains (north z −6.2, south z 5.8) reducing to 2½", branch lines 1¼"→1" with threaded tees and caps, 50 upright heads 12 cm below the slab with frame arms parallel to the branch line. Clevis hangers with ⅜" rods, lateral, longitudinal and four-way sway braces. Inspector's test at the most remote point (office, east wall) with sight glass, valve at 1.6 m and K80 orifice, discharging outside.
+  - Hazards: light (office, NOC, dining room, corridors; QR), OH1 (UPS room), OH2 (cardboard storeroom; standard response). Coverage overlay per head (`cover`). The server room keeps its clean agent system and has no sprinklers in this example (the guide says a real project defines it with the AHJ).
+  - 24 steps: design and installation (9), acceptance tests and NFPA 25 (6: flushing, hydrostatic 13.8 bar 2 h, inspector's test with alarm before 90 s, main drain 5.5 → 4.6 bar, valve supervision, certificate), fire in the storeroom (8: ignition, smoke alarm and evacuation, bulb reaches 68 °C and bursts, one head controls the fire while neighbours stay below 68 °C, flow switch and gong, fire department, shut and drain, replace the head from the cabinet with a ladder, put back in service).
+  - Effects: `sprinklerSpray` (drops, soft mist and two umbrella-shaped water curtain cones with falling streaks, transparent near the deflector), `wetFloor`, `bulbBurst` (glass shards, cap and seal fall). HUD: gas under the slab, bulb and neighbour temperature with the 68 °C mark, riser pressure, flow, inspector's test timer.
+  - Sound: new water motor gong channel in `audio.js`; the spray, inspector's test and drain use the mist channel.
+- Shared improvement: the storeroom stacks in `dataHallSite.js` are now real cardboard boxes (2–3 layers of 4, instanced with tint variation) on wooden pallets; before they were white blocks partly sunk in the floor. Footprints are unchanged.
+- `engine.js`: `controls.minDistance = sim.minDistance ?? 1`.
+- Service worker `fireapp-v11`.
+
 ## Pending (next session)
 - After deploying, check in GA4 → Reports → Realtime that visits arrive (`G-SCP3PP9VKL`).
 
@@ -382,7 +396,7 @@
 - Specialist review of the hazard simulator sequences and example values; performance check on real phones.
 - Visual check on a real device of the new clean agent piping and the CO₂ electrical room. Regenerate `public/images/og-co2.jpg`, which still shows the genset room.
 - Specialist review of the CO₂ electrical room values and the clean agent piping rules against the listed design manuals (10 or 15 diameters, split limits). Manuals may be used internally; they are never cited on the site.
-- Specialist review of foam values (rates, times, outlets, concentrate reserve) and of the extinguisher distribution tables and maintenance intervals. Specialist review of the kitchen system values (nozzle heights, link ratings, flow numbers). Check the realistic people on real phones (5 skinned models, ~2 MB, lazy-loaded).
+- Specialist review of foam values (rates, times, outlets, concentrate reserve) and of the extinguisher distribution tables and maintenance intervals. Specialist review of the kitchen system values (nozzle heights, link ratings, flow numbers). Specialist review of the sprinkler guide values (densities, coverage, hose allowances, NFPA 25 intervals) and of the hydraulic placard example. Check the realistic people on real phones (5 skinned models, ~2 MB, lazy-loaded).
 
 ## Known Remaining Gaps
 
@@ -394,7 +408,7 @@
 
 ## Recommended Next Module
 
-- Sprinklers (NFPA 13) as their own guide + simulator. Foam and extinguishers are done.
+- Sprinklers are done. Possible next: dry or preaction sprinkler system, standpipes and hose systems (NFPA 14).
 
 ## Resume Notes
 

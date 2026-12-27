@@ -138,14 +138,31 @@ export function buildDataHallSite(ctx, { cut: cutH = 1.2 } = {}) {
   B(1.4, 0.36, 0.03, new THREE.MeshBasicMaterial({ map: plan }), -8.9, 1.6, 1.3);
 
   // bodega de repuestos al este de la sala
+  // rumas de cajas de cartón (2 o 3 corridas de 4 cajas) sobre pallets de madera
+  const boxM = [];
+  const boxC = [];
+  const palletM = [];
+  const tint = new THREE.Color();
   for (let i = 0; i < 6; i++) {
-    const h = 1.0 + rand(i, 3) * 0.6;
+    const layers = rand(i, 3) > 0.45 ? 3 : 2;
     const x = -4.6 + (i % 3) * 1.2;
     const z = -5.6 + Math.floor(i / 3) * 1.4 + 1.0;
-    B(1.1, h, 1.1, M.cardboard, x, 0.6, z);
+    palletM.push(new THREE.Matrix4().makeTranslation(x, 0.065, z));
+    for (let l = 0; l < layers; l++)
+      for (let q = 0; q < 4; q++) {
+        const bx = x + (q % 2 ? 0.275 : -0.275);
+        const bz = z + (q < 2 ? -0.275 : 0.275);
+        boxM.push(new THREE.Matrix4().makeTranslation(bx, 0.13 + 0.2 + l * 0.4, bz));
+        boxC.push(tint.setHSL(0.08 + rand(i * 12 + l * 4 + q, 5) * 0.02, 0.42, 0.46 + rand(i * 12 + l * 4 + q, 6) * 0.08).clone());
+      }
     // cajas sueltas reales sobre algunas rumas
-    if (i % 2 === 0) placeProp(g, 'cardboard-box', { x: x + 0.15, y: 0.6 + h / 2, z: z - 0.1, ry: rand(i, 7) * 1.2 });
+    if (i % 2 === 0) placeProp(g, 'cardboard-box', { x: x + 0.15, y: 0.13 + layers * 0.4, z: z - 0.1, ry: rand(i, 7) * 1.2 });
   }
+  const boxes = instanced(new THREE.BoxGeometry(0.53, 0.39, 0.53), std(0xffffff, 0.9, 0), boxM);
+  boxC.forEach((c, k) => boxes.setColorAt(k, c));
+  boxes.instanceColor.needsUpdate = true;
+  add(boxes);
+  add(instanced(new THREE.BoxGeometry(1.12, 0.13, 1.12), M.pallet, palletM));
   // estanterías metálicas reales (CC0) de 1,1 × 0,5 × 2,1 m; el bloque es el respaldo
   const rack = B(0.5, 2.0, 3.8, M.structure, -1.6, 1.0, -4.2);
   let racks = 0;

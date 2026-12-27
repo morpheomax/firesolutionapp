@@ -1,7 +1,7 @@
 {
   "name": "FireSolutions Academy · Sistemas contra incendio NFPA",
   "short_name": "FireApp",
-  "description": "Sistemas contra incendio NFPA explicados paso a paso y con simuladores 3D: Bombeo contra incendio, Agente limpio FK-5-1-12, Agente limpio HFC-227ea, Dióxido de carbono (CO₂), Gases inertes IG-541 / IG-55, Detección y alarma, Agua nebulizada, Espuma para inflamables, Cocinas comerciales, Extintores portátiles.",
+  "description": "Sistemas contra incendio NFPA explicados paso a paso y con simuladores 3D: Bombeo contra incendio, Rociadores automáticos, Agente limpio FK-5-1-12, Agente limpio HFC-227ea, Dióxido de carbono (CO₂), Gases inertes IG-541 / IG-55, Detección y alarma, Agua nebulizada, Espuma para inflamables, Cocinas comerciales, Extintores portátiles.",
   "lang": "es-CL",
   "dir": "ltr",
   "start_url": "/?source=pwa",
@@ -51,6 +51,13 @@
       "type": "image/png",
       "form_factor": "wide",
       "label": "Simulador 3D de la caseta de bombas y la bodega"
+    },
+    {
+      "src": "/images/og-rociadores.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Simulador 3D: Rociadores automáticos"
     },
     {
       "src": "/images/og-fk-5-1-12.jpg",
@@ -129,6 +136,17 @@
       ]
     },
     {
+      "name": "Simulador 3D: Rociadores automáticos",
+      "short_name": "Rociadores automáticos",
+      "url": "/sistemas/rociadores/#simulador",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Simulador 3D: Agente limpio FK-5-1-12",
       "short_name": "Agente limpio FK-5-1-12",
       "url": "/sistemas/fk-5-1-12/#simulador",
@@ -187,17 +205,6 @@
       "name": "Simulador 3D: Agua nebulizada",
       "short_name": "Agua nebulizada",
       "url": "/sistemas/agua-nebulizada/#simulador",
-      "icons": [
-        {
-          "src": "/icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Simulador 3D: Espuma para inflamables",
-      "short_name": "Espuma para inflamables",
-      "url": "/sistemas/espuma/#simulador",
       "icons": [
         {
           "src": "/icons/icon-192.png",

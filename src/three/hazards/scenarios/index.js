@@ -5,6 +5,7 @@ import { buildExtinguishers } from './extinguishers.js';
 import { buildKitchen } from './kitchen.js';
 import { buildFk5112, buildHfc227ea, buildIg541 } from './serverRoom.js';
 import { buildWaterMist } from './waterMist.js';
+import { buildSprinklers } from './sprinklers.js';
 
 // Constructores de escena por tipo de simulador (sim.scenario).
 export const SCENARIOS = {
@@ -17,6 +18,7 @@ export const SCENARIOS = {
   kitchen: buildKitchen,
   foam: buildFoam,
   extinguishers: buildExtinguishers,
+  sprinklers: buildSprinklers,
 };
 
 /** Escenarios de sala de servidores con agente limpio (sitio compacto del edificio de datos). */

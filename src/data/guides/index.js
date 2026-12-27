@@ -8,6 +8,7 @@ import deteccionAlarma from './deteccion-alarma.js';
 import cocinasComerciales from './cocinas-comerciales.js';
 import espuma from './espuma.js';
 import extintores from './extintores.js';
+import rociadores from './rociadores.js';
 
-export const guides = [fk5112, hfc227ea, gasesInertes, co2, aguaNebulizada, deteccionAlarma, espuma, cocinasComerciales, extintores];
+export const guides = [rociadores, fk5112, hfc227ea, gasesInertes, co2, aguaNebulizada, deteccionAlarma, espuma, cocinasComerciales, extintores];
 export const guidesBySlug = Object.fromEntries(guides.map((g) => [g.slug, g]));

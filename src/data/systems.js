@@ -33,6 +33,15 @@ export const systems = [
     standards: ['nfpa-20', 'nfpa-22', 'nfpa-24', 'nfpa-13', 'nfpa-72', 'nfpa-25'],
   },
   {
+    slug: 'rociadores',
+    status: 'simulator',
+    category: 'water',
+    name: 'Rociadores automáticos',
+    tagline: 'Sistema húmedo: montante, red en árbol y rociadores montantes.',
+    summary: 'Rociadores K80 de ampolla, montante con válvula de alarma, conexión de bomberos, prueba del inspector y arriostramiento sísmico; solo opera el rociador que está sobre el fuego.',
+    standards: ['nfpa-13', 'nfpa-24', 'nfpa-25', 'nfpa-72'],
+  },
+  {
     slug: 'fk-5-1-12',
     status: 'simulator',
     category: 'gas',

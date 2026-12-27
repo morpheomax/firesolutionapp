@@ -89,7 +89,7 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.maxPolarAngle = Math.PI / 2.05;
-  controls.minDistance = 1;
+  controls.minDistance = sim.minDistance ?? 1;
   controls.maxDistance = 150;
   controls.screenSpacePanning = true;
   controls.update();
@@ -436,7 +436,8 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
       pre: s.panel === 'predischarge',
       siren: (s.siren ?? 0) > 0.5 ? 1 : 0,
       gas: s.panel === 'discharge' && (s.discharge ?? 1) < 0.999 && (s.discharge ?? 0) > 0.001 ? 1 : 0,
-      mist: Math.max(s.mist ?? 0, (s.flush ?? 0) * 0.5, (s.chamberFlow ?? 0) * 0.5, (s.monitorJet ?? 0) * 0.7),
+      gong: (s.gong ?? 0) > 0.5 ? 1 : 0,
+      mist: Math.max(s.mist ?? 0, (s.spray ?? 0) * 0.9, (s.itc ?? 0) * 0.25, (s.drain ?? 0) * 0.4, (s.flush ?? 0) * 0.5, (s.chamberFlow ?? 0) * 0.5, (s.monitorJet ?? 0) * 0.7),
     });
 
     if (hoverPending) {
