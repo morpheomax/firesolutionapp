@@ -357,7 +357,16 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
   // Cielo/techo desmontable
   const roofs = [];
   scene.traverse((c) => c.userData.isToggleRoof && roofs.push(c));
-  const applyRoof = () => roofs.forEach((c) => (c.visible = st.roof));
+  // Un cielo oculto se ve igual cuando la cámara está debajo de él, dentro de su planta
+  // (desde el interior del recinto se ve el cielo; desde arriba, la red que hay sobre él).
+  const roofBoxes = roofs.map((c) => new THREE.Box3().setFromObject(c));
+  const roofFor = (c, i) => {
+    if (st.roof) return true;
+    const b = roofBoxes[i];
+    const p = camera.position;
+    return p.y < b.min.y && p.x > b.min.x && p.x < b.max.x && p.z > b.min.z && p.z < b.max.z;
+  };
+  const applyRoof = () => roofs.forEach((c, i) => (c.visible = roofFor(c, i)));
 
   // ── Bucle ──────────────────────────────────────────────────────────────────
   const timer = new THREE.Timer();
@@ -402,6 +411,7 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
     }
     lastState = s;
     scenario.update(s, elapsed, dt, { mode: st.mode, local, stepTime: st.time });
+    if (!st.roof && roofs.length) applyRoof();
 
     if (st.nav === 'walk') walker.update(dt);
     if (st.nav === 'tour') {
@@ -654,6 +664,6 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
     },
   };
   if (import.meta.env?.DEV && typeof window !== 'undefined') window.__hzViewer = { api, camera, controls, components, scene, st };
-  if (typeof window !== 'undefined' && /** @type {any} */ (window).__hz) /** @type {any} */ (window).__hz.api = api; // ?debug: saltar en la línea de tiempo
+  if (typeof window !== 'undefined' && /** @type {any} */ (window).__hz) /** @type {any} */ (window).__hz.api = api; /** @type {any} */ (window).__hz.scene = scene; // ?debug: saltar en la línea de tiempo
   return api;
 }

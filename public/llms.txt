@@ -10,6 +10,8 @@
 ### Sistemas base agua
 - [Bombeo contra incendio](https://fireapp.innext.cl/sistemas/bombeo-contra-incendio/) (Simulador 3D; NFPA 20 (2025), NFPA 22 (2023), NFPA 24 (2025), NFPA 13 (2025), NFPA 72 (2025), NFPA 25 (2026)): Cómo se instala, se prueba y se activa una caseta de bombas NFPA 20 con bomba eléctrica, diésel y jockey para un centro de distribución.
 - [Rociadores automáticos](https://fireapp.innext.cl/sistemas/rociadores/) (Simulador 3D; NFPA 13 (2025), NFPA 24 (2025), NFPA 25 (2026), NFPA 72 (2025)): Rociadores K80 de ampolla, montante con válvula de alarma, conexión de bomberos, prueba del inspector y arriostramiento sísmico; solo opera el rociador que está sobre el fuego.
+- [Rociadores de acción previa](https://fireapp.innext.cl/sistemas/accion-previa/) (Simulador 3D; NFPA 13 (2025), NFPA 72 (2025), NFPA 25 (2026), NFPA 75 (2024)): Sala de servidores con preacción de simple enclavamiento: válvula de diafragma con solenoide, aire de supervisión, rociadores colgantes secos, red con pendiente y detección por cruce de zonas.
+- [Montantes y mangueras](https://fireapp.innext.cl/sistemas/montantes/) (Simulador 3D; NFPA 14 (2027), NFPA 13 (2025), NFPA 24 (2025), NFPA 25 (2026), NFPA 72 (2025)): Edificio de oficinas de 6 pisos con montante combinado de 150 mm: válvulas de manguera en la escalera, siamesa, control de rociadores por piso y cabezal de prueba en la cubierta.
 - [Agua nebulizada](https://fireapp.innext.cl/sistemas/agua-nebulizada/) (Simulador 3D; NFPA 750 (2027)): Agua a presión que sale en gotas muy finas: enfría, desplaza oxígeno junto a la llama y bloquea el calor radiante usando una fracción del agua de un rociador.
 
 ### Agentes limpios y gases
@@ -230,6 +232,182 @@ Línea de tiempo interactiva en la misma página:
 - Preacción: Red seca que se llena solo si la detección confirma el incendio. Para salas sensibles al agua.
 - Diluvio: Rociadores abiertos y válvula de diluvio: todos descargan a la vez. Para riesgos de propagación muy rápida.
 - Nota: Cada rociador debe estar listado para su uso, y se instala según su hoja de datos: tipo, factor K, temperatura, respuesta y posición.
+
+## Rociadores de acción previa — guía técnica (https://fireapp.innext.cl/sistemas/accion-previa/)
+
+Un sistema de preacción es una red de rociadores que permanece seca, con aire a baja presión, hasta que la detección confirma un incendio. Recién entonces se abre la válvula y el agua llena la cañería; y, como en cualquier sistema de rociadores, solo descarga el rociador que se calienta. Se usa donde una descarga accidental sería muy costosa: salas de servidores, archivos, museos y cámaras de frío.
+
+- Norma: NFPA 13 (detección: NFPA 72; mantenimiento: NFPA 25)
+- Aire de supervisión: ≈ 1,4 bar (según el listado)
+- Pendiente: Ramales 4 mm/m; matrices 2 mm/m
+- Prueba de aire: 2,8 bar, 24 h, pérdida ≤ 0,1 bar
+
+### Simulador 3D (Rociadores de preacción en la sala de servidores)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Por qué preacción en una sala de servidores (NFPA 13 · sistemas de preacción, NFPA 75)
+2. Riesgo, cobertura y ubicación de los rociadores (NFPA 13 · cobertura y separación, NFPA 13 · cálculo hidráulico)
+3. Montante: válvula OS&Y y válvula de preacción (NFPA 13 · válvulas de preacción, NFPA 24 · red enterrada)
+4. El trim: cómo se mantiene cerrada la válvula (NFPA 13 · válvulas de preacción, Manual del conjunto listado)
+5. Compresor y mantención de aire (NFPA 13 · aire de supervisión, NFPA 72 · señales de supervisión)
+6. Matrices sobre el cielo, con pendiente hacia el montante (NFPA 13 · drenaje de sistemas secos y de preacción, NFPA 13 · colgadores)
+7. Ramales sobre los pasillos (NFPA 13 · cañerías, NFPA 13 · drenaje)
+8. Rociadores colgantes secos (NFPA 13 · rociadores secos, NFPA 13 · rociadores en sistemas de preacción)
+9. Detección por cruce de zonas y panel de liberación (NFPA 72 · funciones de liberación, NFPA 75)
+10. Prueba del inspector fuera de la sala (NFPA 13 · conexión de prueba)
+11. Prueba hidrostática (NFPA 13 · pruebas de aceptación)
+12. Prueba de hermeticidad con aire (NFPA 13 · prueba de aire)
+13. Rociador dañado: supervisión, no agua (NFPA 13 · aire de supervisión, NFPA 72 · señales de supervisión)
+14. Prueba de disparo con la detección (NFPA 13 · pruebas de aceptación, NFPA 72 · pruebas de liberación)
+15. Inspección, prueba y mantenimiento (NFPA 25) (NFPA 25 · preacción y diluvio)
+16. Operación normal (NFPA 13 · sistemas de preacción)
+17. Un cable se recalienta: primer detector (NFPA 72 · alarma, NFPA 72 · funciones de liberación)
+18. Segundo detector: la válvula se abre y el agua llena la red (NFPA 13 · sistemas de preacción, NFPA 72 · funciones de liberación)
+19. La ampolla llega a 68 °C: un solo rociador descarga (NFPA 13 · operación de rociadores)
+20. El fuego queda controlado (NFPA 13)
+21. Cierre, drenaje y rearme (NFPA 25 · restablecimiento)
+
+### Cómo funciona
+- La red de rociadores está llena de aire (o nitrógeno) a baja presión. El agua espera bajo la válvula de preacción, que se mantiene cerrada con la presión de la cámara de cebado.
+- Los detectores de humo de la sala se conectan a un panel de liberación. Con la detección confirmada (en este ejemplo, un detector de cada zona), el panel energiza el solenoide: la cámara de cebado se vacía y el agua abre la válvula.
+- El agua llena la red y la transforma en una red húmeda. Si el fuego sigue creciendo, la ampolla del rociador más cercano estalla y descarga; los demás siguen cerrados.
+- Si un rociador se rompe por un golpe y no hay incendio, solo sale aire: el presostato de baja presión de aire da una señal de supervisión y la sala no se moja.
+
+### Componentes
+- Válvula de preacción: Válvula de diluvio de diafragma o de clapeta que se mantiene cerrada con la presión de la cámara de cebado.
+- Trim: Línea de cebado con colador, restricción y retención; manómetros; solenoide; disparo manual de emergencia; presostato de alarma y drenajes.
+- Solenoide: Válvula normalmente cerrada de 24 V cc. Al energizarse vacía la cámara de cebado y abre la válvula. Debe estar listada junto con el panel.
+- Retención del montante: Sobre la válvula de preacción: separa el agua del aire de la red.
+- Compresor y mantención de aire: Mantienen la presión de supervisión con caudal limitado, para que una fuga real dé la señal.
+- Presostato de baja presión de aire: Avisa al panel cuando la red pierde aire: rociador roto, unión suelta o compresor detenido.
+- Panel de liberación: Panel NFPA 72 listado para liberar sistemas: recibe detectores, energiza el solenoide y corta equipos.
+- Detectores de humo: Suelen instalarse en cruce de zonas: un detector da la alarma; dos de zonas distintas liberan.
+- Disparo manual: Pulsador junto a la salida y estación de emergencia en el trim, para abrir la válvula sin esperar la detección.
+- Rociadores secos: Colgantes con barril sellado para atravesar un cielo falso sin dejar agua atrapada.
+- Red con pendiente: Toda la cañería baja hacia el montante o hacia drenajes auxiliares, para vaciarla después de cada disparo.
+- Prueba del inspector: En el ramal más remoto, para medir el tiempo de llegada del agua en las pruebas.
+
+### Secuencia de activación
+1. [0 s] Humo: Un equipo se recalienta y empieza a salir humo.
+2. [Detector 1] Alarma: Opera el primer detector: suenan las sirenas y se evacúa, pero la válvula sigue cerrada.
+3. [Detector 2] Liberación: Opera un detector de la otra zona: el panel energiza el solenoide y la válvula se abre.
+4. [+ s] Red llena: El agua llena la red y comprime el aire. Todavía no cae agua: los rociadores siguen cerrados.
+5. [68 °C] Descarga: Si el fuego crece, estalla la ampolla del rociador más cercano y descarga de inmediato.
+6. [Después] Rearme: Se cierra la válvula, se drena toda la red, se cambia el rociador, se rearma la válvula y se repone el aire.
+
+### Criterios de diseño
+- Tipo de sistema: Sin enclavamiento, simple o doble enclavamiento, según el riesgo de descarga accidental y lo que acepte la autoridad. Un solo conjunto de preacción puede alimentar hasta 1.000 rociadores. (NFPA 13 · sistemas de preacción)
+- Supervisión: Los sistemas de preacción de más de 20 rociadores deben tener la red y la detección supervisadas, normalmente con aire o nitrógeno a la presión del listado. (NFPA 13 · supervisión)
+- Área de diseño: Simple enclavamiento y sin enclavamiento: como un sistema húmedo. Doble enclavamiento: área aumentada en 30 %, igual que un sistema seco. (NFPA 13 · cálculo hidráulico)
+- Tiempo de llegada del agua: En doble enclavamiento rigen los límites de capacidad o tiempo de llegada del agua de los sistemas secos (por ejemplo, 60 s en riesgo ligero en el punto más remoto). (NFPA 13 · sistemas secos)
+- Rociadores: En una red seca solo se usan rociadores montantes, rociadores secos listados o colgantes sobre codos de retorno en áreas calefaccionadas. Respuesta rápida en riesgo ligero. (NFPA 13 · rociadores en sistemas secos y de preacción)
+- Pendiente y drenaje: Ramales con pendiente de al menos 4 mm/m y matrices de 2 mm/m hacia un drenaje. Cada punto bajo atrapado lleva un drenaje auxiliar. (NFPA 13 · drenaje)
+- Sala de servidores: Riesgo ordinario grupo 1 es una referencia habitual. Rociadores sobre los pasillos con 46 cm libres sobre los racks. El corte de energía y de clima lo define el diseño según NFPA 75. (NFPA 13 · NFPA 75)
+- Detección y liberación: Panel listado para liberación, detectores según NFPA 72 y solenoide compatible con el panel. El cruce de zonas es una práctica habitual para evitar disparos por un solo detector. (NFPA 72 · funciones de liberación)
+- Pruebas de aceptación: Hidrostática a 13,8 bar durante 2 h. Prueba de aire a 2,8 bar durante 24 h con pérdida máxima de 0,1 bar (obligatoria en doble enclavamiento). Prueba de disparo con la detección y la prueba del inspector. (NFPA 13 · pruebas de aceptación)
+- Mantenimiento: Manómetros y válvula de control, revisión periódica. Alarmas y baja presión de aire, trimestral. Prueba de disparo anual con la válvula de control parcialmente abierta y con flujo completo cada 3 años. Drenaje de puntos bajos después de cada disparo. (NFPA 25 · preacción y diluvio)
+
+### Seguridad
+- Después de cada disparo o prueba se drena toda la red: el agua atrapada corroe la cañería y se puede congelar.
+- La válvula de control debe quedar supervisada y abierta; el panel también supervisa el aire y el solenoide.
+- Antes de probar el panel o la detección se coordina con el usuario y se aísla la liberación si no se quiere llenar la red.
+- Solo bomberos decide cuándo cerrar la válvula después de un incendio.
+- Un rociador seco que operó o se golpeó se reemplaza por uno idéntico de la misma longitud.
+
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- Simple enclavamiento: La detección abre la válvula; un rociador roto solo da supervisión. Habitual en salas de servidores.
+- Doble enclavamiento: Detección y rociador abierto. Habitual en cámaras de frío y archivos de alto valor.
+- Sin enclavamiento: Abre lo que ocurra primero: detección o rociador. Da agua más rápido que un sistema seco.
+- Preacción + agente limpio: El agente limpio apaga el amago sin agua; los rociadores quedan como respaldo si el fuego sigue.
+- Nota: El conjunto de preacción (válvula, trim, solenoide y panel) se instala como un conjunto listado, siguiendo el manual del fabricante, sin cambiar piezas.
+
+## Montantes y mangueras — guía técnica (https://fireapp.innext.cl/sistemas/montantes/)
+
+Un montante es una cañería vertical que lleva agua a todos los pisos de un edificio, con válvulas de manguera en cada descanso de la escalera. Permite que bomberos ataque un incendio en altura sin tender mangueras desde la calle: sube por la escalera protegida, conecta su manguera en el piso bajo el fuego y avanza. En un sistema combinado, el mismo montante alimenta además los rociadores de cada piso.
+
+- Norma: NFPA 14 (rociadores: NFPA 13; mantenimiento: NFPA 25)
+- Presión de diseño: 6,9 bar en la salida de 2½" más remota
+- Caudal clase I: 1.893 L/min el primer montante + 946 L/min cada adicional
+- Diámetro: 100 mm mínimo; 150 mm si es combinado (salvo cálculo)
+
+### Simulador 3D (Montante clase I en un edificio de oficinas)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. Un edificio de 6 pisos con montante clase I (NFPA 14 · cuándo se exige, NFPA 101)
+2. Clases de montante: I, II y III (NFPA 14 · clases y tipos de sistemas)
+3. Llegada del agua y válvula de poste indicador (NFPA 24, NFPA 14 · abastecimiento de agua)
+4. El montante sube por la escalera protegida (NFPA 14 · ubicación, NFPA 14 · diámetros mínimos)
+5. Una válvula de manguera en cada descanso principal (NFPA 14 · ubicación de las conexiones de manguera, NFPA 14 · distancias)
+6. Conexión de bomberos junto a la salida (NFPA 14 · conexiones de bomberos)
+7. Control de piso de los rociadores (NFPA 13 · control de piso, NFPA 14 · sistemas combinados)
+8. Rociadores de cada piso (NFPA 13)
+9. Colector de prueba en el techo (NFPA 14 · conexiones de prueba)
+10. Demanda de diseño (NFPA 14 · cálculo hidráulico, NFPA 14 · límites de presión)
+11. Lavado y prueba hidrostática (NFPA 14 · pruebas de aceptación)
+12. Prueba de flujo en el techo (NFPA 14 · prueba de flujo)
+13. Prueba de alarma de flujo por piso (NFPA 13 · NFPA 72)
+14. Inspección, prueba y mantenimiento (NFPA 25) (NFPA 25 · montantes y mangueras)
+15. Un papelero se enciende en el piso 5 (NFPA 13)
+16. Opera un rociador y suena la alarma (NFPA 13, NFPA 72)
+17. Evacuación por la escalera protegida (NFPA 101 · medios de egreso)
+18. Salida directa al exterior y punto de encuentro (NFPA 101 · descarga de salida)
+19. Bomberos se conecta al hidrante y a la siamesa (NFPA 14 · conexiones de bomberos)
+20. Suben por la escalera hasta el piso de abajo (NFPA 14 · ubicación de las conexiones de manguera)
+21. Conexión a la válvula de manguera del piso 4 (NFPA 14)
+22. Ataque y extinción final (NFPA 14)
+23. Restablecer el sistema (NFPA 25 · restablecimiento)
+
+### Cómo funciona
+- El montante se alimenta desde la red de la ciudad o desde una bomba contra incendio, a través de una válvula de control supervisada. En un sistema húmedo automático está siempre lleno y con presión.
+- En la fachada hay una conexión para bomberos (siamesa): el carro bomba se conecta a un grifo y bombea agua al montante, sumando presión y caudal.
+- En cada piso, dentro de la escalera protegida, hay una válvula de manguera de 2½" (clase I). Bomberos conecta su manguera en el piso bajo el incendio y avanza al piso afectado.
+- En un sistema combinado, cada piso tiene un control de rociadores: válvula supervisada, detector de flujo y una válvula de prueba y drenaje. Así un rociador que opera da alarma e identifica el piso.
+- En la cubierta, un cabezal de prueba permite hacer fluir el caudal de diseño y medir la presión en el punto más alto.
+
+### Componentes
+- Montante: Cañería vertical de acero de 150 mm en un sistema combinado, dentro de la escalera protegida o de un ducto con la misma resistencia al fuego.
+- Válvula de manguera: Válvula angular de 2½" con hilo de bomberos, tapa y cadena, en cada descanso principal a 0,9–1,5 m del piso.
+- Dispositivo regulador de presión: Se instala en las válvulas donde la presión supera los 12,1 bar, para que la manguera sea manejable.
+- Conexión de bomberos (siamesa): Dos entradas de 2½" con retención en la fachada, señalizada y cerca de un grifo. La línea lleva retención y drenaje automático.
+- Válvula de control: Válvula de poste indicador o válvula OS&Y supervisada en la alimentación, para aislar el sistema.
+- Control de piso: En sistemas combinados: válvula supervisada, detector de flujo, manómetro y válvula de prueba y drenaje por piso.
+- Montante de drenaje: Cañería vertical paralela que recibe las pruebas y drenajes de cada piso y descarga en el primer piso.
+- Cabezal de prueba en cubierta: Salidas de 2½" en la cubierta para la prueba de flujo; se exigen cuando la escalera no llega a la cubierta o lo pide la autoridad.
+- Letrero de diseño: Placa en la siamesa y en la válvula de control con el tipo de sistema, la demanda y la presión de diseño.
+
+### Secuencia de activación
+1. [0 s] Fuego en el piso 5: Un equipo se recalienta en la oficina del quinto piso y el fuego crece.
+2. [68 °C] Rociador: Estalla la ampolla del rociador más cercano y descarga sobre el fuego.
+3. [+ s] Alarma: El detector de flujo del piso 5 da alarma; suenan las sirenas y el edificio evacúa por la escalera.
+4. [Bomberos] Siamesa: El carro bomba se conecta al grifo y a la siamesa y bombea agua al montante.
+5. [Ataque] Manguera: Los bomberos suben por la escalera, conectan la manguera en el piso 4 y avanzan al piso 5.
+6. [Después] Rearme: Se cierra la válvula del piso, se drena, se cambia el rociador y se deja el sistema en servicio.
+
+### Criterios de diseño
+- Clase y tipo: Clase I con montante húmedo automático es lo habitual en edificios en altura con rociadores. El código local define cuándo se exigen montantes (por altura o número de pisos) y si se aceptan sistemas manuales. (NFPA 14 · tipos y clases)
+- Ubicación de las válvulas: En cada descanso principal de cada escalera de salida, a 0,9–1,5 m sobre el piso. La autoridad puede aceptar el descanso intermedio. Más salidas donde la distancia de recorrido supere 61 m en edificios con rociadores (39,7 m sin rociadores). (NFPA 14 · ubicación de conexiones)
+- Caudal: Clase I: 1.893 L/min para el montante más remoto y 946 L/min por cada montante adicional, con un máximo de 3.785 L/min en edificios con rociadores (4.731 L/min sin rociadores). Clase II: 379 L/min. (NFPA 14 · demanda)
+- Presión: 6,9 bar residual en la salida de 2½" más remota con el caudal de diseño (4,5 bar en clase II). La presión estática en una válvula de manguera no debe superar 12,1 bar; sobre ese valor se usan dispositivos reguladores. (NFPA 14 · presiones)
+- Diámetro: Montantes de 100 mm como mínimo. En sistemas combinados, 150 mm, salvo que el cálculo hidráulico justifique 100 mm. (NFPA 14 · tamaño de cañería)
+- Sistema combinado: Si el edificio tiene rociadores, la demanda de rociadores no se suma a la del montante en la mayoría de los casos; cada piso lleva su control de rociadores con detector de flujo. (NFPA 14 · sistemas combinados)
+- Conexión de bomberos: Al menos una siamesa por zona, en la fachada accesible, a 0,46–1,22 m del suelo, con retención, drenaje automático y letrero. La distancia al grifo la fija la autoridad local. (NFPA 14 · conexiones de bomberos)
+- Escalera: El montante va dentro de la escalera protegida o en un ducto con la misma resistencia al fuego, para que bomberos lo use protegido del incendio. (NFPA 14 · protección de cañerías)
+- Pruebas de aceptación: Lavado de la alimentación, prueba hidrostática a 13,8 bar durante 2 h (o 3,4 bar sobre la presión de trabajo si es mayor), prueba de flujo en la salida más alta y prueba de la siamesa. (NFPA 14 · pruebas de aceptación)
+- Mantenimiento: Válvulas de control y siamesa, inspección periódica. Prueba de flujo cada 5 años en sistemas automáticos y semiautomáticos; prueba hidrostática cada 5 años en manuales y en la cañería de la siamesa. (NFPA 25 · montantes)
+
+### Seguridad
+- Las válvulas de manguera deben quedar siempre accesibles: nada de bodegaje en los descansos de la escalera.
+- Las tapas de las salidas y de la siamesa evitan que entre basura; una salida sin tapa se revisa antes de usarla.
+- Cerrar el control de un piso deja ese piso sin rociadores: se avisa a la central y se mantiene vigilancia hasta reabrir.
+- Una prueba de flujo descarga mucha agua: se planifica el destino del agua y se coordina con el edificio.
+- Solo bomberos decide cuándo cerrar el sistema después de un incendio.
+
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- Combinado húmedo: Un montante de 150 mm alimenta mangueras y rociadores en cada piso. Habitual en oficinas y viviendas en altura.
+- Montante seco manual: Sin agua permanente; todo el caudal lo bombea el carro desde la siamesa. Común en edificios bajos y estacionamientos.
+- Por zonas de presión: En edificios muy altos se divide en zonas con bombas o estanques intermedios para no superar las presiones máximas.
+- Gabinetes de 1½": Clase II o III con manguera para ocupantes, en recintos donde la autoridad los pide.
+- Nota: La red húmeda y la red seca que exigen algunos códigos locales corresponden a estos mismos sistemas: el diseño se valida con el código adoptado y la autoridad competente.
 
 ## Agente limpio FK-5-1-12 — guía técnica (https://fireapp.innext.cl/sistemas/fk-5-1-12/)
 

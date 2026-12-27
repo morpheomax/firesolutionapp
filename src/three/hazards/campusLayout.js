@@ -12,6 +12,7 @@ export const SLOTS = {
   turbine: { x: 38, z: 24, label: 'Turbina-generador' },
   kitchen: { x: 0, z: 0, label: 'Cocina comercial' },
   tankFarm: { x: 0, z: 0, label: 'Estanque T-101' },
+  tower: { x: 0, z: 0, label: 'Edificio de oficinas' },
 };
 
 // ── Patio de estanques (espuma, NFPA 11) ────────────────────────────────────
@@ -47,6 +48,101 @@ export function tankSiteColliders() {
     [F.x0 - 0.1, F.x0 + 0.1, F.z0, F.z1],
     [F.x1 - 0.1, F.x1 + 0.1, F.z0, F.z1],
     [F.x0, F.x1, F.z0 - 0.1, F.z0 + 0.1],
+  ];
+}
+
+// ── Edificio de oficinas de 6 pisos (montantes, NFPA 14) ────────────────────
+// Planta libre de 24 × 16 m por piso, 3,5 m entre pisos, techo a 21 m.
+// Escalera protegida en el extremo oeste (x −12…−9) con el montante clase I
+// en el descanso principal de cada piso; salida directa al exterior en el
+// primer piso. Calle al oeste con hidrante; conexión de bomberos en la
+// fachada oeste junto a la salida de la escalera. Coordenadas de mundo.
+export const TOWER_SITE = {
+  building: { x0: -12, x1: 12, z0: -8, z1: 8 },
+  floors: 6,
+  fh: 3.5,
+  slab: 0.2,
+  roof: 21,
+  stair: { x0: -12, x1: -9, z0: -3.55, z1: 3.15 }, // muros exteriores de la caja
+  inner: { x0: -11.85, x1: -9.15, z0: -3.4, z1: 3.0 },
+  landingZ: 1.2, // borde del descanso principal (z 1,2…3,0)
+  midZ: -1.32, // borde del descanso intermedio (z −3,4…−1,32)
+  flightA: -11.2, // eje del tramo que sube desde el descanso principal
+  flightB: -9.8, // eje del tramo que llega al piso siguiente
+  stairDoor: [1.7, 2.7], // puerta de la escalera a cada piso (z, muro x = −9)
+  exitDoor: [1.35, 2.35], // salida al exterior en el primer piso (z, muro x = −12)
+  lobbyDoor: [-1.0, 1.0], // acceso principal (x, fachada sur)
+  standpipe: [-11.55, 2.78],
+  desks: [-6, -1.5, 3, 7.5].flatMap((x) => [-5, 0, 5].map((z) => [x, z])),
+  columns: [-6, 0, 6, 11.6].flatMap((x) => [-7.6, 7.6].map((z) => [x, z])),
+  street: { x0: -23, x1: -16, z0: -34, z1: 34 },
+  sidewalk: { x0: -16, x1: -12.4 },
+  hydrant: [-15.2, 7.2],
+  assembly: [-4, 20],
+  map: { x0: -30, x1: 18, z0: -22, z1: 28 },
+};
+
+/** Nivel de piso del piso n (0 = primer piso). */
+export const towerFloorY = (n) => n * TOWER_SITE.fh;
+
+/**
+ * Recorrido por la escalera, de un piso a otro, como puntos [x, z, y] sobre
+ * los centros de las huellas (10 contrahuellas de 17,5 cm y huellas de 28 cm
+ * por tramo). Sube por el tramo A desde el descanso principal y llega por el
+ * tramo B; para bajar, el recorrido inverso.
+ */
+export function stairPath(from, to) {
+  const { flightA: A, flightB: B, landingZ: L, midZ: Mz, fh } = TOWER_SITE;
+  const up = (n) => {
+    const y = n * fh;
+    return [
+      [A, L + 0.14, y],
+      [A, L - 0.14, y + 0.175],
+      [A, Mz + 0.14, y + 1.575],
+      [A, Mz - 0.18, y + 1.75],
+      [A, -2.4, y + 1.75],
+      [B, -2.4, y + 1.75],
+      [B, Mz - 0.18, y + 1.75],
+      [B, Mz + 0.14, y + 1.925],
+      [B, L - 0.14, y + 3.325],
+      [B, L + 0.14, y + 3.5],
+    ];
+  };
+  const out = [];
+  if (to > from) {
+    for (let n = from; n < to; n++) {
+      if (n > from) out.push([A, 2.0, n * fh]); // cruza el descanso hacia el tramo A
+      out.push(...up(n));
+    }
+  } else {
+    for (let n = from - 1; n >= to; n--) {
+      const seg = up(n).reverse();
+      if (n < from - 1) out.push([B, 2.0, (n + 1) * fh]);
+      out.push(...seg);
+    }
+  }
+  return out;
+}
+
+/** Colisiones del edificio (iguales en todos los pisos; coordenadas de mundo). */
+export function towerColliders() {
+  const { building: b, stair: st, stairDoor: sd, exitDoor: ed, lobbyDoor: ld, desks, columns, standpipe: sp } = TOWER_SITE;
+  const t = 0.15;
+  return [
+    [b.x0, b.x1, b.z0 - t, b.z0 + t],
+    [b.x1 - t, b.x1 + t, b.z0, b.z1],
+    [b.x0 - t, b.x0 + t, b.z0, ed[0]],
+    [b.x0 - t, b.x0 + t, ed[1], b.z1],
+    [b.x0, ld[0], b.z1 - t, b.z1 + t],
+    [ld[1], b.x1, b.z1 - t, b.z1 + t],
+    [st.x0, st.x1, st.z0 - t, st.z0 + t],
+    [st.x0, st.x1, st.z1 - t, st.z1 + t],
+    [st.x1 - t, st.x1 + t, st.z0, sd[0]],
+    [st.x1 - t, st.x1 + t, sd[1], st.z1],
+    [-10.5, -10.42, -1.2, 1.15], // baranda entre tramos
+    [sp[0] - 0.3, sp[0] + 0.25, sp[1] - 0.25, st.z1], // montante y su válvula de manguera
+    ...desks.map(([x, z]) => [x - 0.85, x + 0.85, z - 0.95, z + 0.95]),
+    ...columns.map(([x, z]) => [x - 0.25, x + 0.25, z - 0.25, z + 0.25]),
   ];
 }
 

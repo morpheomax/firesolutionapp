@@ -1,7 +1,7 @@
 {
   "name": "FireSolutions Academy · Sistemas contra incendio NFPA",
   "short_name": "FireApp",
-  "description": "Sistemas contra incendio NFPA explicados paso a paso y con simuladores 3D: Bombeo contra incendio, Rociadores automáticos, Agente limpio FK-5-1-12, Agente limpio HFC-227ea, Dióxido de carbono (CO₂), Gases inertes IG-541 / IG-55, Detección y alarma, Agua nebulizada, Espuma para inflamables, Cocinas comerciales, Extintores portátiles.",
+  "description": "Sistemas contra incendio NFPA explicados paso a paso y con simuladores 3D: Bombeo contra incendio, Rociadores automáticos, Rociadores de acción previa, Montantes y mangueras, Agente limpio FK-5-1-12, Agente limpio HFC-227ea, Dióxido de carbono (CO₂), Gases inertes IG-541 / IG-55, Detección y alarma, Agua nebulizada, Espuma para inflamables, Cocinas comerciales, Extintores portátiles.",
   "lang": "es-CL",
   "dir": "ltr",
   "start_url": "/?source=pwa",
@@ -58,6 +58,20 @@
       "type": "image/jpeg",
       "form_factor": "wide",
       "label": "Simulador 3D: Rociadores automáticos"
+    },
+    {
+      "src": "/images/og-accion-previa.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Simulador 3D: Rociadores de acción previa"
+    },
+    {
+      "src": "/images/og-montantes.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Simulador 3D: Montantes y mangueras"
     },
     {
       "src": "/images/og-fk-5-1-12.jpg",
@@ -147,6 +161,28 @@
       ]
     },
     {
+      "name": "Simulador 3D: Rociadores de acción previa",
+      "short_name": "Rociadores de acción previa",
+      "url": "/sistemas/accion-previa/#simulador",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Simulador 3D: Montantes y mangueras",
+      "short_name": "Montantes y mangueras",
+      "url": "/sistemas/montantes/#simulador",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Simulador 3D: Agente limpio FK-5-1-12",
       "short_name": "Agente limpio FK-5-1-12",
       "url": "/sistemas/fk-5-1-12/#simulador",
@@ -183,28 +219,6 @@
       "name": "Simulador 3D: Gases inertes IG-541 / IG-55",
       "short_name": "Gases inertes IG-541 / IG-55",
       "url": "/sistemas/gases-inertes/#simulador",
-      "icons": [
-        {
-          "src": "/icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Simulador 3D: Detección y alarma",
-      "short_name": "Detección y alarma",
-      "url": "/sistemas/deteccion-alarma/#simulador",
-      "icons": [
-        {
-          "src": "/icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Simulador 3D: Agua nebulizada",
-      "short_name": "Agua nebulizada",
-      "url": "/sistemas/agua-nebulizada/#simulador",
       "icons": [
         {
           "src": "/icons/icon-192.png",

@@ -407,6 +407,16 @@
 - Values in the guides were not re-checked clause by clause against the new editions: still a specialist task.
 - Service worker `fireapp-v13`.
 
+## Revision 21 (2026-12-27) — preaction sprinklers and standpipes (NFPA 14)
+
+- **Preaction (`/sistemas/accion-previa/`):** guide `src/data/guides/accion-previa.js`, sim `src/data/simulators/preaction.js`, scenario `src/three/hazards/scenarios/preaction.js`, parts `src/three/hazards/preaction.js` (riser with OS&Y, diaphragm deluge valve and trim, solenoid, manual release, riser check, air compressor with maintenance device, low-air switch, dry pendents). Single interlock, cross-zoned detection, releasing panel, 12 dry pendents with pitch 4/2 mm/m, inspector test. Slot `serverHall`.
+- **Standpipes (`/sistemas/montantes/`):** guide `src/data/guides/montantes.js`, sim `src/data/simulators/standpipe.js`, scenario `src/three/hazards/scenarios/standpipe.js`, site `src/three/hazards/towerSite.js` (new slot `tower`: 6-storey office tower, `TOWER_SITE`, `stairPath()`, `towerColliders()` in `campusLayout.js`; plan in `CampusMap.jsx`). Class I combined 6" wet standpipe in the protected stair, hose valves per main landing, PIV, FDC, floor control per floor with drain riser, per-floor sprinkler networks, roof test header. Fire: 5th floor, evacuation down the stair (two steps: stair door, exit and assembly), fire engine at hydrant + FDC, crew connects on floor 4 and attacks on floor 5.
+- **Doors:** stair doors per floor (swing into the stair) and the exit door (swings out) open by proximity; the fire-floor door stays open while the attack hose runs through it.
+- **Stair south wall:** solid to 1.1 m and translucent above (cutaway), so the enclosure reads as complete.
+- **Engine/kit:** toggle-roof objects also show when the camera is under them and inside their footprint (ceilings visible from inside rooms, all hazard sims); `createPerson` accepts `[x, z, y]` points; `wetFloor(..., floorY)`; HUD meters accept `scale`; panel tones for alarm1/release/lowair/trouble; `?debug` also exposes `__hz.scene`.
+- **Standards:** `nfpa-14` and `nfpa-75` added to `src/data/standards.js`.
+- Checked: build (16 pages), screenshots of the main steps, wall-crossing check 0 crossings (montantes, accion-previa, rociadores, deteccion-alarma, extintores, fk-5-1-12). OG images `og-accion-previa.jpg`, `og-montantes.jpg`. Service worker `fireapp-v14`.
+
 ## Pending (next session)
 - Check frame rate on real phones with the new trees (≈ 6 k vertices each, instanced) and the HDRI.
 - After deploying, check in GA4 → Reports → Realtime that visits arrive (`G-SCP3PP9VKL`).
@@ -420,7 +430,7 @@
 - Specialist review of the hazard simulator sequences and example values; performance check on real phones.
 - Visual check on a real device of the new clean agent piping and the CO₂ electrical room. Regenerate `public/images/og-co2.jpg`, which still shows the genset room.
 - Specialist review of the CO₂ electrical room values and the clean agent piping rules against the listed design manuals (10 or 15 diameters, split limits). Manuals may be used internally; they are never cited on the site.
-- Specialist review of foam values (rates, times, outlets, concentrate reserve) and of the extinguisher distribution tables and maintenance intervals. Specialist review of the kitchen system values (nozzle heights, link ratings, flow numbers). Specialist review of the sprinkler guide values (densities, coverage, hose allowances, NFPA 25 intervals) and of the hydraulic placard example. Check the realistic people on real phones (5 skinned models, ~2 MB, lazy-loaded).
+- Specialist review of foam values (rates, times, outlets, concentrate reserve) and of the extinguisher distribution tables and maintenance intervals. Specialist review of the kitchen system values (nozzle heights, link ratings, flow numbers). Specialist review of the preaction and standpipe guide values (NFPA 13 preaction rules, NFPA 14 flows, pressures and outlet locations). Specialist review of the sprinkler guide values (densities, coverage, hose allowances, NFPA 25 intervals) and of the hydraulic placard example. Check the realistic people on real phones (5 skinned models, ~2 MB, lazy-loaded).
 
 ## Known Remaining Gaps
 

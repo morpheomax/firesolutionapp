@@ -783,11 +783,11 @@ export function sprinklerSpray(env, at, { count = 2400, floorY = 0, reach = 3.2 
 }
 
 /** Mancha de piso mojado que crece (0…1) bajo el rociador. */
-export function wetFloor(env, x, z, radius = 3.2) {
+export function wetFloor(env, x, z, radius = 3.2, floorY = 0) {
   const S = sprinklerMaterials();
   const m = new THREE.Mesh(new THREE.CircleGeometry(radius, 40), S.wet.clone());
   m.rotation.x = -Math.PI / 2;
-  m.position.set(x, 0.022, z);
+  m.position.set(x, floorY + 0.022, z);
   m.userData.noPick = true;
   env.add(m);
   return (f) => {

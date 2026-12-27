@@ -601,7 +601,8 @@ export function createPerson(env, path, opts = {}) {
   env.add(obj);
   obj.traverse((c) => (c.userData.noPick = true));
   PERSON_PATHS.push({ path, seed: opts.seed, parent: env });
-  const pts = path.map((p) => new THREE.Vector3(p[0], 0, p[1]));
+  // [x, z] o [x, z, y] (y = nivel de piso, para subir y bajar escaleras)
+  const pts = path.map((p) => new THREE.Vector3(p[0], p[2] ?? 0, p[1]));
   const segs = pts.slice(1).map((p, i) => p.distanceTo(pts[i]));
   const total = segs.reduce((a, b) => a + b, 0) || 1;
   const at = (sv) => {
@@ -611,11 +612,11 @@ export function createPerson(env, path, opts = {}) {
         const k = segs[i] > 0 ? Math.min(1, d / segs[i]) : 1;
         const a = pts[i];
         const b = pts[i + 1];
-        return { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k, dx: b.x - a.x, dz: b.z - a.z };
+        return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k, dx: b.x - a.x, dz: b.z - a.z };
       }
       d -= segs[i];
     }
-    return { x: pts[0].x, z: pts[0].z, dx: 0, dz: 1 };
+    return { x: pts[0].x, y: pts[0].y, z: pts[0].z, dx: 0, dz: 1 };
   };
   const face = opts.face ?? 0;
   const run = opts.pace === 'run';
@@ -637,7 +638,7 @@ export function createPerson(env, path, opts = {}) {
     }
     lastD = d;
     const q = at(pc);
-    obj.position.set(q.x, opts.floor ? opts.floor(q.x, q.z) : (opts.y ?? 0), q.z);
+    obj.position.set(q.x, opts.floor ? opts.floor(q.x, q.z) : (opts.y ?? 0) + q.y, q.z);
     if (pc <= 0.001) {
       obj.rotation.y = face;
       obj.userData.idle(t);

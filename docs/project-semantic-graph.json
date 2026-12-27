@@ -107,7 +107,9 @@
         "NFPA 17A",
         "NFPA 750",
         "NFPA 90A",
-        "NFPA 2001"
+        "NFPA 2001",
+        "NFPA 14",
+        "NFPA 75"
       ],
       "role": "Base normativa del contenido tecnico actual",
       "editionsSource": "src/data/standards.js nfpaEditions (nfpa.org Current Edition, checked 2026-12-27)"
@@ -538,6 +540,46 @@
       "source": "src/data/standards.js",
       "target": "scripts/build-seo.mjs",
       "relation": "editions in llms.txt"
+    },
+    {
+      "source": "src/data/simulators/preaction.js",
+      "target": "src/three/hazards/scenarios/preaction.js",
+      "relation": "timeline drives scenario"
+    },
+    {
+      "source": "src/three/hazards/scenarios/preaction.js",
+      "target": "src/three/hazards/preaction.js",
+      "relation": "riser, compressor and dry pendents"
+    },
+    {
+      "source": "src/data/simulators/standpipe.js",
+      "target": "src/three/hazards/scenarios/standpipe.js",
+      "relation": "timeline drives scenario"
+    },
+    {
+      "source": "src/three/hazards/scenarios/standpipe.js",
+      "target": "src/three/hazards/towerSite.js",
+      "relation": "office tower, stair and doors"
+    },
+    {
+      "source": "src/three/hazards/towerSite.js",
+      "target": "src/three/hazards/campusLayout.js",
+      "relation": "TOWER_SITE, stairPath, towerColliders"
+    },
+    {
+      "source": "src/components/CampusMap.jsx",
+      "target": "src/three/hazards/campusLayout.js",
+      "relation": "tower slot plan"
+    },
+    {
+      "source": "src/data/guides/accion-previa.js",
+      "target": "src/pages/sistemas/[slug].astro",
+      "relation": "guide content"
+    },
+    {
+      "source": "src/data/guides/montantes.js",
+      "target": "src/pages/sistemas/[slug].astro",
+      "relation": "guide content"
     }
   ],
   "modules": [
@@ -576,7 +618,9 @@
         "co2": "generator room 9x6x4.2 m, 4 HP cylinders + N2 pilot outside, lock-out valve, pneumatic time delay + siren, odorizer, louvers with pressure trips, heat detection, design 34 %, O2 21 -> ~13.9 %",
         "waterMist": "gas turbine + electric generator enclosure 7x5x3.5 m, twin-fluid skid (water tank + N2), dual stainless lines, 6 emitters, flame + heat detection, fuel shutoff + dampers",
         "foam": "tank farm (slot tankFarm): fixed-roof gasoline tank 26 m in NFPA 30 dike, foam house (OS&Y, deluge, bladder tank 4800 L, 3 % ratio controller), solution main, 2 type II foam chambers, 2 monitors, 2 hose cabinets, flame detection; 4.1 L/min·m2, 2177 L/min, 55 min",
-        "extinguishers": "data building (slot serverHall): 6 portable extinguishers by hazard (ABC dry chemical, CO2 in UPS room, clean agent in server room and NOC), signs, 22.9 m travel rings, mounting height; monthly/annual/6-year/hydrostatic; storeroom fire put out with PASS by a trained worker"
+        "extinguishers": "data building (slot serverHall): 6 portable extinguishers by hazard (ABC dry chemical, CO2 in UPS room, clean agent in server room and NOC), signs, 22.9 m travel rings, mounting height; monthly/annual/6-year/hydrostatic; storeroom fire put out with PASS by a trained worker",
+        "preaction": "server room 10x7x3.2 m (data hall), single-interlock preaction: 3-inch riser with OS&Y, diaphragm deluge valve + trim (priming, solenoid, manual release, alarm switch), riser check, air compressor with maintenance device and low-air switch, 12 dry pendents on 3 branches with pitch, cross-zoned detection (A/B), releasing panel, inspector test; tests (hydro, 24 h air, low air, trip, NFPA 25) and a fire with release, fill and one operating head",
+        "standpipe": "6-storey office tower (slot tower, towerSite.js): Class I combined 6-inch wet standpipe in the protected stair, 2.5-inch hose valves per main landing, PIV, FDC with check and drip, floor control per floor (butterfly with tamper, flow switch, test & drain to drain riser), per-floor sprinkler networks, roof test header, stair and exit fire doors that open by proximity, translucent cutaway on the stair south wall; tests (hydro, roof flow, floor control, NFPA 25) and a 5th-floor fire with evacuation down the stair, fire engine at hydrant + FDC, crew climbing to floor 4 hose valve and attacking on floor 5"
       },
       "stateKeys": "panel (string), countdown, fire, smoke, det1, det2, strobe, door, person, personVisible + scenario keys (conc, cylP, discharge, sign, hvac, damper, vent, doorfan | lockout, siren, louvers, genset, o2 | mist, flush, water, n2, temp, fuel, vents, engine)",
       "brands": "text only in component fiche (ref) with verify note"
@@ -585,8 +629,7 @@
   "futureExpansion": [
     "Agregar un tramo visible de red de rociadores y distribucion de bodega sobre la misma base de datos.",
     "Incorporar modulo de FK-5-1-12 de baja presion para datacenter.",
-    "Incorporar modulo de CO2 de alta presion para datacenter.",
-    "Sistema de rociadores seco o de preacción y sistemas de montantes y mangueras (NFPA 14)."
+    "Incorporar modulo de CO2 de alta presion para datacenter."
   ],
   "maintenanceRule": "Actualizar este grafo cuando cambien rutas, modulos, fuentes de datos o el alcance educativo principal."
 }

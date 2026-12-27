@@ -6,6 +6,8 @@ import { extinguishersSim } from './extinguishers.js';
 import { kitchenSim } from './kitchen.js';
 import { waterMistSim } from './waterMist.js';
 import { sprinklersSim } from './sprinklers.js';
+import { preactionSim } from './preaction.js';
+import { standpipeSim } from './standpipe.js';
 
 // Simuladores 3D de riesgos especiales, por slug del sistema (src/data/systems.js).
 const factories = {
@@ -19,6 +21,8 @@ const factories = {
   espuma: () => foamSim,
   extintores: () => extinguishersSim,
   rociadores: () => sprinklersSim,
+  'accion-previa': () => preactionSim,
+  montantes: () => standpipeSim,
 };
 
 export const hazardSimSlugs = Object.keys(factories);

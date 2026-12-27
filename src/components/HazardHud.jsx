@@ -40,7 +40,7 @@ export default function HazardHud({ sim, state }) {
   if (!state) return null;
   const p = state.panel;
   const label = sim.panelLabels?.[p] ?? p;
-  const tone = ['alarm', 'predischarge', 'discharge', 'discharged', 'release'].includes(p) ? 'bg-red-600 text-white' : p === 'test' || p === 'lockout' ? 'bg-amber-400 text-slate-900' : p === 'off' ? 'bg-slate-300 text-slate-700' : 'bg-emerald-600 text-white';
+  const tone = ['alarm', 'alarm1', 'flow', 'predischarge', 'discharge', 'discharged', 'release'].includes(p) ? 'bg-red-600 text-white' : ['test', 'lockout', 'lowair', 'trouble', 'supervisory'].includes(p) ? 'bg-amber-400 text-slate-900' : p === 'off' ? 'bg-slate-300 text-slate-700' : 'bg-emerald-600 text-white';
   const meters = sim.hud.filter((m) => m.key !== 'countdown' || state.countdown > 0.05);
   return (
     <div className="pointer-events-none absolute bottom-14 left-2 z-10 w-[min(250px,calc(100%-1rem))] sm:bottom-3 sm:left-3 rounded-xl border border-slate-200/80 bg-white/92 p-3 shadow-lg backdrop-blur">
@@ -50,7 +50,7 @@ export default function HazardHud({ sim, state }) {
       </div>
       <div className="mt-2.5 space-y-2.5">
         {meters.map((m) => (
-          <Meter key={m.key} m={m} value={state[m.key] ?? 0} />
+          <Meter key={m.key} m={m} value={(state[m.key] ?? 0) * (m.scale ?? 1)} />
         ))}
       </div>
     </div>

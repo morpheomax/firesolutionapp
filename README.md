@@ -15,6 +15,8 @@ Webapp educativa que explica sistemas contra incendio según NFPA: cómo funcion
 | Espuma para inflamables (NFPA 11, 30, 72) | `/sistemas/espuma/` | Simulador 3D (patio de estanques: estanque de gasolina de techo fijo Ø 26 m en su dique, casa de espuma con bloqueo, diluvio, estanque de vejiga y proporcionador al 3 %, red de solución, 2 cámaras tipo II, monitores, gabinetes de manguera y detectores de llama) + guía |
 | Extintores portátiles (NFPA 10) | `/sistemas/extintores/` | Simulador 3D (edificio de datos: PQS ABC, CO₂ y agente limpio según el riesgo, recorrido de 22,9 m, altura de montaje, señalización, inspección y mantenimiento, y un amago apagado con la técnica PASS) + guía |
 | Rociadores automáticos (NFPA 13, 24, 25, 72) | `/sistemas/rociadores/` | Simulador 3D (edificio de datos: sistema húmedo con 50 rociadores montantes K80 de ampolla, montante con OS&Y supervisada, válvula de alarma, drenaje y detector de flujo, conexión de bomberos, campana hidráulica, red en árbol de 3" a 1" con colgadores y riostras sísmicas, prueba del inspector y gabinete de repuestos; pruebas de aceptación y un incendio en la bodega donde opera un solo rociador) + guía |
+| Rociadores de acción previa (NFPA 13, 72, 25, 75) | `/sistemas/accion-previa/` | Simulador 3D (sala de servidores: preacción de simple enclavamiento con válvula de diafragma y su trim, solenoide, disparo manual, retención, compresor con mantención de aire y presostato de baja presión, 12 rociadores colgantes secos en red con pendiente, detección por cruce de zonas, panel de liberación y prueba del inspector; pruebas de aceptación y un incendio donde la red se llena y opera un solo rociador) + guía |
+| Montantes y mangueras (NFPA 14, 13, 24, 25, 72) | `/sistemas/montantes/` | Simulador 3D (edificio de oficinas de 6 pisos: montante combinado clase I de 150 mm en la escalera protegida, válvulas de manguera de 2½" por piso, válvula de poste indicador, siamesa, control de rociadores por piso con montante de drenaje, colector de prueba en la cubierta y puertas cortafuego; pruebas de aceptación e incendio en el piso 5 con evacuación por la escalera, carro bomba en el hidrante y la siamesa, y ataque desde la válvula del piso 4) + guía |
 | Auspicia | `/auspicia/` | Niveles de auspicio y formulario de contacto |
 
 **Política de marcas (decisión del usuario, 2026-12-26):**
@@ -241,7 +243,7 @@ Al publicar una versión con cambios en `sw.js`, sube `VERSION` (hoy `fireapp-v4
 - **3D:** altura del piso de andén frente al semirremolque (ajuste fino).
 - **Simuladores de riesgos especiales:** revisión de especialista de secuencias y valores de ejemplo; prueba de rendimiento en celulares reales.
 - **Revisión técnica** de los valores de espuma (tasas, tiempos, salidas, reserva) y de extintores (tablas de distribución y plazos de mantenimiento).
-- **Próxima etapa:** rociadores (NFPA 13) con guía y simulador propio; evaluaciones.
+- **Próxima etapa:** evaluaciones y revisión de un especialista con las ediciones vigentes.
 
 ## Memoria del proyecto
 
