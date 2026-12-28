@@ -417,6 +417,12 @@
 - **Standards:** `nfpa-14` and `nfpa-75` added to `src/data/standards.js`.
 - Checked: build (16 pages), screenshots of the main steps, wall-crossing check 0 crossings (montantes, accion-previa, rociadores, deteccion-alarma, extintores, fk-5-1-12). OG images `og-accion-previa.jpg`, `og-montantes.jpg`. Service worker `fireapp-v14`.
 
+## Revision 22 (2026-12-27) — production WebGL fix, sponsors hidden
+
+- **Bug (production):** "No se pudo iniciar WebGL" with `TypeError: Cannot set properties of undefined (setting 'scene')`. Revision 21 added `window.__hz.scene = scene` outside the `?debug` guard; without `?debug`, `__hz` does not exist and the engine threw. Now `Object.assign(window.__hz, { api, scene })` runs only when `__hz` exists. All 13 simulators checked without `?debug`: canvas created, no errors.
+- **Sponsors hidden (user decision):** `sponsorsVisible = false` in `src/data/sponsors.js` hides the menu link, the footer link, the sponsor strip and the credit under the simulators, and takes `/auspicia/` out of the sitemap. The page is still built, with `noindex`. To show it: set `true`, build and upload.
+- Service worker `fireapp-v15`.
+
 ## Pending (next session)
 - Check frame rate on real phones with the new trees (≈ 6 k vertices each, instanced) and the HDRI.
 - After deploying, check in GA4 → Reports → Realtime that visits arrive (`G-SCP3PP9VKL`).

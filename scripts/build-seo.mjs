@@ -8,6 +8,7 @@ import { systems, categories, hasPage, systemUrl, statusLabels } from '../src/da
 import { getHazardSim } from '../src/data/simulators/index.js';
 import { standardsById, withEdition, EDITIONS_CHECKED } from '../src/data/standards.js';
 import { guidesBySlug } from '../src/data/guides/index.js';
+import { sponsorsVisible } from '../src/data/sponsors.js';
 
 const SITE = 'https://fireapp.innext.cl';
 const today = new Date().toISOString().slice(0, 10);
@@ -95,7 +96,7 @@ const imagesFor = (slug) => {
   return list.filter(pub).map((loc) => ({ loc, title: `Simulador 3D: ${s.name}` }));
 };
 const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const urls = [{ loc: `${SITE}/`, priority: '1.0', images: imagesFor(null) }, ...published.map((s) => ({ loc: `${SITE}${systemUrl(s.slug)}`, priority: s.status === 'simulator' ? '0.9' : '0.8', images: imagesFor(s.slug) })), { loc: `${SITE}/auspicia/`, priority: '0.4', images: [] }];
+const urls = [{ loc: `${SITE}/`, priority: '1.0', images: imagesFor(null) }, ...published.map((s) => ({ loc: `${SITE}${systemUrl(s.slug)}`, priority: s.status === 'simulator' ? '0.9' : '0.8', images: imagesFor(s.slug) }))].concat(sponsorsVisible ? [{ loc: `${SITE}/auspicia/`, priority: '0.4', images: [] }] : []);
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls

@@ -580,6 +580,11 @@
       "source": "src/data/guides/montantes.js",
       "target": "src/pages/sistemas/[slug].astro",
       "relation": "guide content"
+    },
+    {
+      "source": "src/data/sponsors.js",
+      "target": "src/components/site/SponsorStrip.astro",
+      "relation": "sponsorsVisible flag hides sponsor UI (currently false)"
     }
   ],
   "modules": [

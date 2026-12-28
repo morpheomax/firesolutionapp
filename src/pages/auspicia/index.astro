@@ -4,7 +4,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Container from '../../components/site/Container.astro';
 import SectionHeading from '../../components/site/SectionHeading.astro';
-import { tiers, activeSponsors, sponsorContact } from '../../data/sponsors.js';
+import { tiers, activeSponsors, sponsorContact, sponsorsVisible } from '../../data/sponsors.js';
 import { systems, hasPage } from '../../data/systems.js';
 
 const title = 'Auspicia FireSolutions Academy | Sistemas contra incendio NFPA en 3D';
@@ -26,7 +26,7 @@ const principles = [
 const mailto = `mailto:${sponsorContact}?subject=${encodeURIComponent('Auspicio FireSolutions Academy')}`;
 ---
 
-<SiteLayout title={title} description={description} current="auspicia" breadcrumbs={[{ label: 'Inicio', href: '/' }, { label: 'Auspicia' }]}>
+<SiteLayout title={title} description={description} current="auspicia" noindex={!sponsorsVisible} breadcrumbs={[{ label: 'Inicio', href: '/' }, { label: 'Auspicia' }]}>
 	<section class="border-b border-slate-200 bg-white">
 		<Container class="py-12 sm:py-16">
 			<p class="text-xs font-semibold uppercase tracking-[0.16em] text-red-600">Auspicio y patrocinio</p>

@@ -1,8 +1,8 @@
 ---
 // "Con el auspicio de": línea bajo cada simulador 3D con el auspiciador principal.
 // No muestra nada mientras no haya auspiciador principal activo (src/data/sponsors.js).
-import { sponsorsByTier } from '../../data/sponsors.js';
-const [main] = sponsorsByTier('principal');
+import { sponsorsByTier, sponsorsVisible } from '../../data/sponsors.js';
+const [main] = sponsorsVisible ? sponsorsByTier('principal') : [];
 ---
 
 {

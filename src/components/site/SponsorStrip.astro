@@ -2,7 +2,7 @@
 // Franja de auspiciadores: aparece sobre el pie de página en todo el sitio.
 // Muestra los logos activos y, en los espacios libres, invita a auspiciar.
 import Container from './Container.astro';
-import { tiers, sponsorsByTier } from '../../data/sponsors.js';
+import { tiers, sponsorsByTier, sponsorsVisible } from '../../data/sponsors.js';
 interface Props {
 	wide?: boolean;
 }
@@ -14,7 +14,7 @@ const freePartner = Math.max(0, partnerSlots - partners.length);
 const collaborators = sponsorsByTier('colaborador');
 ---
 
-<section aria-labelledby="sponsor-title" class="mt-20 border-t border-slate-200 bg-slate-50">
+{sponsorsVisible && <section aria-labelledby="sponsor-title" class="mt-20 border-t border-slate-200 bg-slate-50">
 	<Container wide={wide} class="py-8">
 		<div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
 			<div>
@@ -71,4 +71,4 @@ const collaborators = sponsorsByTier('colaborador');
 			)
 		}
 	</Container>
-</section>
+</section>}

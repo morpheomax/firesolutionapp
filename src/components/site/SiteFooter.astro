@@ -5,6 +5,7 @@ interface Props {
 	wide?: boolean;
 }
 const { wide = false } = Astro.props;
+import { sponsorsVisible } from '../../data/sponsors.js';
 ---
 
 <footer class="border-t border-slate-200 bg-white">
@@ -34,7 +35,7 @@ const { wide = false } = Astro.props;
 				<li><a href="/#como-aprender" class="text-slate-700 hover:text-slate-950">Cómo aprender</a></li>
 				<li><a href="/#normas" class="text-slate-700 hover:text-slate-950">Normas NFPA</a></li>
 				<li><a href="/#preguntas" class="text-slate-700 hover:text-slate-950">Preguntas frecuentes</a></li>
-				<li><a href="/auspicia/" class="text-slate-700 hover:text-slate-950">Auspicia este proyecto</a></li>
+				{sponsorsVisible && <li><a href="/auspicia/" class="text-slate-700 hover:text-slate-950">Auspicia este proyecto</a></li>}
 			</ul>
 		</div>
 	</Container>

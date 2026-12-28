@@ -11,6 +11,14 @@
 // contenido técnico (guías, simuladores) sigue siendo genérico y sin marcas.
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Interruptor de la sección de auspicios. En false (decisión del usuario,
+ * 2026-12-27) no se muestran el enlace del menú, el del pie, la franja ni
+ * el crédito bajo los simuladores; la página /auspicia/ se sigue generando,
+ * con noindex y fuera del sitemap. Para activarla: true, `pnpm build` y subir.
+ */
+export const sponsorsVisible = false;
+
 /** Correo al que llegan las solicitudes de auspicio (confirmar antes de publicar). */
 export const sponsorContact = 'contacto@innext.cl';
 

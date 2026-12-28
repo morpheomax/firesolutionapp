@@ -1,6 +1,7 @@
 ---
 import Container from './Container.astro';
 import { systems, hasPage, systemUrl } from '../../data/systems.js';
+import { sponsorsVisible } from '../../data/sponsors.js';
 interface Props {
 	wide?: boolean;
 	/** Ruta activa para resaltar en el menú. */
@@ -13,7 +14,7 @@ const nav = [
 	{ href: '/#como-aprender', label: 'Cómo aprender' },
 	{ href: '/#normas', label: 'Normas' },
 	{ href: '/#preguntas', label: 'Preguntas' },
-	{ href: '/auspicia/', label: 'Auspicia' },
+	...(sponsorsVisible ? [{ href: '/auspicia/', label: 'Auspicia' }] : []),
 ];
 const simulator = systemUrl('bombeo-contra-incendio') + '#simulador';
 ---

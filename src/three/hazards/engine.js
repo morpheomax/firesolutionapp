@@ -664,6 +664,6 @@ export function createHazardViewer(container, { sim, onSelect, onHover, onTick }
     },
   };
   if (import.meta.env?.DEV && typeof window !== 'undefined') window.__hzViewer = { api, camera, controls, components, scene, st };
-  if (typeof window !== 'undefined' && /** @type {any} */ (window).__hz) /** @type {any} */ (window).__hz.api = api; /** @type {any} */ (window).__hz.scene = scene; // ?debug: saltar en la línea de tiempo
+  if (typeof window !== 'undefined' && /** @type {any} */ (window).__hz) Object.assign(/** @type {any} */ (window).__hz, { api, scene }); // ?debug: saltar en la línea de tiempo
   return api;
 }
