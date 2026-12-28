@@ -1,0 +1,117 @@
+// Guía técnica: rociadores automáticos (NFPA 13), sistema húmedo.
+// Valores referenciales con fin educativo: el diseño real sigue la edición NFPA 13 adoptada, la reglamentación local, el listado de cada rociador y el cálculo hidráulico revisado por la autoridad competente.
+// Política del sitio: solo designaciones genéricas, sin marcas comerciales.
+export default {
+  slug: 'rociadores',
+  seo: {
+    title: 'Rociadores automáticos (NFPA 13): diseño, componentes, instalación y pruebas | FireSolutions Academy',
+    description:
+      'Guía y simulador 3D de un sistema de rociadores húmedo según NFPA 13: clasificación de riesgos, densidad y área de diseño, cobertura y separación, tipos de rociador, ampollas y temperaturas, montante con válvula de alarma, conexión de bomberos, prueba del inspector, arriostramiento sísmico, pruebas de aceptación y mantenimiento NFPA 25.',
+  },
+  h1: 'Rociadores automáticos',
+  lead:
+    'El rociador automático es el sistema contra incendio más eficaz que existe: detecta el calor, abre solo donde está el fuego y lo controla antes de que crezca. Contra lo que muestran las películas, no se abren todos a la vez: cada rociador opera por su cuenta, y la mayoría de los incendios se controla con uno o muy pocos. NFPA 13 define cómo se diseña, se instala y se prueba la red.',
+  quickFacts: [
+    { label: 'Norma', value: 'NFPA 13 (mantenimiento: NFPA 25)' },
+    { label: 'Rociador típico', value: 'K80 (K5.6), ½", 68 °C' },
+    { label: 'Separación máx.', value: '4,6 m entre rociadores; 2,3 m al muro' },
+    { label: 'Prueba hidrostática', value: '13,8 bar durante 2 horas' },
+  ],
+  principle: {
+    title: 'Cómo funciona',
+    points: [
+      'La red está siempre llena de agua a presión (sistema húmedo). Cada rociador la retiene con un tapón sostenido por una ampolla de vidrio o un fusible.',
+      'Con el fuego, los gases calientes suben hasta el techo y se esparcen bajo él. La ampolla se calienta, su líquido se dilata y, a la temperatura nominal (por ejemplo 68 °C), el vidrio estalla.',
+      'El agua expulsa el tapón y choca contra el deflector, que la reparte en un paraguas sobre el área que cubre ese rociador. Así moja el combustible que arde y el que está alrededor, y enfría los gases.',
+      'Solo operan los rociadores que se calientan lo suficiente. El agua que corre por la red mueve el detector de flujo y la válvula de alarma: suena la campana y la central avisa a bomberos.',
+    ],
+  },
+  applications: {
+    good: ['Oficinas, comercios y edificios en altura', 'Bodegas y centros de distribución', 'Industrias y talleres', 'Hoteles, hospitales y colegios', 'Estacionamientos subterráneos', 'Viviendas (rociadores residenciales)'],
+    avoid: [
+      'Recintos que pueden congelarse con red húmeda: se usa sistema seco o anticongelante',
+      'Metales reactivos con el agua o químicos que reaccionan con ella',
+      'Salas de equipos sensibles sin otra protección: se prefiere preacción o agente limpio, según la autoridad',
+      'Líquidos inflamables en cantidad: se complementa con espuma',
+    ],
+  },
+  types: [
+    { title: 'Montante (upright)', text: 'Se instala sobre la cañería, con el deflector curvo hacia abajo. Es el típico de estructuras a la vista, como este simulador.' },
+    { title: 'Colgante (pendent)', text: 'Cuelga bajo la cañería con el deflector plano. Con cielo falso, lleva escudo (roseta) o queda empotrado.' },
+    { title: 'De pared (sidewall)', text: 'Va en el muro y lanza el agua hacia adelante. Útil en pasillos y habitaciones donde no conviene pasar cañería por el cielo.' },
+    { title: 'Oculto (concealed)', text: 'Queda tras una placa plana en el cielo, que se suelta con el calor antes de que opere el rociador.' },
+    { title: 'ESFR', text: 'Supresión temprana y respuesta rápida para bodegas altas: orificios grandes (K200 a K360) que apagan, no solo controlan.' },
+    { title: 'Residencial', text: 'Respuesta muy rápida y descarga alta en los muros, para dar tiempo de escape en viviendas.' },
+  ],
+  components: [
+    { name: 'Rociador', fn: 'Cuerpo de bronce con rosca, orificio calibrado (factor K), tapón con sello, marco, ampolla o fusible y deflector.' },
+    { name: 'Ampolla', fn: 'Vidrio con líquido de color que indica la temperatura de operación. 3 mm: respuesta rápida; 5 mm: respuesta estándar.' },
+    { name: 'Ramales', fn: 'Cañerías que alimentan directamente a los rociadores; su diámetro baja hacia el final.' },
+    { name: 'Matrices', fn: 'Alimentan los ramales. Matriz de alimentación desde el montante y matrices transversales.' },
+    { name: 'Montante', fn: 'Tubo vertical de entrada al sistema, con la válvula de control y la válvula de alarma.' },
+    { name: 'Válvula OS&Y', fn: 'Válvula de control de vástago ascendente: si el vástago está afuera, está abierta. Supervisada por la central.' },
+    { name: 'Válvula de alarma', fn: 'Válvula de retención con clapeta que, al abrirse por el flujo, envía agua a la cámara de retardo, al presostato y a la campana.' },
+    { name: 'Detector de flujo', fn: 'Paleta dentro de la cañería que se mueve con el agua y da la señal de alarma a la central.' },
+    { name: 'Drenaje principal', fn: 'Válvula de 2" para vaciar la red y para la prueba anual de presión estática y residual.' },
+    { name: 'Conexión de bomberos', fn: 'Siamesa exterior por donde el carro bomba inyecta agua a la red, con retención y goteo.' },
+    { name: 'Campana hidráulica', fn: 'Alarma exterior movida por el agua, que suena sin energía eléctrica.' },
+    { name: 'Prueba del inspector', fn: 'Salida con orificio igual al rociador más chico, en el punto más remoto, para probar la alarma.' },
+    { name: 'Colgadores y riostras', fn: 'Sostienen la red y, en zonas sísmicas, impiden que se balancee y se corte en un terremoto.' },
+    { name: 'Gabinete de repuestos', fn: 'Rociadores de cada tipo y temperatura, más la llave especial, para reponer de inmediato.' },
+  ],
+  sequence: [
+    { time: '0 s', title: 'Ignición', text: 'Un fuego empieza y crece. El humo suele activar antes la detección y la evacuación.' },
+    { time: '1–3 min', title: 'Gases bajo el techo', text: 'Los gases calientes suben en columna y se esparcen bajo la losa, sobre todo encima del fuego.' },
+    { time: '68 °C', title: 'Estalla la ampolla', text: 'El rociador que está sobre el fuego llega a su temperatura: el vidrio estalla y sale el agua.' },
+    { time: '+ s', title: 'Descarga', text: 'El deflector reparte el agua: moja el combustible, enfría los gases y frena el fuego.' },
+    { time: '< 90 s', title: 'Alarma de flujo', text: 'Tras la cámara de retardo, el detector de flujo y la campana dan la alarma; la central avisa a bomberos.' },
+    { time: 'Después', title: 'Restablecer', text: 'Con autorización de bomberos se cierra la válvula, se drena, se cambia el rociador por un repuesto idéntico y se reabre.' },
+  ],
+  criteria: [
+    { label: 'Clasificación de riesgos', value: 'Ligero: oficinas, colegios, hospitales. Ordinario grupo 1: estacionamientos, salas eléctricas, panaderías. Ordinario grupo 2: bodegas de cartón hasta 3,7 m, talleres, comercios. Extra grupos 1 y 2: con líquidos inflamables o mucho combustible.', ref: 'NFPA 13 · clasificación de ocupaciones' },
+    { label: 'Densidad y área de diseño', value: 'Ligero: 4,1 mm/min sobre 139 m². Ordinario 1: 6,1 mm/min sobre 139 m². Ordinario 2: 8,1 mm/min sobre 139 m². Extra 1: 12,2 mm/min sobre 232 m². Extra 2: 16,3 mm/min sobre 232 m².', ref: 'NFPA 13 · curvas densidad/área' },
+    { label: 'Caudal de mangueras y duración', value: 'Ligero: 380 L/min, 30 min. Ordinario: 950 L/min, 60 a 90 min. Extra: 1.900 L/min, 90 a 120 min.', ref: 'NFPA 13 · abastecimiento de agua' },
+    { label: 'Cobertura máxima por rociador', value: 'Pulverización estándar, calculado hidráulicamente: ligero 20,9 m², ordinario 12,1 m², extra 9,3 m².', ref: 'NFPA 13 · rociadores estándar' },
+    { label: 'Separación', value: 'Máximo 4,6 m entre rociadores (3,7 m en riesgo extra) y la mitad de eso hasta un muro. Mínimo 1,8 m entre rociadores y 10 cm hasta el muro.', ref: 'NFPA 13 · rociadores estándar' },
+    { label: 'Distancia al techo', value: 'En construcción sin obstrucciones, deflector entre 2,5 y 30 cm bajo el techo. Al menos 46 cm libres entre el deflector y lo almacenado.', ref: 'NFPA 13 · ubicación' },
+    { label: 'Temperatura y color', value: 'Ordinaria 57–77 °C (naranjo 57, rojo 68). Intermedia 79–107 °C (amarillo 79, verde 93). Alta 121–149 °C (azul 141). Extra alta 163–191 °C (morado 182). Se elige según la temperatura máxima del techo.', ref: 'NFPA 13 · temperaturas' },
+    { label: 'Respuesta rápida', value: 'Obligatoria en riesgo ligero, salvo excepciones. Ampolla de 3 mm: opera antes y deja menos rociadores abiertos.', ref: 'NFPA 13' },
+    { label: 'Factor K', value: 'Q = K·√P. Un K80 entrega 80 L/min a 1 bar. Presión mínima en cualquier rociador: 0,5 bar.', ref: 'NFPA 13 · cálculo hidráulico' },
+    { label: 'Repuestos', value: 'Menos de 300 rociadores: 6. De 300 a 1.000: 12. Más de 1.000: 24. De cada tipo y temperatura, con su llave.', ref: 'NFPA 13 · repuestos' },
+    { label: 'Prueba hidrostática', value: '13,8 bar (200 psi) durante 2 horas sin pérdida, o 3,4 bar sobre la presión de servicio si esta supera 10,3 bar.', ref: 'NFPA 13 · pruebas de aceptación' },
+    { label: 'Alarma de flujo', value: 'Debe activarse con el caudal de un solo rociador del orificio más chico; la señal a la central, dentro de 90 s.', ref: 'NFPA 13 · NFPA 72' },
+    { label: 'Conexión de bomberos', value: 'En el exterior, visible y accesible, a entre 46 cm y 1,22 m del suelo, con letrero. Se conecta en el lado del sistema de la válvula de control.', ref: 'NFPA 13 · conexión de bomberos' },
+    { label: 'Mantenimiento', value: 'Válvulas de control: revisión periódica (semanal si solo tienen sello). Alarma de flujo: trimestral (paleta y presostato, semestral). Drenaje principal: anual. Rociadores: inspección anual desde el piso; muestras a los 50 años (respuesta rápida, a los 20). Manómetros: cada 5 años.', ref: 'NFPA 25' },
+  ],
+  install: [
+    { title: 'Diseñar', text: 'Clasificar riesgos, distribuir rociadores, calcular hidráulicamente y verificar el abastecimiento de agua.' },
+    { title: 'Red enterrada y montante', text: 'Lavar la red enterrada; montar válvula de control, válvula de alarma, drenaje y detector de flujo.' },
+    { title: 'Colgadores y matrices', text: 'Anclar colgadores a la estructura y montar matrices con uniones ranuradas.' },
+    { title: 'Arriostrar', text: 'En zonas sísmicas, riostras laterales, longitudinales y de cuatro vías, más coplas flexibles.' },
+    { title: 'Ramales y rociadores', text: 'Ramales roscados y, al final, los rociadores con su llave, sin tocar la ampolla ni el marco.' },
+    { title: 'Probar y entregar', text: 'Hidrostática, prueba del inspector, drenaje principal, supervisión de válvulas, certificado y planos.' },
+  ],
+  safety: [
+    'Una válvula cerrada es la principal causa de falla de un sistema de rociadores: debe estar supervisada y encadenada abierta.',
+    'Nunca se pintan, se tapan ni se cuelgan objetos de los rociadores.',
+    'No se almacena a menos de 46 cm bajo los deflectores: el agua debe llegar al combustible.',
+    'Solo bomberos decide cuándo cerrar la válvula después de un incendio.',
+    'Un rociador que operó, se golpeó o se pintó se reemplaza por uno idéntico, nunca se repara.',
+  ],
+  typologies: {
+    lines: [
+      { name: 'Húmedo', text: 'Red siempre llena de agua. El más simple y confiable, como el de este simulador.' },
+      { name: 'Seco', text: 'Red con aire a presión; el agua entra al abrir un rociador. Para lugares que se congelan.' },
+      { name: 'Preacción', text: 'Red seca que se llena solo si la detección confirma el incendio. Para salas sensibles al agua.' },
+      { name: 'Diluvio', text: 'Rociadores abiertos y válvula de diluvio: todos descargan a la vez. Para riesgos de propagación muy rápida.' },
+    ],
+    note: 'Cada rociador debe estar listado para su uso, y se instala según su hoja de datos: tipo, factor K, temperatura, respuesta y posición.',
+  },
+  faqs: [
+    { q: '¿Se abren todos los rociadores con el humo?', a: 'No. Cada rociador opera solo con el calor de su propia ampolla. El humo no los abre, y en la mayoría de los incendios opera uno o muy pocos. Lo de todos a la vez es un sistema de diluvio, que es otra cosa.' },
+    { q: '¿Qué significa el color de la ampolla?', a: 'La temperatura de operación: rojo 68 °C, naranjo 57 °C, amarillo 79 °C, verde 93 °C, azul 141 °C. Se elige según la temperatura máxima normal del techo, para que no opere por calor ambiental.' },
+    { q: '¿Por qué la ampolla se calienta más lento que el aire?', a: 'Por su inercia térmica (índice RTI). Una ampolla de 3 mm (respuesta rápida) se calienta antes que una de 5 mm. Por eso el gas puede estar a 90 °C cuando la ampolla recién llega a 68 °C.' },
+    { q: '¿Para qué sirve la cámara de retardo?', a: 'Para que un golpe de presión del suministro no haga sonar la alarma. Solo un flujo sostenido, como el de un rociador abierto, la llena y activa el presostato y la campana.' },
+    { q: '¿Por qué se arriostra la red en Chile?', a: 'Porque en un sismo la red se balancea con la estructura. Sin riostras puede golpearse, romper uniones o soltar colgadores justo cuando más se necesita.' },
+  ],
+};

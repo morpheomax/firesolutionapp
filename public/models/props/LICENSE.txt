@@ -1,0 +1,5 @@
+Modelos 3D de dominio público (CC0 1.0), Poly Haven — https://polyhaven.com/license
+Optimizados para la web (geometría meshopt, texturas WebP 256 px).
+Originales: utility_box_01, exterior_aircon_unit,
+fire_hydrant, dining_chair_02, metal_office_desk, steel_frame_shelves_01,
+security_camera_01, cardboard_box_01.

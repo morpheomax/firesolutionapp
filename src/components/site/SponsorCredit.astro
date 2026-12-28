@@ -1,0 +1,17 @@
+---
+// "Con el auspicio de": línea bajo cada simulador 3D con el auspiciador principal.
+// No muestra nada mientras no haya auspiciador principal activo (src/data/sponsors.js).
+import { sponsorsByTier, sponsorsVisible } from '../../data/sponsors.js';
+const [main] = sponsorsVisible ? sponsorsByTier('principal') : [];
+---
+
+{
+	main && (
+		<p class="mt-3 flex items-center gap-2 text-xs text-slate-500">
+			<span>Con el auspicio de</span>
+			<a href={main.url} target="_blank" rel="noopener sponsored" class="inline-flex items-center" title={main.name}>
+				<img src={main.logo} alt={main.name} loading="lazy" class="h-5 w-auto object-contain" />
+			</a>
+		</p>
+	)
+}

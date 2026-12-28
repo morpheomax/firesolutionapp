@@ -1,0 +1,5 @@
+Vehículos 3D de dominio público (CC0 1.0 Universal): uso comercial permitido, sin atribución obligatoria.
+Autor: Quaternius (https://quaternius.com), vía https://poly.pizza
+Modelos: sedán, hatchback, SUV, camioneta pickup y camión de reparto.
+Optimizados con glTF-Transform (cuantización, meshopt, texturas WebP 256 px).
+Sin marcas: los modelos son genéricos.

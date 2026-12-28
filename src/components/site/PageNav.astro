@@ -1,0 +1,46 @@
+---
+// Índice "En esta página": barra fija bajo la cabecera con resaltado de la sección visible.
+interface Props {
+	items: { href: string; label: string }[];
+	wide?: boolean;
+}
+const { items, wide = false } = Astro.props;
+import Container from './Container.astro';
+---
+
+<nav aria-label="En esta página" class="page-nav sticky top-14 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
+	<Container wide={wide}>
+		<ul class="no-scrollbar -mx-1 flex gap-1 overflow-x-auto py-2">
+			{
+				items.map((it) => (
+					<li class="shrink-0">
+						<a href={it.href} class="block rounded-full px-3 py-1.5 text-sm text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 aria-[current=true]:bg-slate-950 aria-[current=true]:text-white">
+							{it.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</Container>
+</nav>
+
+<script>
+	for (const nav of document.querySelectorAll<HTMLElement>('.page-nav')) {
+		const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+		const targets = links.map((a) => document.getElementById(a.hash.slice(1))).filter((el): el is HTMLElement => !!el);
+		const setActive = (id: string) =>
+			links.forEach((a) => {
+				const on = a.hash === `#${id}`;
+				a.setAttribute('aria-current', String(on));
+				if (on) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+			});
+		const io = new IntersectionObserver(
+			(entries) => {
+				const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+				if (visible[0]) setActive(visible[0].target.id);
+			},
+			{ rootMargin: '-120px 0px -60% 0px' },
+		);
+		targets.forEach((t) => io.observe(t));
+	}
+</script>

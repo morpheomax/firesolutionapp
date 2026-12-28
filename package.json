@@ -8,9 +8,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/build-seo.mjs && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "seo": "node scripts/build-seo.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.7",

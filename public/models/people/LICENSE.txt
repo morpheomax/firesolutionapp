@@ -1,0 +1,6 @@
+Modelos de personas 3D (worker, business, casual, woman, woman-dress)
+Autor: Quaternius (https://quaternius.com) · Ultimate Animated Character Pack
+Licencia: CC0 1.0 Universal (dominio público) — uso comercial permitido, sin atribución obligatoria.
+Fuente: https://poly.pizza (Quaternius). Optimizados con glTF-Transform (animaciones
+recortadas a walk/idle/run/interact/wave, cuantización y compresión meshopt).
+Las animaciones masculinas viven en worker.glb (business y casual las comparten); woman y woman-dress traen las suyas.

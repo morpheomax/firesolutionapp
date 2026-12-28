@@ -1,0 +1,4 @@
+Texturas PBR con licencia CC0 1.0 (dominio público) de Poly Haven (polyhaven.com).
+Uso libre, también comercial, sin atribución obligatoria.
+Reducidas y convertidas a WebP (color 1024 px, normal 512 px) para la web.
+Conjuntos: asphalt_02, concrete_pavement, grass_ground, painted_plaster_wall, large_grey_tiles, concrete_floor_painted.

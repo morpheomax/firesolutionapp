@@ -1,0 +1,74 @@
+---
+// Franja de auspiciadores: aparece sobre el pie de página en todo el sitio.
+// Muestra los logos activos y, en los espacios libres, invita a auspiciar.
+import Container from './Container.astro';
+import { tiers, sponsorsByTier, sponsorsVisible } from '../../data/sponsors.js';
+interface Props {
+	wide?: boolean;
+}
+const { wide = false } = Astro.props;
+const principal = sponsorsByTier('principal');
+const partners = sponsorsByTier('patrocinador');
+const partnerSlots = tiers.find((t) => t.id === 'patrocinador')!.slots;
+const freePartner = Math.max(0, partnerSlots - partners.length);
+const collaborators = sponsorsByTier('colaborador');
+---
+
+{sponsorsVisible && <section aria-labelledby="sponsor-title" class="mt-20 border-t border-slate-200 bg-slate-50">
+	<Container wide={wide} class="py-8">
+		<div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+			<div>
+				<p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Auspiciadores</p>
+				<h2 id="sponsor-title" class="mt-1 text-sm font-semibold text-slate-800">Este recurso es gratuito gracias a quienes lo apoyan</h2>
+			</div>
+			<a href="/auspicia/" class="text-sm font-medium text-red-600 hover:underline">Quiero auspiciar →</a>
+		</div>
+
+		<ul class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+			{
+				principal.length ? (
+					principal.map((s) => (
+						<li class="col-span-2 sm:col-span-3 lg:col-span-1">
+							<a href={s.url} target="_blank" rel="noopener sponsored" class="flex h-20 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 transition hover:border-slate-300 hover:shadow-sm" title={`${s.name} · Auspiciador principal`}>
+								<img src={s.logo} alt={s.name} loading="lazy" class="max-h-12 w-auto max-w-full object-contain" />
+							</a>
+						</li>
+					))
+				) : (
+					<li class="col-span-2 sm:col-span-3 lg:col-span-1">
+						<a href="/auspicia/" class="flex h-20 flex-col items-center justify-center rounded-xl border border-dashed border-red-200 bg-white text-center transition hover:border-red-400">
+							<span class="text-xs font-semibold text-red-600">Auspiciador principal</span>
+							<span class="text-[11px] text-slate-500">Espacio disponible</span>
+						</a>
+					</li>
+				)
+			}
+			{
+				partners.map((s) => (
+					<li>
+						<a href={s.url} target="_blank" rel="noopener sponsored" class="flex h-20 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 transition hover:border-slate-300 hover:shadow-sm" title={s.name}>
+							<img src={s.logo} alt={s.name} loading="lazy" class="max-h-10 w-auto max-w-full object-contain" />
+						</a>
+					</li>
+				))
+			}
+			{
+				Array.from({ length: freePartner }, () => (
+					<li>
+						<a href="/auspicia/" class="flex h-20 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white/70 text-center transition hover:border-slate-400">
+							<span class="text-xs font-medium text-slate-600">Tu logo aquí</span>
+							<span class="text-[11px] text-slate-400">Patrocinador</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		{
+			collaborators.length > 0 && (
+				<p class="mt-4 text-xs text-slate-500">
+					Colaboran: {collaborators.map((s, i) => (<><a href={s.url} target="_blank" rel="noopener sponsored" class="text-slate-700 hover:underline">{s.name}</a>{i < collaborators.length - 1 ? ' · ' : ''}</>))}
+				</p>
+			)
+		}
+	</Container>
+</section>}
