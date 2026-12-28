@@ -14,7 +14,7 @@
     "productionUrl": "https://fireapp.innext.cl",
     "deployment": "static dist/ (pnpm build) uploaded to hosting; HTTPS required for service worker",
     "status": {
-      "updated": "2026-12-26",
+      "updated": "2026-12-28",
       "done": [
         "module 01 3D + timeline",
         "logistics with outbound dock 0",
@@ -50,9 +50,13 @@
         "detection & alarm system NFPA 72: guide + 3D simulator (addressable FACP, SLC class A, ASD, duct detector, supervised sprinkler riser, modules) in data building",
         "commercial kitchen wet chemical system (NFPA 17A/96): guide + simulator; realistic generic detection devices (devices.js)",
         "careful animations (walk by distance, evacPace, doors by proximity, path check) and clean synthesized sound (sfx.js)",
-        "real CC0 PBR textures (realTextures.js, world-space UV, color/detail modes) and 8 optimized CC0 3D props (props.js, meshopt + WebP 256, ~540 KB)"
+        "real CC0 PBR textures (realTextures.js, world-space UV, color/detail modes) and 8 optimized CC0 3D props (props.js, meshopt + WebP 256, ~540 KB)",
+        "dry pipe sprinklers (NFPA 13): unheated warehouse, dry valve + accelerator, air, pitched network, auxiliary drain, trip test with water delivery time (/sistemas/rociadores-secos/)",
+        "deluge water spray (NFPA 15) for oil power transformers: diaphragm deluge valve, pneumatic pilot line with pilot heads, open nozzle rings aimed at surfaces, pit + firewall, flow test, de-energization (/sistemas/diluvio/)",
+        "per-system improvement plan docs/improvement-plan.md (one system per session)"
       ],
       "pending": [
+        "follow docs/improvement-plan.md: one system per session",
         "verify Organization url innext.cl and isAccessibleForFree/'gratuito'",
         "test native fullscreen + PWA install on iOS/Android",
         "deploy + Search Console sitemap",
@@ -66,7 +70,8 @@
         "confirm sponsor contact e-mail in src/data/sponsors.js (placeholder contacto@innext.cl) and add first sponsor logos",
         "specialist review of the inert gas values (40 %, O2 12.5 %, 60 s, orifice ~60 bar) and of the clean agent piping rules vs listed design manuals (manuals used internally, never cited)",
         "next stage: NFPA 72 detection and alarm, commercial kitchens (wet chemical, NFPA 17A/96), each with guide + simulator; realistic floor/wall textures",
-        "check realistic people performance on real phones (5 skinned models, ~2 MB lazy-loaded)"
+        "check realistic people performance on real phones (5 skinned models, ~2 MB lazy-loaded)",
+        "specialist review of dry pipe and deluge values (NFPA 15 densities, response time, electrical clearances)"
       ]
     },
     "siteMap": {
@@ -625,7 +630,9 @@
         "foam": "tank farm (slot tankFarm): fixed-roof gasoline tank 26 m in NFPA 30 dike, foam house (OS&Y, deluge, bladder tank 4800 L, 3 % ratio controller), solution main, 2 type II foam chambers, 2 monitors, 2 hose cabinets, flame detection; 4.1 L/min·m2, 2177 L/min, 55 min",
         "extinguishers": "data building (slot serverHall): 6 portable extinguishers by hazard (ABC dry chemical, CO2 in UPS room, clean agent in server room and NOC), signs, 22.9 m travel rings, mounting height; monthly/annual/6-year/hydrostatic; storeroom fire put out with PASS by a trained worker",
         "preaction": "server room 10x7x3.2 m (data hall), single-interlock preaction: 3-inch riser with OS&Y, diaphragm deluge valve + trim (priming, solenoid, manual release, alarm switch), riser check, air compressor with maintenance device and low-air switch, 12 dry pendents on 3 branches with pitch, cross-zoned detection (A/B), releasing panel, inspector test; tests (hydro, 24 h air, low air, trip, NFPA 25) and a fire with release, fill and one operating head",
-        "standpipe": "6-storey office tower (slot tower, towerSite.js): Class I combined 6-inch wet standpipe in the protected stair, 2.5-inch hose valves per main landing, PIV, FDC with check and drip, floor control per floor (butterfly with tamper, flow switch, test & drain to drain riser), per-floor sprinkler networks, roof test header, stair and exit fire doors that open by proximity, translucent cutaway on the stair south wall; tests (hydro, roof flow, floor control, NFPA 25) and a 5th-floor fire with evacuation down the stair, fire engine at hydrant + FDC, crew climbing to floor 4 hose valve and attacking on floor 5"
+        "standpipe": "6-storey office tower (slot tower, towerSite.js): Class I combined 6-inch wet standpipe in the protected stair, 2.5-inch hose valves per main landing, PIV, FDC with check and drip, floor control per floor (butterfly with tamper, flow switch, test & drain to drain riser), per-floor sprinkler networks, roof test header, stair and exit fire doors that open by proximity, translucent cutaway on the stair south wall; tests (hydro, roof flow, floor control, NFPA 25) and a 5th-floor fire with evacuation down the stair, fire engine at hydrant + FDC, crew climbing to floor 4 hose valve and attacking on floor 5",
+        "dryPipe": "unheated warehouse 30x20x7 m (slot coldStore, coldWarehouseSite.js): heated valve room, differential dry valve + accelerator (dryDeluge.js dryPipeRiser), compressor + air maintenance, 80 upright K80 heads on pitched branches 4 mm/m and mains 2 mm/m, canopy branch with double-valve auxiliary drain, inspector test, FDC with ball drip, gong; trip test 38 s vs 50 s",
+        "deluge": "substation yard (slot transformerYard, transformerYardSite.js): 2 oil transformers 66/13.8 kV on stone pits + firewall + line gantry; valve house with 2 diaphragm deluge valves (delugeRiser: priming line, dry pilot actuator, manual release); dry 4in feed with low-point drain; lower ring 1.0 m, upper ring 3.45 m, spill nozzles, open nozzles aimed at surfaces (instanced); pneumatic pilot ring 4.0 m with 8 pilot heads 68 C + test valve; kV HUD drops on relay trip"
       },
       "stateKeys": "panel (string), countdown, fire, smoke, det1, det2, strobe, door, person, personVisible + scenario keys (conc, cylP, discharge, sign, hvac, damper, vent, doorfan | lockout, siren, louvers, genset, o2 | mist, flush, water, n2, temp, fuel, vents, engine)",
       "brands": "text only in component fiche (ref) with verify note"

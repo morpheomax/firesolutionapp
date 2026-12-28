@@ -8,6 +8,8 @@ import { waterMistSim } from './waterMist.js';
 import { sprinklersSim } from './sprinklers.js';
 import { preactionSim } from './preaction.js';
 import { standpipeSim } from './standpipe.js';
+import { dryPipeSim } from './dryPipe.js';
+import { delugeSim } from './deluge.js';
 
 // Simuladores 3D de riesgos especiales, por slug del sistema (src/data/systems.js).
 const factories = {
@@ -23,6 +25,8 @@ const factories = {
   rociadores: () => sprinklersSim,
   'accion-previa': () => preactionSim,
   montantes: () => standpipeSim,
+  'rociadores-secos': () => dryPipeSim,
+  diluvio: () => delugeSim,
 };
 
 export const hazardSimSlugs = Object.keys(factories);

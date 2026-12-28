@@ -11,7 +11,7 @@ const MODES = [
 ];
 
 /** Edificio del campus que protege cada escenario (ver src/three/hazards/campusLayout.js). */
-const SLOT_BY_SCENARIO = { fk5112: 'serverHall', hfc227ea: 'serverHall', ig541: 'serverHall', co2: 'elecRoom', waterMist: 'turbine', detection: 'serverHall', kitchen: 'kitchen', foam: 'tankFarm', extinguishers: 'serverHall', sprinklers: 'serverHall', preaction: 'serverHall', standpipe: 'tower' };
+const SLOT_BY_SCENARIO = { fk5112: 'serverHall', hfc227ea: 'serverHall', ig541: 'serverHall', co2: 'elecRoom', waterMist: 'turbine', detection: 'serverHall', kitchen: 'kitchen', foam: 'tankFarm', extinguishers: 'serverHall', sprinklers: 'serverHall', preaction: 'serverHall', standpipe: 'tower', dryPipe: 'coldStore', deluge: 'transformerYard' };
 
 const CAMPUS_LEGEND = [
   { label: 'Personal', color: 'bg-lime-400' },
@@ -139,7 +139,7 @@ export default function HazardSimulator({ simId }) {
               xray={false}
               soundTitle="Sonido ambiente: entorno, sala, alarmas, sirena y descarga"
               startLabel="▶ Ver instalación e incendio"
-              mapTitle={slot === 'tower' ? 'Plano del edificio de oficinas' : slot === 'tankFarm' ? 'Plano del patio de estanques' : slot === 'kitchen' ? 'Plano del restaurante' : slot === 'serverHall' ? 'Plano del edificio de datos' : 'Plano del campus'}
+              mapTitle={slot === 'coldStore' ? 'Plano de la bodega' : slot === 'transformerYard' ? 'Plano del patio de transformadores' : slot === 'tower' ? 'Plano del edificio de oficinas' : slot === 'tankFarm' ? 'Plano del patio de estanques' : slot === 'kitchen' ? 'Plano del restaurante' : slot === 'serverHall' ? 'Plano del edificio de datos' : 'Plano del campus'}
               mapLegend={CAMPUS_LEGEND}
               renderMap={(live, viewer) => <CampusMap slot={slot} cam={live?.cam} agents={live?.agents} onPick={(x, z) => viewer?.teleport(x, z)} />}
               extraTools={

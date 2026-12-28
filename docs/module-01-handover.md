@@ -423,7 +423,18 @@
 - **Sponsors hidden (user decision):** `sponsorsVisible = false` in `src/data/sponsors.js` hides the menu link, the footer link, the sponsor strip and the credit under the simulators, and takes `/auspicia/` out of the sitemap. The page is still built, with `noindex`. To show it: set `true`, build and upload.
 - Service worker `fireapp-v15`.
 
+## Revision 23 (2026-12-28) — dry pipe sprinklers (NFPA 13) and deluge for transformers (NFPA 15)
+
+- **Dry pipe** (`/sistemas/rociadores-secos/`, slot `coldStore`): unheated 30 × 20 m warehouse (`coldWarehouseSite.js`, `COLD_SITE`) with a heated valve room. `dryPipeRiser` (differential clapper valve with full trim and accelerator), air compressor with air maintenance device, 80 upright heads on pitched branch lines and mains (4 / 2 mm/m), canopy branch with a double-valve auxiliary drain at the trapped low point, inspector's test on the most remote branch, FDC with check and ball drip, water motor gong. Timeline: install, hydro / 24 h air test / trip test with water delivery time (38 s against 50 s), reset, auxiliary drains, NFPA 25; fire on a pallet stack (one head opens, air escapes, valve trips, water transits, discharge), evacuation split into `f-evac` + `f-exit`, fire engine at hydrant and FDC, restore.
+- **Deluge** (`/sistemas/diluvio/`, slot `transformerYard`): substation yard (`transformerYardSite.js`, `YARD_SITE`) with two 66/13,8 kV oil transformers (`powerTransformer`: tank with ribs, radiator banks, conservator with gas relay, HV/LV porcelain bushings, control cabinet) on stone-filled containment pits, concrete firewall, line gantry with arresters and conductors, heated valve house with two `delugeRiser` (diaphragm valve, priming line, dry pilot actuator, manual release, alarm switch, drain), control building, road with hydrant. Scenario `scenarios/deluge.js`: dry 4" feed on stands with low-point drain, lower ring (radiators and tank sides), upper ring above the lid (lid and conservator), spill-area nozzles; each open nozzle aimed at its surface (instanced `sprayNozzle`), directional spray effect; pneumatic pilot ring with 8 pilot heads (68 °C) and heat collectors, pilot test valve; T2 has its own identical system (static). Timeline: install (incl. electrical clearance step), hydro, pilot test, full flow test with the transformer de-energized, drain, reset, trip test with the pilot test valve, NFPA 25; fire: bushing failure → relay de-energizes (HUD kV 66 → 0) → pilot head fuses → actuator opens → all nozzles discharge; walking evacuation; fire brigade waits at the gate until de-energization is confirmed; restore.
+- Guides `rociadores-secos.js` and `diluvio.js`. Deluge densities 10,2 / 6,1 mm/min are stated as reference values (NFPA 15 text not available to verify; specialist must confirm). NFPA 15 (2027) and NFPA 850 (2026, from nfpa.org currentEditionYear) added to `standards.js`.
+- Hydrants now drawn in both sites (`placeProp 'fire-hydrant'`); cold-site hydrant moved off the road, yard hydrant moved away from the gate.
+- Checks: `paths.mjs` 0 crossings (dry 9 people, deluge 7); both pages load without `?debug`. OG images `og-rociadores-secos.jpg`, `og-diluvio.jpg`. 17 → 18 pages. Service worker `fireapp-v16`.
+- **Improvement plan:** `docs/improvement-plan.md` — one system per session (day 1 shared base: HQ bloom, color grading, PBR library; then each system).
+
 ## Pending (next session)
+- Follow `docs/improvement-plan.md`, one system per session (user request 2026-12-27).
+- Specialist review of dry pipe and deluge values (NFPA 13 dry rules, NFPA 15 densities, response time, electrical clearances).
 - Check frame rate on real phones with the new trees (≈ 6 k vertices each, instanced) and the HDRI.
 - After deploying, check in GA4 → Reports → Realtime that visits arrive (`G-SCP3PP9VKL`).
 
@@ -448,7 +459,7 @@
 
 ## Recommended Next Module
 
-- Sprinklers are done. Possible next: dry or preaction sprinkler system, standpipes and hose systems (NFPA 14).
+- All planned water systems are done (wet, preaction, dry, deluge, standpipes). Next: the per-system improvement plan in `docs/improvement-plan.md`.
 
 ## Resume Notes
 

@@ -11,6 +11,8 @@
 - [Bombeo contra incendio](https://fireapp.innext.cl/sistemas/bombeo-contra-incendio/) (Simulador 3D; NFPA 20 (2025), NFPA 22 (2023), NFPA 24 (2025), NFPA 13 (2025), NFPA 72 (2025), NFPA 25 (2026)): Cómo se instala, se prueba y se activa una caseta de bombas NFPA 20 con bomba eléctrica, diésel y jockey para un centro de distribución.
 - [Rociadores automáticos](https://fireapp.innext.cl/sistemas/rociadores/) (Simulador 3D; NFPA 13 (2025), NFPA 24 (2025), NFPA 25 (2026), NFPA 72 (2025)): Rociadores K80 de ampolla, montante con válvula de alarma, conexión de bomberos, prueba del inspector y arriostramiento sísmico; solo opera el rociador que está sobre el fuego.
 - [Rociadores de acción previa](https://fireapp.innext.cl/sistemas/accion-previa/) (Simulador 3D; NFPA 13 (2025), NFPA 72 (2025), NFPA 25 (2026), NFPA 75 (2024)): Sala de servidores con preacción de simple enclavamiento: válvula de diafragma con solenoide, aire de supervisión, rociadores colgantes secos, red con pendiente y detección por cruce de zonas.
+- [Rociadores de tubería seca](https://fireapp.innext.cl/sistemas/rociadores-secos/) (Simulador 3D; NFPA 13 (2025), NFPA 25 (2026), NFPA 24 (2025)): Bodega sin calefacción con válvula seca de clapeta diferencial y acelerador en una sala calefaccionada, red con pendiente, drenaje auxiliar y prueba de disparo con tiempo de entrega de agua.
+- [Diluvio para transformadores](https://fireapp.innext.cl/sistemas/diluvio/) (Simulador 3D; NFPA 15 (2027), NFPA 13 (2025), NFPA 25 (2026), NFPA 72 (2025), NFPA 850 (2026)): Transformador de poder en aceite con válvula de diluvio de diafragma, línea piloto neumática con rociadores piloto, anillos de boquillas abiertas, foso de contención y muro cortafuego.
 - [Montantes y mangueras](https://fireapp.innext.cl/sistemas/montantes/) (Simulador 3D; NFPA 14 (2027), NFPA 13 (2025), NFPA 24 (2025), NFPA 25 (2026), NFPA 72 (2025)): Edificio de oficinas de 6 pisos con montante combinado de 150 mm: válvulas de manguera en la escalera, siamesa, control de rociadores por piso y cabezal de prueba en la cubierta.
 - [Agua nebulizada](https://fireapp.innext.cl/sistemas/agua-nebulizada/) (Simulador 3D; NFPA 750 (2027)): Agua a presión que sale en gotas muy finas: enfría, desplaza oxígeno junto a la llama y bloquea el calor radiante usando una fracción del agua de un rociador.
 
@@ -320,6 +322,195 @@ Línea de tiempo interactiva en la misma página:
 - Sin enclavamiento: Abre lo que ocurra primero: detección o rociador. Da agua más rápido que un sistema seco.
 - Preacción + agente limpio: El agente limpio apaga el amago sin agua; los rociadores quedan como respaldo si el fuego sigue.
 - Nota: El conjunto de preacción (válvula, trim, solenoide y panel) se instala como un conjunto listado, siguiendo el manual del fabricante, sin cambiar piezas.
+
+## Rociadores de tubería seca — guía técnica (https://fireapp.innext.cl/sistemas/rociadores-secos/)
+
+Un sistema seco es una red de rociadores llena de aire a presión en vez de agua. Se usa donde la temperatura baja de 4 °C y una red húmeda se congelaría: bodegas sin calefacción, estacionamientos abiertos, andenes, aleros y cámaras de frío. El agua espera bajo una válvula seca, en un recinto calefaccionado, y entra a la red solo cuando un rociador se abre.
+
+- Norma: NFPA 13 (mantenimiento: NFPA 25)
+- Uso: Áreas bajo 4 °C
+- Área de diseño: +30 % respecto de un sistema húmedo
+- Prueba de aire: 2,8 bar, 24 h, pérdida ≤ 0,1 bar
+
+### Simulador 3D (Rociadores secos en una bodega sin calefacción)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. ¿Por qué un sistema seco? (NFPA 13 · protección contra congelamiento)
+2. Diseño: riesgo y área de operación aumentada (NFPA 13 · cálculo de sistemas secos)
+3. Sala de válvulas calefaccionada (NFPA 13 · recinto de la válvula seca)
+4. Válvula seca de clapeta diferencial (NFPA 13 · válvulas de tubería seca)
+5. Acelerador (NFPA 13 · dispositivos de apertura rápida)
+6. Compresor y mantención de aire (NFPA 13 · suministro de aire)
+7. Matrices con pendiente hacia el montante (NFPA 13 · pendiente de cañerías en sistemas secos)
+8. Ramales con pendiente de 4 mm/m (NFPA 13 · drenaje de sistemas secos)
+9. Rociadores montantes (NFPA 13 · rociadores en sistemas secos)
+10. Alero del andén y drenaje auxiliar (NFPA 13 · drenajes auxiliares)
+11. Prueba del inspector en el ramal más remoto (NFPA 13 · conexión de prueba en sistemas secos)
+12. Siamesa y alarma hidráulica (NFPA 13 · conexiones de bomberos)
+13. Prueba hidrostática (NFPA 13 · prueba hidrostática)
+14. Prueba de aire: 2,8 bar durante 24 horas (NFPA 13 · prueba de aire)
+15. Prueba de disparo: tiempo de entrega de agua (NFPA 13 · tiempo de entrega de agua, NFPA 25 · prueba de disparo)
+16. Rearme después del disparo (NFPA 25 · restablecimiento de válvulas secas)
+17. Drenaje auxiliar antes del invierno (NFPA 25 · drenajes auxiliares)
+18. Inspección, prueba y mantenimiento (NFPA 25) (NFPA 25 · sistemas secos)
+19. Operación normal en invierno (NFPA 13)
+20. Incendio en una pila de pallets (NFPA 13 · respuesta del rociador)
+21. Abre el rociador: sale aire, no agua (NFPA 13 · rociadores)
+22. El acelerador y la válvula disparan (NFPA 13 · válvulas de tubería seca)
+23. Llega el agua y descarga (NFPA 13 · tiempo de entrega de agua)
+24. Evacuación caminando (NFPA 101 · medios de egreso)
+25. Salida al punto de encuentro (NFPA 101 · medios de egreso)
+26. Bomberos se conecta al hidrante y a la siamesa (NFPA 13 · conexiones de bomberos)
+27. Fuego controlado (NFPA 13)
+28. Rearme: drenar todo antes de que se congele (NFPA 25 · restablecimiento de válvulas secas)
+
+### Cómo funciona
+- La red está llena de aire (o nitrógeno) a una presión mayor que el punto de disparo de la válvula. El compresor la mantiene a través de un dispositivo de mantención de aire.
+- La válvula seca tiene una clapeta diferencial: el aire empuja sobre un área varias veces mayor que el asiento del agua. Por eso poco aire, por ejemplo 2,5 bar, sostiene el agua a 6 bar.
+- Cuando un rociador se abre por el calor, primero sale aire. La presión baja; el acelerador detecta la caída y adelanta el disparo.
+- Al llegar al punto de disparo, la clapeta se abre, el agua llena la red y sale por el rociador abierto. Suena la campana hidráulica y el presostato da la alarma.
+- Entre el disparo y la descarga pasa un tiempo: es el retardo propio del sistema seco. Por eso su área de diseño es mayor y se limita la capacidad de la red o se verifica el tiempo de entrega de agua.
+
+### Componentes
+- Válvula seca: Separa el agua del aire con una clapeta diferencial. Va en un recinto a 4 °C o más.
+- Trim: Manómetros de agua y de aire, copa de cebado, goteo de la cámara intermedia, presostato de alarma, prueba de alarma y drenaje principal.
+- Acelerador: Detecta la caída de presión y envía aire a la cámara intermedia para que la válvula dispare antes.
+- Compresor y mantención de aire: Llenan la red en 30 minutos o menos y mantienen la presión con caudal limitado.
+- Presostato de baja presión de aire: Avisa si la red pierde aire, antes de que la válvula dispare.
+- Rociadores montantes: Hacia arriba, para que no quede agua atrapada. Los colgantes deben ser secos listados.
+- Red con pendiente: Ramales con al menos 4 mm/m y matrices con 2 mm/m hacia un drenaje.
+- Drenajes auxiliares: En cada punto bajo atrapado, con doble válvula para drenar sin perder el aire.
+- Prueba del inspector: En el ramal más remoto: mide el tiempo de entrega de agua en la prueba de disparo.
+- Conexión de bomberos: Entra aguas abajo de la válvula seca, con retención y goteo automático.
+
+### Secuencia de activación
+1. [0 s] Fuego: Una pila de pallets se enciende y los gases calientes suben bajo la cubierta.
+2. [68 °C] Rociador abierto: Estalla la ampolla. Sale aire y la presión de la red empieza a bajar.
+3. [+ s] Disparo: El acelerador actúa y la clapeta se abre al llegar al punto de disparo. Suena la campana hidráulica.
+4. [≤ 50 s] Descarga: El agua recorre la red y sale por el rociador abierto. Solo opera el que se calentó.
+5. [Bomberos] Siamesa: El carro bomba refuerza el sistema por la conexión de bomberos.
+6. [Después] Drenar y rearmar: Se drena toda la red, se cambia el rociador, se rearma la clapeta y se repone el aire.
+
+### Criterios de diseño
+- Cuándo usarlo: Donde la temperatura puede bajar de 4 °C. Si el área calefaccionada es pequeña, a veces conviene un ramal con anticongelante listado o rociadores secos desde una red húmeda. (NFPA 13 · protección contra congelamiento)
+- Área de diseño: Se aumenta un 30 % respecto del área de un sistema húmedo, sin cambiar la densidad. Ejemplo: riesgo ordinario grupo 2, 8,1 mm/min sobre 181 m² en vez de 139 m². (NFPA 13 · cálculo de sistemas secos)
+- Capacidad y tiempo de entrega: Hasta 1.893 L (500 gal) sin acelerador, o 2.839 L (750 gal) con acelerador, no se exige tiempo de entrega. Sobre eso, el agua debe llegar dentro del tiempo de la tabla: riesgo ligero 60 s (1 rociador), ordinario 50 s (2), extra 45 s (4), almacenamiento en altura 40 s (4). (NFPA 13 · tiempo de entrega de agua)
+- Presión de aire: La que indique el listado de la válvula, normalmente unos 1,4 bar (20 psi) sobre el punto de disparo. El compresor debe llenar la red en 30 minutos o menos. (NFPA 13 · suministro de aire)
+- Rociadores: Montantes, colgantes secos listados o colgantes en áreas calefaccionadas. No se usan colgantes normales en la red con aire. (NFPA 13 · rociadores en sistemas secos)
+- Pendiente y drenaje: Ramales 4 mm/m y matrices 2 mm/m como mínimo. Cada punto bajo atrapado lleva un drenaje auxiliar, de doble válvula si está en zona de congelamiento. (NFPA 13 · drenaje)
+- Recinto de la válvula: Calefaccionado a 4 °C o más, protegido contra daño mecánico y accesible para bomberos. (NFPA 13 · válvulas de tubería seca)
+- Corrosión: Se recomienda cañería galvanizada, aire seco o nitrógeno. La humedad del aire condensa en la red y forma hielo y óxido. (NFPA 13 · sistemas secos)
+- Pruebas de aceptación: Hidrostática a 13,8 bar durante 2 h; prueba de aire a 2,8 bar durante 24 h con pérdida máxima de 0,1 bar; prueba de disparo con medición del tiempo de entrega en la prueba del inspector. (NFPA 13 · pruebas de aceptación)
+- Mantenimiento: Temperatura del recinto de la válvula en tiempo frío; presiones de aire y agua; alarma de baja presión de aire; nivel del agua de sello; drenajes auxiliares antes del invierno; prueba de disparo parcial cada año y completa cada 3 años. (NFPA 25 · sistemas secos)
+
+### Seguridad
+- Después de cada disparo o prueba se drena toda la red, incluidos los drenajes auxiliares: el agua que queda se congela y revienta la cañería.
+- La válvula seca se rearma siguiendo el manual del conjunto listado, revisando la clapeta y el asiento.
+- La calefacción del recinto de la válvula debe estar supervisada: si falla en invierno, se congela el agua bajo la clapeta.
+- Antes de una prueba de disparo se avisa a la central de monitoreo y se planifica el destino del agua.
+- Solo bomberos decide cuándo cerrar el sistema después de un incendio.
+
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- Bodega con sala de válvulas: Una válvula seca para toda la nave, en una sala calefaccionada.
+- Estacionamiento: Red seca en losas abiertas; en edificios con pisos calefaccionados, la válvula queda en un piso interior.
+- Andén o alero desde una red húmeda: Una válvula seca auxiliar o rociadores secos alimentados desde la red húmeda del edificio.
+- Cámara de frío: Red seca o de preacción con aire seco o nitrógeno y entrada a la cámara con lazo de congelamiento.
+- Nota: La válvula seca, el acelerador y el trim se instalan como un conjunto listado, siguiendo el manual del fabricante, sin cambiar piezas.
+
+## Diluvio para transformadores — guía técnica (https://fireapp.innext.cl/sistemas/diluvio/)
+
+Un sistema de diluvio tiene boquillas abiertas: cuando la válvula se abre, el agua sale por todas a la vez. Se usa donde el fuego puede crecer muy rápido o en tres dimensiones y hay que mojar todo el equipo de inmediato, como un transformador de poder en aceite, un estanque de líquido inflamable o un equipo de proceso. La válvula se abre con un sistema de detección independiente.
+
+- Norma: NFPA 15 (mantenimiento: NFPA 25)
+- Boquillas: Abiertas: descargan todas a la vez
+- Densidad de ejemplo: 10,2 mm/min en superficies del transformador
+- Detección: Línea piloto neumática, eléctrica o hidráulica
+
+### Simulador 3D (Diluvio en un transformador de poder)
+Funciones: pantalla completa (tecla F), caminar en primera persona por el campus, recorridos guiados, plano del campus, sonido ambiente, calidad HQ y fichas técnicas por componente.
+Línea de tiempo interactiva en la misma página:
+1. ¿Por qué un sistema de diluvio? (NFPA 15 · aplicaciones)
+2. El patio: foso, muro cortafuego y caseta (NFPA 15 · ubicación de la válvula, NFPA 850)
+3. Caseta de válvulas (NFPA 15 · válvulas, NFPA 13 · supervisión de válvulas)
+4. Válvula de diluvio de diafragma (NFPA 15 · válvulas de diluvio)
+5. Actuador piloto seco y disparo manual (NFPA 15 · accionamiento)
+6. Aire de la línea piloto (NFPA 15 · detección neumática)
+7. Matriz de alimentación seca (NFPA 15 · cañerías y drenaje)
+8. Anillos de boquillas alrededor del transformador (NFPA 15 · densidad de diseño para transformadores)
+9. Boquilla abierta orientada (NFPA 15 · boquillas)
+10. Distancia a las partes energizadas (NFPA 15 · distancias eléctricas)
+11. Rociadores piloto: el detector (NFPA 15 · detección, NFPA 72)
+12. Alarmas y segundo transformador (NFPA 15 · alarmas, NFPA 72)
+13. Prueba hidrostática (NFPA 15 · pruebas de aceptación)
+14. Prueba de la línea piloto (NFPA 15 · pruebas, NFPA 72)
+15. Prueba de flujo: patrón de descarga (NFPA 15 · prueba de descarga completa, NFPA 25)
+16. Drenar la red (NFPA 15 · drenaje)
+17. Rearme de la válvula (NFPA 25 · restablecimiento de válvulas de diluvio)
+18. Prueba de disparo con la válvula de prueba piloto (NFPA 25 · prueba de disparo de válvulas de diluvio)
+19. Inspección, prueba y mantenimiento (NFPA 25) (NFPA 25 · sistemas de aspersión de agua)
+20. Operación normal (NFPA 15)
+21. Falla de un aislador pasante (NFPA 850 · protección de transformadores)
+22. Abre un rociador piloto (NFPA 15 · detección neumática)
+23. Dispara la válvula de diluvio (NFPA 15 · accionamiento)
+24. Descargan todas las boquillas (NFPA 15 · control y extinción)
+25. Los técnicos salen del patio caminando (NFPA 101 · medios de egreso)
+26. Punto de encuentro (NFPA 101 · medios de egreso)
+27. Bomberos llega y espera la confirmación (NFPA 15, NFPA 850)
+28. Fuego controlado (NFPA 15)
+29. Rearme y vuelta a servicio (NFPA 25 · restablecimiento de válvulas de diluvio)
+
+### Cómo funciona
+- La red aguas abajo de la válvula está seca y abierta a la atmósfera por las boquillas, que no tienen ampolla.
+- La válvula de diluvio de diafragma se mantiene cerrada con agua a presión en su cámara de cebado: el área de la cámara es mayor que la del asiento.
+- La detección es independiente. En este ejemplo, una línea piloto con aire y rociadores piloto: si el calor rompe una ampolla, el aire escapa.
+- El actuador piloto seco siente la caída de presión, abre y vacía la cámara de cebado. El diafragma se levanta y el agua pasa a toda la red.
+- Todas las boquillas descargan a la vez y mojan las superficies del equipo: enfrían, impiden que el aceite derramado se encienda y controlan el fuego.
+
+### Componentes
+- Válvula de diluvio: De diafragma o de clapeta con enganche. Se abre por completo cuando se vacía la cámara de cebado. Va en un recinto a 4 °C o más.
+- Línea de cebado: Llena la cámara desde el suministro, con colador, restricción y retención, y su manómetro.
+- Actuador piloto seco: El aire de la línea piloto lo mantiene cerrado; si la presión cae, abre y vacía la cámara.
+- Disparo manual de emergencia: Abre la válvula a mano, junto al montante.
+- Línea piloto y rociadores piloto: Cañería de ½" con aire y rociadores cerrados que actúan como detectores.
+- Compresor y mantención de aire: Mantienen la línea piloto a presión con caudal limitado.
+- Boquillas abiertas: Orificio y cono definidos por su listado; se orientan a cada superficie.
+- Red seca con drenaje: Matriz y anillos con pendiente hacia un drenaje del punto bajo.
+- Presostato de alarma: Avisa el flujo al panel y a la sala de control.
+
+### Secuencia de activación
+1. [0 s] Falla eléctrica: Falla un aislador pasante; el arco rompe el estanque y el aceite se enciende.
+2. [< 1 s] Desenergizado: La protección del transformador abre el interruptor.
+3. [68 °C] Rociador piloto: Estalla un rociador piloto y el aire de la línea escapa.
+4. [+ s] Disparo: El actuador abre, la cámara se vacía y la válvula de diluvio se abre. Alarma de flujo.
+5. [Segundos] Descarga total: El agua llena la red y sale por todas las boquillas a la vez.
+6. [Después] Rearme: Se drena la red, se cambia el rociador piloto, se repone el aire, se ceba la cámara y se abre la válvula.
+
+### Criterios de diseño
+- Cuándo usarlo: Cuando hay que mojar todo el equipo a la vez: fuego tridimensional de aceite, exposición de estanques o propagación muy rápida. (NFPA 15 · aplicaciones)
+- Densidad en el transformador: Valor de referencia ampliamente usado: 10,2 mm/min (0,25 gpm/pie²) sobre todas las superficies exteriores expuestas del transformador, incluido el conservador y los radiadores. (NFPA 15 · protección de transformadores)
+- Zona de derrame: Valor de referencia: 6,1 mm/min (0,15 gpm/pie²) sobre el suelo no absorbente alrededor del transformador donde puede escurrir el aceite. (NFPA 15 · protección de transformadores)
+- Distancias eléctricas: Cañerías, boquillas y soportes a una distancia mínima de las partes energizadas según la tensión, de la tabla de la norma. No se pasa sobre los aisladores. (NFPA 15 · distancias eléctricas)
+- Boquillas: Listadas, con su factor K, ángulo de cono y alcance. Se orientan para que los conos se traslapen sobre cada superficie sin zonas secas. Presión mínima en la boquilla más desfavorable según su listado. (NFPA 15 · boquillas)
+- Detección: Neumática, eléctrica o hidráulica, ubicada donde llega el calor del incendio. Se puede complementar con la señal de la protección eléctrica del transformador. (NFPA 15 · detección · NFPA 72)
+- Tiempo de respuesta: El sistema se diseña para que el agua llegue a las boquillas en el tiempo que fija la norma para el riesgo; se mide en la prueba de aceptación desde la activación de la detección. (NFPA 15 · tiempo de respuesta)
+- Válvula y drenaje: Válvula en un recinto a 4 °C o más, fuera de la zona de exposición al fuego. La red seca debe drenar completa por su punto bajo. (NFPA 15 · válvulas y drenaje)
+- Separación y contención: Muro cortafuego entre transformadores próximos y foso de contención con piedra y cámara separadora de aceite. (NFPA 850)
+- Pruebas de aceptación: Hidrostática a 13,8 bar durante 2 h con las boquillas tapadas; prueba de la detección; prueba de descarga completa con observación del patrón y medición de presiones; prueba de disparo con medición de tiempo. (NFPA 15 · pruebas de aceptación)
+- Mantenimiento: Inspección de válvulas, manómetros, boquillas y cañerías; prueba de disparo y prueba de descarga completa con la frecuencia de NFPA 25, coordinadas con la desenergización del equipo. (NFPA 25 · sistemas de aspersión de agua)
+
+### Seguridad
+- Las pruebas de descarga se hacen con el transformador desenergizado y aislado, coordinadas con la empresa eléctrica.
+- Bomberos no ataca un transformador hasta que se confirme que está desenergizado; mientras tanto, el diluvio controla el fuego.
+- Después de cada descarga se drena toda la red: el agua que queda se congela o corroe la cañería.
+- La válvula se rearma siguiendo el manual del conjunto listado, en el orden indicado, con la válvula de control cerrada.
+- El agua de la descarga y el aceite van al foso y a la cámara separadora: no se descargan al alcantarillado.
+
+### Tipologías de equipo (genéricas, sin marcas comerciales)
+- Transformador al exterior: Anillos alrededor del estanque, radiadores y tapa; detección neumática con rociadores piloto. Es el caso de este simulador.
+- Transformador en recinto: Diluvio o agua nebulizada dentro de una bóveda, con detección eléctrica y drenaje de la sala.
+- Estanque de líquido inflamable: Anillos de enfriamiento en el manto y el techo por exposición a un incendio vecino.
+- Correas y túneles: Boquillas a lo largo del recorrido con detección lineal de temperatura.
+- Nota: La válvula de diluvio, el actuador y el trim se instalan como un conjunto listado, siguiendo el manual del fabricante, sin cambiar piezas.
 
 ## Montantes y mangueras — guía técnica (https://fireapp.innext.cl/sistemas/montantes/)
 

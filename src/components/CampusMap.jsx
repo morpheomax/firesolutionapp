@@ -1,4 +1,4 @@
-import { BOOTH, CHILLERS, DATA_SITE, DH, FENCE, FUEL, GB, KITCHEN_SITE, PARKING, ROAD, SLOTS, SUBSTATION, TANK_SITE, TOWER_SITE, TRANSFORMER, TURB } from '../three/hazards/campusLayout.js';
+import { BOOTH, CHILLERS, DATA_SITE, DH, FENCE, FUEL, GB, KITCHEN_SITE, PARKING, ROAD, SLOTS, SUBSTATION, TANK_SITE, TOWER_SITE, COLD_SITE, YARD_SITE, TRANSFORMER, TURB } from '../three/hazards/campusLayout.js';
 
 // Plano del sitio (vista en planta) con la cámara, personas y vehículo en
 // tiempo real. Clic para ir a ese punto. Las posiciones del visor llegan en
@@ -14,7 +14,9 @@ export default function CampusMap({ slot, cam, agents, onPick }) {
   const kitchen = slot === 'kitchen';
   const tanks = slot === 'tankFarm';
   const tower = slot === 'tower';
-  const bb = tower ? TOWER_SITE.map : tanks ? TANK_SITE.map : kitchen ? KITCHEN_SITE.map : compact ? DATA_SITE.map : CAMPUS_BOUNDS;
+  const cold = slot === 'coldStore';
+  const yard = slot === 'transformerYard';
+  const bb = cold ? COLD_SITE.map : yard ? YARD_SITE.map : tower ? TOWER_SITE.map : tanks ? TANK_SITE.map : kitchen ? KITCHEN_SITE.map : compact ? DATA_SITE.map : CAMPUS_BOUNDS;
   const H = (W * (bb.z1 - bb.z0)) / (bb.x1 - bb.x0);
   const sx = (x) => ((x - bb.x0) / (bb.x1 - bb.x0)) * W;
   const sz = (z) => ((z - bb.z0) / (bb.z1 - bb.z0)) * H;
@@ -38,10 +40,41 @@ export default function CampusMap({ slot, cam, agents, onPick }) {
       </>
     );
   };
-  const here = { serverHall: [-17.2, -6.8, -7.7, -0.3], elecRoom: [33.35, 42.65, -5.15, 1.15], turbine: [TURB.x0, TURB.x1, TURB.z0, TURB.z1], kitchen: [0, 8, -6, 6], tankFarm: [-13, 13, -13, 13], tower: [-12, 12, -8, 8] }[slot];
+  const here = { serverHall: [-17.2, -6.8, -7.7, -0.3], elecRoom: [33.35, 42.65, -5.15, 1.15], turbine: [TURB.x0, TURB.x1, TURB.z0, TURB.z1], kitchen: [0, 8, -6, 6], tankFarm: [-13, 13, -13, 13], tower: [-12, 12, -8, 8], coldStore: [-15, 15, -10, 10], transformerYard: [-7.5, -1.5, -5, 0] }[slot];
 
   let site;
-  if (tower) {
+  if (cold) {
+    const S = COLD_SITE;
+    site = (
+      <>
+        <rect {...rect(S.map.x0, S.map.x1, S.map.z0, S.map.z1)} fill="#334a33" />
+        <rect {...rect(S.road.x - S.road.w / 2, S.road.x + S.road.w / 2, S.map.z0, S.map.z1)} fill="#475569" />
+        {box(S.yard, '#4b5563', 'none')}
+        {box(S.building, '#0f172a')}
+        {box(S.valveRoom, '#7f1d1d')}
+        {box(S.canopy, '#1e293b')}
+        <circle cx={sx(S.hydrant[0])} cy={sz(S.hydrant[1])} r={0.9} fill="#dc2626" stroke="#f8fafc" strokeWidth={0.3} />
+        <circle cx={sx(S.assembly[0])} cy={sz(S.assembly[1])} r={1.6} fill="#16a34a" stroke="#f8fafc" strokeWidth={0.4} />
+      </>
+    );
+  } else if (yard) {
+    const S = YARD_SITE;
+    const tr = (q) => box({ x0: q.x - 2.1, x1: q.x + 2.1, z0: q.z - 1.3, z1: q.z + 1.3 }, '#0f172a');
+    site = (
+      <>
+        <rect {...rect(S.map.x0, S.map.x1, S.map.z0, S.map.z1)} fill="#334a33" />
+        <rect {...rect(S.road.x0, S.road.x1, S.road.z - S.road.w / 2, S.road.z + S.road.w / 2)} fill="#475569" />
+        <rect {...rect(S.fence.x0, S.fence.x1, S.fence.z0, S.fence.z1)} fill="#57534e" stroke="#cbd5e1" strokeWidth={0.5} strokeDasharray="2 1.5" />
+        {tr(S.t1)}
+        {tr(S.t2)}
+        <rect {...rect(S.firewall.x - 0.2, S.firewall.x + 0.2, S.firewall.z0, S.firewall.z1)} fill="#cbd5e1" />
+        {box(S.valveHouse, '#7f1d1d')}
+        {box(S.control, '#0f172a')}
+        <circle cx={sx(S.hydrant[0])} cy={sz(S.hydrant[1])} r={0.9} fill="#dc2626" stroke="#f8fafc" strokeWidth={0.3} />
+        <circle cx={sx(S.assembly[0])} cy={sz(S.assembly[1])} r={1.6} fill="#16a34a" stroke="#f8fafc" strokeWidth={0.4} />
+      </>
+    );
+  } else if (tower) {
     const S = TOWER_SITE;
     site = (
       <>

@@ -1,7 +1,7 @@
 {
   "name": "FireSolutions Academy · Sistemas contra incendio NFPA",
   "short_name": "FireApp",
-  "description": "Sistemas contra incendio NFPA explicados paso a paso y con simuladores 3D: Bombeo contra incendio, Rociadores automáticos, Rociadores de acción previa, Montantes y mangueras, Agente limpio FK-5-1-12, Agente limpio HFC-227ea, Dióxido de carbono (CO₂), Gases inertes IG-541 / IG-55, Detección y alarma, Agua nebulizada, Espuma para inflamables, Cocinas comerciales, Extintores portátiles.",
+  "description": "Sistemas contra incendio NFPA explicados paso a paso y con simuladores 3D: Bombeo contra incendio, Rociadores automáticos, Rociadores de acción previa, Rociadores de tubería seca, Diluvio para transformadores, Montantes y mangueras, Agente limpio FK-5-1-12, Agente limpio HFC-227ea, Dióxido de carbono (CO₂), Gases inertes IG-541 / IG-55, Detección y alarma, Agua nebulizada, Espuma para inflamables, Cocinas comerciales, Extintores portátiles.",
   "lang": "es-CL",
   "dir": "ltr",
   "start_url": "/?source=pwa",
@@ -65,6 +65,20 @@
       "type": "image/jpeg",
       "form_factor": "wide",
       "label": "Simulador 3D: Rociadores de acción previa"
+    },
+    {
+      "src": "/images/og-rociadores-secos.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Simulador 3D: Rociadores de tubería seca"
+    },
+    {
+      "src": "/images/og-diluvio.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Simulador 3D: Diluvio para transformadores"
     },
     {
       "src": "/images/og-montantes.jpg",
@@ -172,6 +186,28 @@
       ]
     },
     {
+      "name": "Simulador 3D: Rociadores de tubería seca",
+      "short_name": "Rociadores de tubería seca",
+      "url": "/sistemas/rociadores-secos/#simulador",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Simulador 3D: Diluvio para transformadores",
+      "short_name": "Diluvio para transformadores",
+      "url": "/sistemas/diluvio/#simulador",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Simulador 3D: Montantes y mangueras",
       "short_name": "Montantes y mangueras",
       "url": "/sistemas/montantes/#simulador",
@@ -197,28 +233,6 @@
       "name": "Simulador 3D: Agente limpio HFC-227ea",
       "short_name": "Agente limpio HFC-227ea",
       "url": "/sistemas/hfc-227ea/#simulador",
-      "icons": [
-        {
-          "src": "/icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Simulador 3D: Dióxido de carbono (CO₂)",
-      "short_name": "Dióxido de carbono (CO₂)",
-      "url": "/sistemas/co2/#simulador",
-      "icons": [
-        {
-          "src": "/icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Simulador 3D: Gases inertes IG-541 / IG-55",
-      "short_name": "Gases inertes IG-541 / IG-55",
-      "url": "/sistemas/gases-inertes/#simulador",
       "icons": [
         {
           "src": "/icons/icon-192.png",

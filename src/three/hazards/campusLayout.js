@@ -13,6 +13,8 @@ export const SLOTS = {
   kitchen: { x: 0, z: 0, label: 'Cocina comercial' },
   tankFarm: { x: 0, z: 0, label: 'Estanque T-101' },
   tower: { x: 0, z: 0, label: 'Edificio de oficinas' },
+  coldStore: { x: 0, z: 0, label: 'Bodega sin calefacción' },
+  transformerYard: { x: 0, z: 0, label: 'Patio de transformadores' },
 };
 
 // ── Patio de estanques (espuma, NFPA 11) ────────────────────────────────────
@@ -143,6 +145,92 @@ export function towerColliders() {
     [sp[0] - 0.3, sp[0] + 0.25, sp[1] - 0.25, st.z1], // montante y su válvula de manguera
     ...desks.map(([x, z]) => [x - 0.85, x + 0.85, z - 0.95, z + 0.95]),
     ...columns.map(([x, z]) => [x - 0.25, x + 0.25, z - 0.25, z + 0.25]),
+  ];
+}
+
+// ── Bodega sin calefacción (rociadores secos, NFPA 13) ─────────────────────
+// Bodega de estructura metálica de 30 × 20 m y 7 m de altura libre en clima
+// frío (se congela en invierno), con almacenamiento en pallets hasta 2,7 m.
+// Sala de válvulas calefaccionada (≥ 4 °C) en la esquina noroeste con acceso
+// desde el exterior; dos portones de andén al este con alero; puerta de
+// personal al oeste. Muro sur en corte. Coordenadas de mundo (slot en 0, 0).
+export const COLD_SITE = {
+  building: { x0: -15, x1: 15, z0: -10, z1: 10, h: 7.0 },
+  valveRoom: { x0: -15, x1: -10.5, z0: -10, z1: -6.5, h: 3.0 },
+  valveDoor: [-7.7, -6.7], // puerta exterior de la sala de válvulas (z, muro oeste)
+  personDoor: [1.5, 2.5], // puerta de personal (z, muro oeste)
+  dockDoors: [[-5.5, -2.5], [2.5, 5.5]], // portones de andén (z, muro este)
+  canopy: { x0: 15, x1: 18.5, z0: -7, z1: 7, h: 4.6 },
+  riser: [-13.0, -8.6],
+  stacks: [-7.2, -3.6, 3.6, 7.2].flatMap((z) => [-8.4, -6.9, -5.4, -2.4, -0.9, 0.6, 3.6, 5.1, 6.6, 9.6, 11.1].map((x) => [x, z])),
+  road: { x: -20, z0: -34, z1: 34, w: 6 },
+  yard: { x0: 15, x1: 32, z0: -14, z1: 14 },
+  hydrant: [-23.7, -2.0],
+  assembly: [-25, 10],
+  map: { x0: -32, x1: 34, z0: -24, z1: 26 },
+};
+
+/** Rectángulos de colisión de la bodega (coordenadas de mundo). */
+export function coldColliders() {
+  const { building: b, valveRoom: vr, valveDoor: vd, personDoor: pd, stacks, riser } = COLD_SITE;
+  const t = 0.15;
+  return [
+    [b.x0, b.x1, b.z0 - t, b.z0 + t],
+    [b.x0, b.x1, b.z1 - t, b.z1 + t],
+    [b.x1 - t, b.x1 + t, b.z0, b.z1],
+    [b.x0 - t, b.x0 + t, b.z0, vd[0]],
+    [b.x0 - t, b.x0 + t, vd[1], pd[0]],
+    [b.x0 - t, b.x0 + t, pd[1], b.z1],
+    [vr.x0, vr.x1, vr.z1 - t, vr.z1 + t],
+    [vr.x1 - t, vr.x1 + t, vr.z0, vr.z1],
+    [riser[0] - 0.9, riser[0] + 0.45, riser[1] - 0.35, riser[1] + 0.45],
+    [-12.0, -11.0, -9.9, -9.2], // compresor
+    ...stacks.map(([x, z]) => [x - 0.62, x + 0.62, z - 0.55, z + 0.55]),
+  ];
+}
+
+// ── Patio de transformadores (diluvio por aspersión, NFPA 15) ──────────────
+// Subestación con dos transformadores de poder en aceite separados por un
+// muro cortafuego, cada uno sobre su foso de contención con grava. Caseta de
+// la válvula de diluvio al sur, fuera del radio de exposición; sala de
+// control al oeste; camino interior con hidrante. Coordenadas de mundo.
+export const YARD_SITE = {
+  fence: { x0: -16, x1: 16, z0: -12, z1: 12, gate: [-13.5, -9.5] }, // portón en el cerco sur (x)
+  t1: { x: -4.5, z: -2.5 }, // transformador protegido (tanque 4,2 × 2,6 m)
+  t2: { x: 4.5, z: -2.5 },
+  firewall: { x: 0, z0: -6.5, z1: 1.5, h: 6.5 },
+  pit: { w: 7.6, d: 6.0 },
+  valveHouse: { x0: -7.5, x1: -4.5, z0: 6.0, z1: 8.6, h: 2.8 },
+  valveHouseDoor: [-6.6, -5.4], // puerta (x, muro sur z = 8.6)
+  riser: [-6.75, 6.5], // montante del diluvio T1
+  riser2: [-5.25, 6.5], // montante del diluvio T2 (igual, no se acciona)
+  control: { x0: -26, x1: -18, z0: -6, z1: 2, h: 3.6 },
+  road: { z: 15.5, x0: -44, x1: 22, w: 5 },
+  hydrant: [-17.4, 12.6],
+  assembly: [-31, 21],
+  map: { x0: -40, x1: 20, z0: -18, z1: 26 },
+};
+
+/** Rectángulos de colisión del patio de transformadores. */
+export function yardColliders() {
+  const { fence: F, t1, t2, firewall: fw, valveHouse: vh, valveHouseDoor: vd, control: c } = YARD_SITE;
+  const t = 0.12;
+  return [
+    [F.x0, F.x1, F.z0 - t, F.z0 + t],
+    [F.x1 - t, F.x1 + t, F.z0, F.z1],
+    [F.x0 - t, F.x0 + t, F.z0, F.z1],
+    [F.x0, F.gate[0], F.z1 - t, F.z1 + t],
+    [F.gate[1], F.x1, F.z1 - t, F.z1 + t],
+    ...[t1, t2].map((q) => [q.x - 3.0, q.x + 3.0, q.z - 2.4, q.z + 2.4]),
+    [fw.x - 0.2, fw.x + 0.2, fw.z0, fw.z1],
+    [vh.x0, vh.x1, vh.z0 - t, vh.z0 + t],
+    [vh.x0 - t, vh.x0 + t, vh.z0, vh.z1],
+    [vh.x1 - t, vh.x1 + t, vh.z0, vh.z1],
+    [vh.x0, vd[0], vh.z1 - t, vh.z1 + t],
+    [vd[1], vh.x1, vh.z1 - t, vh.z1 + t],
+    ...[YARD_SITE.riser, YARD_SITE.riser2].map(([x, z]) => [x - 0.2, x + 0.45, z - 0.25, z + 0.35]),
+    [vh.x0, vh.x0 + 0.5, vh.z1 - 0.95, vh.z1], // compresor
+    [c.x0, c.x1, c.z0, c.z1],
   ];
 }
 

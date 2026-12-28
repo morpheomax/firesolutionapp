@@ -8,6 +8,8 @@ import { buildWaterMist } from './waterMist.js';
 import { buildSprinklers } from './sprinklers.js';
 import { buildPreaction } from './preaction.js';
 import { buildStandpipe } from './standpipe.js';
+import { buildDryPipe } from './dryPipe.js';
+import { buildDeluge } from './deluge.js';
 
 // Constructores de escena por tipo de simulador (sim.scenario).
 export const SCENARIOS = {
@@ -23,6 +25,8 @@ export const SCENARIOS = {
   sprinklers: buildSprinklers,
   preaction: buildPreaction,
   standpipe: buildStandpipe,
+  dryPipe: buildDryPipe,
+  deluge: buildDeluge,
 };
 
 /** Escenarios de sala de servidores con agente limpio (sitio compacto del edificio de datos). */
